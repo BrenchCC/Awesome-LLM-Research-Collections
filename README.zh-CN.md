@@ -72,6 +72,11 @@
   <a href="https://arxiv.org/abs/2611.03142"><img src="assets/icons/arxiv.svg" alt="论文" width="20"></a>
   <a href="https://github.com/jianke0604/DepthGraft"><img src="assets/icons/project.svg" alt="项目" width="20"></a>
 
+- **Mixture-of-Loops Transformer** (2026.11) \
+  **描述**: Mixture-of-Loops Transformer 通过注意力选择性地跨层和跨循环复用 KV 记忆，以平衡表达能力与效率。其 U 形变体将记忆构建与预测读出分离，并跳过未使用的解码器遍历，在提升预训练效率的同时，在论文报告的小规模设置下达到与非循环模型相当的推理延迟。 \
+  <a href="https://arxiv.org/abs/2611.34923"><img src="assets/icons/arxiv.svg" alt="论文" width="20"></a>
+  <a href="https://github.com/hustvl/MoLT"><img src="assets/icons/github.svg" alt="代码" width="20"></a>
+
 - **FlashMemory-DeepSeek-V4: Lightning Index Ultra-Long Context via Lookahead Sparse Attention** (2026.06) \
   **描述**: 该论文提出 Lookahead Sparse Attention，使用独立训练的神经记忆索引器预测未来上下文需求，仅在 GPU 上保留查询关键的 KV 分块。FlashMemory 将物理 KV 缓存占用平均压缩至完整上下文注意力的 13.5%，同时保持或略微提升长上下文准确率。 \
   <a href="https://arxiv.org/abs/2606.09079"><img src="assets/icons/arxiv.svg" alt="论文" width="20"></a>

@@ -10,9 +10,9 @@ toc: false
   <p class="eyebrow">研究图谱</p>
   <p class="category-summary">按研究分类浏览论文目录，或快速查看近期收录条目。</p>
   <div class="stat-strip">
-    <div><strong>231</strong><span>论文</span></div>
+    <div><strong>232</strong><span>论文</span></div>
     <div><strong>11</strong><span>分类</span></div>
-    <div><strong>574</strong><span>资源链接</span></div>
+    <div><strong>576</strong><span>资源链接</span></div>
     <div><strong>2026.11</strong><span>最新月份</span></div>
   </div>
 </section>
@@ -24,7 +24,7 @@ toc: false
   </div>
   <div class="category-grid">
 <a class="category-card" href="attention.html">
-  <span class="category-count">10 篇论文</span>
+  <span class="category-count">11 篇论文</span>
   <h3>注意力机制</h3>
   <p>围绕 Transformer 内部机制、注意力变体、KV 缓存行为和跨层信息流的研究。</p>
   <div class="category-foot">
@@ -141,6 +141,11 @@ toc: false
   <strong>DepthGraft: Structural Regularization through Hierarchical Cross-Layer KV Reconstruction</strong>
   <em>注意力机制</em>
 </a>
+<a class="recent-row" href="attention.html#mixture-of-loops-transformer">
+  <span>2026.11</span>
+  <strong>Mixture-of-Loops Transformer</strong>
+  <em>注意力机制</em>
+</a>
 <a class="recent-row" href="llms.html#the-value-of-thinking-learning-when-to-reason-in-hybrid-decision-models">
   <span>2026.11</span>
   <strong>The Value of Thinking: Learning When to Reason in Hybrid Decision Models</strong>
@@ -165,11 +170,6 @@ toc: false
   <span>2026.11</span>
   <strong>HiUni: Harmonizing Understanding and Generation in Shared Visual Space</strong>
   <em>多模态大模型</em>
-</a>
-<a class="recent-row" href="structured-data.html#antom-3-in-1-transformer-a-payment-foundation-model">
-  <span>2026.11</span>
-  <strong>Antom 3-in-1 Transformer: A Payment Foundation Model</strong>
-  <em>结构化数据</em>
 </a>
   </div>
 </section>
