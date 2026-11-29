@@ -1415,6 +1415,12 @@
 
 ## Prompt Optimization
 
+- **Revisiting LLMs as Context Engineers** (2026.11) \
+  **Description**: This study benchmarks LLM-based context engineering across models and reasoning tasks, finding that no method consistently wins and scaling does not reliably improve performance. Gains are negatively correlated with the diversity of reasoning failures, highlighting the difficulty of extracting useful generalizable experiences. \
+  <a href="https://arxiv.org/abs/2611.30494"><img src="assets/icons/arxiv.svg" alt="Paper" width="20"></a>
+  <a href="https://costa-nus.github.io/LCEBench/"><img src="assets/icons/project.svg" alt="Project" width="20"></a>
+  <a href="https://github.com/costa-nus/LCEBench"><img src="assets/icons/github.svg" alt="Code" width="20"></a>
+
 - **GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning** (2025.07) \
   **Description**: GEPA introduces a prompt optimizer that uses natural language reflection to learn high-level rules from trial and error, outperforming GRPO by 6% on average with up to 35x fewer rollouts. It also beats MIPROv2 by over 10% and shows promising results as an inference-time search strategy for code optimization. \
   <a href="https://arxiv.org/abs/2507.19457"><img src="assets/icons/arxiv.svg" alt="Paper" width="20"></a>

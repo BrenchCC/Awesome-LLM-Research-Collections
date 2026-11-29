@@ -1414,6 +1414,12 @@
 
 ## 提示优化
 
+- **Revisiting LLMs as Context Engineers** (2026.11) \
+  **描述**: 该研究在不同模型与推理任务上评测基于大语言模型的上下文工程方法，发现没有方法能稳定胜出，扩大模型或生成规模也不能可靠地提升效果。性能增益与推理失败模式的多样性呈负相关，反映了从多样化失败中提炼可泛化经验的困难。 \
+  <a href="https://arxiv.org/abs/2611.30494"><img src="assets/icons/arxiv.svg" alt="论文" width="20"></a>
+  <a href="https://costa-nus.github.io/LCEBench/"><img src="assets/icons/project.svg" alt="项目" width="20"></a>
+  <a href="https://github.com/costa-nus/LCEBench"><img src="assets/icons/github.svg" alt="代码" width="20"></a>
+
 - **GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning** (2025.07) \
   **描述**: GEPA 提出一种提示优化器，通过自然语言反思从试错中学习高层规则，平均超过 GRPO 6%，并最多减少 35 倍 rollout。它还比 MIPROv2 高出 10% 以上，并在代码优化的推理时搜索中展现潜力。 \
   <a href="https://arxiv.org/abs/2507.19457"><img src="assets/icons/arxiv.svg" alt="论文" width="20"></a>
