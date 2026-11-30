@@ -630,6 +630,10 @@
   <a href="https://air-embodied-brain.github.io/SteerDistill/"><img src="assets/icons/project.svg" alt="Project" width="20"></a>
   <a href="https://github.com/air-embodied-brain/SteerDistill"><img src="assets/icons/github.svg" alt="Code" width="20"></a>
 
+- **Rethinking Self-Distillation for Multi-Teacher Capability Merging** (2026.10) \
+  **Description**: This controlled study compares SFT, Soft-KD, hybrid teacher-prefix Offline-MOPD, and multi-teacher on-policy distillation (MOPD) for merging same-base RL experts across two multi-teacher setups, four models, and eleven benchmarks. All four objectives achieve nearly identical accuracy while MOPD uses 14.8–23.1x SFT's training GPU-hours, and revisiting four published SFT-vs-OPD comparisons shows reported gains shrink substantially with rejection-sampled trajectories and independently tuned hyperparameters. \
+  <a href="https://arxiv.org/abs/2610.04272"><img src="assets/icons/arxiv.svg" alt="Paper" width="20"></a>
+
 - **Rethinking On-Policy Distillation of Large Language Models II: One Training Example** (2026.09) \
   **Description**: This paper studies on-policy distillation at the data-minimal limit and finds that training on a single query recovers most of the gain from full-data OPD across domains and model families. It explains this through state coverage and student-teacher alignment, showing that 16 semantically distinct queries can match full-data training while OPD is data-overfed but algorithm-starved. \
   <a href="https://arxiv.org/abs/2609.04172"><img src="assets/icons/arxiv.svg" alt="Paper" width="20"></a>
