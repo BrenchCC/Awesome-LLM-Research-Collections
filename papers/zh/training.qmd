@@ -11,8 +11,8 @@ toc: false
   <p class="eyebrow">研究分类</p>
   <p class="category-summary">可复用训练配方、监督微调、数据选择、蒸馏和优化实践。</p>
   <div class="stat-strip compact-strip">
-    <div><strong>18</strong><span>论文</span></div>
-    <div><strong>41</strong><span>资源链接</span></div>
+    <div><strong>19</strong><span>论文</span></div>
+    <div><strong>42</strong><span>资源链接</span></div>
     <div><strong>2026.11</strong><span>最新月份</span></div>
   </div>
   <nav class="section-nav" aria-label="子分类">
@@ -141,7 +141,7 @@ toc: false
 </section>
 <section class="paper-section" id="distillation">
   <div class="section-heading compact">
-    <p class="eyebrow">10 篇论文</p>
+    <p class="eyebrow">11 篇论文</p>
     <h2>蒸馏</h2>
   </div>
   <div class="paper-grid">
@@ -168,6 +168,17 @@ toc: false
 <a class="resource-link" href="https://arxiv.org/abs/2611.13410" target="_blank" rel="noopener"><img src="../../assets/icons/arxiv.svg" alt="" aria-hidden="true" />论文</a>
 <a class="resource-link" href="https://air-embodied-brain.github.io/SteerDistill/" target="_blank" rel="noopener"><img src="../../assets/icons/project.svg" alt="" aria-hidden="true" />项目</a>
 <a class="resource-link" href="https://github.com/air-embodied-brain/SteerDistill" target="_blank" rel="noopener"><img src="../../assets/icons/github.svg" alt="" aria-hidden="true" />代码</a>
+  </div>
+</article>
+<article class="paper-card" id="rethinking-self-distillation-for-multi-teacher-capability-merging">
+  <div class="paper-meta">
+    <span>2026.10</span>
+    <span>蒸馏</span>
+  </div>
+  <h3>Rethinking Self-Distillation for Multi-Teacher Capability Merging</h3>
+  <p>该研究在两个多教师场景、四个基座模型与十一个基准上受控对比了 SFT、Soft-KD、混合教师前缀 Offline-MOPD 与多教师在策略蒸馏（MOPD）。四种方法取得几乎一致的准确率，而 MOPD 的训练 GPU 小时数为 SFT 的 14.8–23.1 倍；复核四项已发表的 SFT 与 OPD 对比后发现，在采用拒绝采样教师轨迹并独立调优超参数时，在策略增益显著缩小。</p>
+  <div class="paper-links">
+<a class="resource-link" href="https://arxiv.org/abs/2610.04272" target="_blank" rel="noopener"><img src="../../assets/icons/arxiv.svg" alt="" aria-hidden="true" />论文</a>
   </div>
 </article>
 <article class="paper-card" id="rethinking-on-policy-distillation-of-large-language-models-ii-one-training-example">

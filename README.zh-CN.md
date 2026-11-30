@@ -629,6 +629,10 @@
   <a href="https://air-embodied-brain.github.io/SteerDistill/"><img src="assets/icons/project.svg" alt="项目" width="20"></a>
   <a href="https://github.com/air-embodied-brain/SteerDistill"><img src="assets/icons/github.svg" alt="代码" width="20"></a>
 
+- **Rethinking Self-Distillation for Multi-Teacher Capability Merging** (2026.10) \
+  **描述**: 该研究在两个多教师场景、四个基座模型与十一个基准上受控对比了 SFT、Soft-KD、混合教师前缀 Offline-MOPD 与多教师在策略蒸馏（MOPD）。四种方法取得几乎一致的准确率，而 MOPD 的训练 GPU 小时数为 SFT 的 14.8–23.1 倍；复核四项已发表的 SFT 与 OPD 对比后发现，在采用拒绝采样教师轨迹并独立调优超参数时，在策略增益显著缩小。 \
+  <a href="https://arxiv.org/abs/2610.04272"><img src="assets/icons/arxiv.svg" alt="论文" width="20"></a>
+
 - **Rethinking On-Policy Distillation of Large Language Models II: One Training Example** (2026.09) \
   **描述**: 该论文在数据最小化场景下研究在策略蒸馏，发现仅使用一个查询进行训练，也能在不同任务领域和模型族上恢复完整数据 OPD 的大部分增益。论文从状态覆盖率和学生—教师对齐速度解释这一现象，并表明 16 个语义多样的查询即可达到完整数据训练的效果，说明 OPD 更像是数据过量而算法吸收效率不足。 \
   <a href="https://arxiv.org/abs/2609.04172"><img src="assets/icons/arxiv.svg" alt="论文" width="20"></a>
