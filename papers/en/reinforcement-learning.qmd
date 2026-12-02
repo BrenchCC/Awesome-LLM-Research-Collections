@@ -11,8 +11,8 @@ toc: false
   <p class="eyebrow">Research category</p>
   <p class="category-summary">Reward modeling, RLHF-style optimization, reasoning RL, agent RL, and VLA policy learning.</p>
   <div class="stat-strip compact-strip">
-    <div><strong>71</strong><span>Papers</span></div>
-    <div><strong>151</strong><span>Resource links</span></div>
+    <div><strong>72</strong><span>Papers</span></div>
+    <div><strong>154</strong><span>Resource links</span></div>
     <div><strong>2026.11</strong><span>Latest month</span></div>
   </div>
   <nav class="section-nav" aria-label="Subcategories">
@@ -215,10 +215,23 @@ toc: false
 </section>
 <section class="paper-section" id="opd">
   <div class="section-heading compact">
-    <p class="eyebrow">10 papers</p>
+    <p class="eyebrow">11 papers</p>
     <h2>OPD</h2>
   </div>
   <div class="paper-grid">
+<article class="paper-card" id="zero-data-on-policy-self-evolution-of-large-language-models">
+  <div class="paper-meta">
+    <span>2026.11</span>
+    <span>OPD</span>
+  </div>
+  <h3>Zero-Data On-Policy Self-Evolution of Large Language Models</h3>
+  <p>OPSE trains a model to generate its own math problems and strategy hints, rewarding teacher-student divergence only when the hints preserve the model&#x27;s majority answer and increase its share among completed responses. It then distills the hint-privileged teacher into the student on student-generated rollouts, enabling repeated self-improvement without curated training problems.</p>
+  <div class="paper-links">
+<a class="resource-link" href="https://arxiv.org/abs/2612.00577" target="_blank" rel="noopener"><img src="../../assets/icons/arxiv.svg" alt="" aria-hidden="true" />Paper</a>
+<a class="resource-link" href="https://patrick-xu-py.github.io/xueqiang_patrick_xu/blog/opse/" target="_blank" rel="noopener"><img src="../../assets/icons/project.svg" alt="" aria-hidden="true" />Project</a>
+<a class="resource-link" href="https://github.com/GasolSun36/OPSE" target="_blank" rel="noopener"><img src="../../assets/icons/github.svg" alt="" aria-hidden="true" />Code</a>
+  </div>
+</article>
 <article class="paper-card" id="the-teacher-is-a-direction-not-a-destination-extrapolating-rl-induced-representation-residuals-in-on-policy-distillation">
   <div class="paper-meta">
     <span>2026.09</span>

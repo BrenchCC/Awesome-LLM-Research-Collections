@@ -747,6 +747,12 @@
 
 ## OPD
 
+- **Zero-Data On-Policy Self-Evolution of Large Language Models** (2026.11) \
+  **描述**: OPSE 让模型自行生成数学题和策略提示；只有提示保持模型的多数答案不变，并提高该答案在完整回答中的占比时，才以师生分歧作为奖励。随后，它在学生自行生成的轨迹上，将获得提示的教师模型蒸馏回学生，使模型无需人工整理训练题目即可多轮自我改进。 \
+  <a href="https://arxiv.org/abs/2612.00577"><img src="assets/icons/arxiv.svg" alt="论文" width="20"></a>
+  <a href="https://patrick-xu-py.github.io/xueqiang_patrick_xu/blog/opse/"><img src="assets/icons/project.svg" alt="项目" width="20"></a>
+  <a href="https://github.com/GasolSun36/OPSE"><img src="assets/icons/github.svg" alt="代码" width="20"></a>
+
 - **The Teacher Is a Direction, Not a Destination: Extrapolating RL-Induced Representation Residuals in On-Policy Distillation** (2026.09) \
   **描述**: RIDE 在学生自行生成的轨迹上，将基座模型到强化学习教师模型的逐层表征变化向教师之外外推，并以此作为学生隐状态的回归目标。在四组模型上，该方法达到或超过教师模型的表现，且优于输出空间的奖励外推。 \
   <a href="https://arxiv.org/abs/2609.36484"><img src="assets/icons/arxiv.svg" alt="论文" width="20"></a>
