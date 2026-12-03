@@ -941,6 +941,10 @@
 
 ## 智能体强化学习
 
+- **MemRSI: Learning Self-Improving Memory Agents via Recursive Policy-Harness Evolution** (2026.11) \
+  **描述**: MemRSI 在多模态记忆环境中，通过 SFT 和状态条件 GRPO 训练个人记忆管理器，再让管理器修订自身的训练运行框架，并仅在后续学习提升记忆效用时保留修订。在三个长期对话记忆基准上，其平均评判分数比最强的受控基线高 8.6 分。 \
+  <a href="https://arxiv.org/abs/2611.36706"><img src="assets/icons/arxiv.svg" alt="论文" width="20"></a>
+
 - **Sharpening Tax in Post-Training** (2026.10) \
   **描述**: 该论文发现 RL 后训练往往提高智能体的单次成功率，却缩小多次尝试能够覆盖的任务范围，并提出 Sharpening Tax 衡量测试时扩展能力的损失。Posterior-tempered group sampling 在 RL 训练中按任务难度调整采样温度，同时提升单次准确率与解题覆盖率。 \
   <a href="https://arxiv.org/abs/2610.01509"><img src="assets/icons/arxiv.svg" alt="论文" width="20"></a>

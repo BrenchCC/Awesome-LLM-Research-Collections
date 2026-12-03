@@ -11,8 +11,8 @@ toc: false
   <p class="eyebrow">研究分类</p>
   <p class="category-summary">奖励建模、RLHF 类优化、推理强化学习、智能体强化学习和 VLA 策略学习。</p>
   <div class="stat-strip compact-strip">
-    <div><strong>72</strong><span>论文</span></div>
-    <div><strong>154</strong><span>资源链接</span></div>
+    <div><strong>73</strong><span>论文</span></div>
+    <div><strong>155</strong><span>资源链接</span></div>
     <div><strong>2026.11</strong><span>最新月份</span></div>
   </div>
   <nav class="section-nav" aria-label="子分类">
@@ -691,10 +691,21 @@ toc: false
 </section>
 <section class="paper-section" id="agentic-rl">
   <div class="section-heading compact">
-    <p class="eyebrow">20 篇论文</p>
+    <p class="eyebrow">21 篇论文</p>
     <h2>智能体强化学习</h2>
   </div>
   <div class="paper-grid">
+<article class="paper-card" id="memrsi-learning-self-improving-memory-agents-via-recursive-policy-harness-evolution">
+  <div class="paper-meta">
+    <span>2026.11</span>
+    <span>智能体强化学习</span>
+  </div>
+  <h3>MemRSI: Learning Self-Improving Memory Agents via Recursive Policy-Harness Evolution</h3>
+  <p>MemRSI 在多模态记忆环境中，通过 SFT 和状态条件 GRPO 训练个人记忆管理器，再让管理器修订自身的训练运行框架，并仅在后续学习提升记忆效用时保留修订。在三个长期对话记忆基准上，其平均评判分数比最强的受控基线高 8.6 分。</p>
+  <div class="paper-links">
+<a class="resource-link" href="https://arxiv.org/abs/2611.36706" target="_blank" rel="noopener"><img src="../../assets/icons/arxiv.svg" alt="" aria-hidden="true" />论文</a>
+  </div>
+</article>
 <article class="paper-card" id="sharpening-tax-in-post-training">
   <div class="paper-meta">
     <span>2026.10</span>

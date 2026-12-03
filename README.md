@@ -942,6 +942,10 @@
 
 ## Agentic RL
 
+- **MemRSI: Learning Self-Improving Memory Agents via Recursive Policy-Harness Evolution** (2026.11) \
+  **Description**: MemRSI trains a personal-memory manager with SFT and state-conditioned GRPO in a multimodal memory environment, then lets it revise its own learning harness when further training improves memory utility. Across three long-term conversational-memory benchmarks, it raises the average judge score by 8.6 points over the strongest controlled baseline. \
+  <a href="https://arxiv.org/abs/2611.36706"><img src="assets/icons/arxiv.svg" alt="Paper" width="20"></a>
+
 - **Sharpening Tax in Post-Training** (2026.10) \
   **Description**: This paper finds that RL post-training often raises agents' single-shot accuracy while reducing the range of tasks they can solve with repeated attempts, and introduces Sharpening Tax to measure the lost test-time scalability. Posterior-tempered group sampling adapts rollout temperature to task difficulty during RL training, improving both accuracy and solution coverage. \
   <a href="https://arxiv.org/abs/2610.01509"><img src="assets/icons/arxiv.svg" alt="Paper" width="20"></a>
