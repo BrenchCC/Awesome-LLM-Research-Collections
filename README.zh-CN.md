@@ -856,6 +856,13 @@
 
 ## 多模态强化学习
 
+- **CodingDINO: Learning to Represent What We See as Code with Agentic Reinforcement Learning** (2026.11) \
+  **描述**: CodingDINO 训练智能体编写、渲染、检查并修订可执行代码，以重建二维和三维图像及视频。其多轮强化学习通过代码执行有效性、冻结 DINO 特征和相对深度衡量与目标的视觉一致性，在六个基准上学习基于代码的视觉表示。 \
+  <a href="https://arxiv.org/abs/2611.40817"><img src="assets/icons/arxiv.svg" alt="论文" width="20"></a>
+  <a href="https://skywalker-yqz.github.io/CodingDINO/"><img src="assets/icons/project.svg" alt="项目" width="20"></a>
+  <a href="https://github.com/Skywalker-yqz/CodingDINO"><img src="assets/icons/github.svg" alt="代码" width="20"></a>
+  <a href="https://huggingface.co/Skywalker0410/CodingDINO"><img src="assets/icons/huggingface.svg" alt="Hugging Face" width="20"></a>
+
 - **Turns Matter: Advancing Streaming Video RL via Turn-Level Credit** (2026.11) \
   **描述**: TurnWise 将 GRPO 用于流式视频理解，通过为后续轮次补入静默动作来评分前缀，为每次“回复或等待”决策构造独立的组相对优势。它先在轮次内平均 token 损失，再跨轮次平均，使简短的等待决策获得同等权重；无需额外 rollout 或学习型 critic 即可提升流式交互表现。 \
   <a href="https://arxiv.org/abs/2611.06728"><img src="assets/icons/arxiv.svg" alt="论文" width="20"></a>

@@ -857,6 +857,13 @@
 
 ## Multimodal RL
 
+- **CodingDINO: Learning to Represent What We See as Code with Agentic Reinforcement Learning** (2026.11) \
+  **Description**: CodingDINO trains an agent to write, render, inspect, and revise executable code that reconstructs 2D and 3D images and videos. Its multi-turn reinforcement learning rewards valid execution and visual agreement with the target using frozen DINO features and relative depth, learning code-based visual representations across six benchmarks. \
+  <a href="https://arxiv.org/abs/2611.40817"><img src="assets/icons/arxiv.svg" alt="Paper" width="20"></a>
+  <a href="https://skywalker-yqz.github.io/CodingDINO/"><img src="assets/icons/project.svg" alt="Project" width="20"></a>
+  <a href="https://github.com/Skywalker-yqz/CodingDINO"><img src="assets/icons/github.svg" alt="Code" width="20"></a>
+  <a href="https://huggingface.co/Skywalker0410/CodingDINO"><img src="assets/icons/huggingface.svg" alt="Hugging Face" width="20"></a>
+
 - **Turns Matter: Advancing Streaming Video RL via Turn-Level Credit** (2026.11) \
   **Description**: TurnWise adapts GRPO to streaming video understanding by scoring silence-completed prefixes to assign each respond-or-wait decision its own group-relative advantage. It averages token losses within turns and then across turns so short waiting decisions receive equal weight, improving streaming performance without a learned critic or extra rollouts. \
   <a href="https://arxiv.org/abs/2611.06728"><img src="assets/icons/arxiv.svg" alt="Paper" width="20"></a>
