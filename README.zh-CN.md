@@ -317,6 +317,13 @@
 
 ## 评测
 
+- **Rethinking Text Simplification Evaluation as Preference Learning** (2026.12) \
+  **描述**: SIMPLE Score 将文本简化评测转化为偏好学习问题，无需参考文本即可同时预测可解释的质量分数及其不确定性。在多个评测基准上，它与人工判断的一致性优于已有指标，并能泛化到域外文本。 \
+  <a href="https://arxiv.org/abs/2612.06254"><img src="assets/icons/arxiv.svg" alt="论文" width="20"></a>
+  <a href="https://huggingface.co/spaces/mpapucci/simple-score"><img src="assets/icons/project.svg" alt="项目" width="20"></a>
+  <a href="https://github.com/michelepapucci/simple-score"><img src="assets/icons/github.svg" alt="代码" width="20"></a>
+  <a href="https://huggingface.co/mpapucci/simple-score-large"><img src="assets/icons/huggingface.svg" alt="Hugging Face" width="20"></a>
+
 - **AltRA-Test: An Alternative Annotator Test for LLM Judges Without Shared Annotators** (2026.11) \
   **描述**: AltRA-Test 通过 bootstrap 重采样，比较纯人工标注小组与一名人工标注员被 LLM 替换后的小组之间的标注一致性，即使不同样本由不同标注员标注也适用。论文在涵盖文本、图像、音频和视频的 20 个数据集上，检验何时可以有统计依据地用 LLM 替代人工标注员。 \
   <a href="https://arxiv.org/abs/2611.26073"><img src="assets/icons/arxiv.svg" alt="论文" width="20"></a>

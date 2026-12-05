@@ -11,9 +11,9 @@ toc: false
   <p class="eyebrow">研究分类</p>
   <p class="category-summary">基础模型报告、推理方法、长上下文语言建模、代码与推理系统研究。</p>
   <div class="stat-strip compact-strip">
-    <div><strong>32</strong><span>论文</span></div>
-    <div><strong>93</strong><span>资源链接</span></div>
-    <div><strong>2026.11</strong><span>最新月份</span></div>
+    <div><strong>33</strong><span>论文</span></div>
+    <div><strong>97</strong><span>资源链接</span></div>
+    <div><strong>2026.12</strong><span>最新月份</span></div>
   </div>
   <nav class="section-nav" aria-label="子分类">
     <a href="#foundation-models">基础模型</a>
@@ -459,10 +459,24 @@ toc: false
 </section>
 <section class="paper-section" id="evaluation">
   <div class="section-heading compact">
-    <p class="eyebrow">1 篇论文</p>
+    <p class="eyebrow">2 篇论文</p>
     <h2>评测</h2>
   </div>
   <div class="paper-grid">
+<article class="paper-card" id="rethinking-text-simplification-evaluation-as-preference-learning">
+  <div class="paper-meta">
+    <span>2026.12</span>
+    <span>评测</span>
+  </div>
+  <h3>Rethinking Text Simplification Evaluation as Preference Learning</h3>
+  <p>SIMPLE Score 将文本简化评测转化为偏好学习问题，无需参考文本即可同时预测可解释的质量分数及其不确定性。在多个评测基准上，它与人工判断的一致性优于已有指标，并能泛化到域外文本。</p>
+  <div class="paper-links">
+<a class="resource-link" href="https://arxiv.org/abs/2612.06254" target="_blank" rel="noopener"><img src="../../assets/icons/arxiv.svg" alt="" aria-hidden="true" />论文</a>
+<a class="resource-link" href="https://huggingface.co/spaces/mpapucci/simple-score" target="_blank" rel="noopener"><img src="../../assets/icons/project.svg" alt="" aria-hidden="true" />项目</a>
+<a class="resource-link" href="https://github.com/michelepapucci/simple-score" target="_blank" rel="noopener"><img src="../../assets/icons/github.svg" alt="" aria-hidden="true" />代码</a>
+<a class="resource-link" href="https://huggingface.co/mpapucci/simple-score-large" target="_blank" rel="noopener"><img src="../../assets/icons/huggingface.svg" alt="" aria-hidden="true" />Hugging Face</a>
+  </div>
+</article>
 <article class="paper-card" id="altra-test-an-alternative-annotator-test-for-llm-judges-without-shared-annotators">
   <div class="paper-meta">
     <span>2026.11</span>

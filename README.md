@@ -318,6 +318,13 @@
 
 ## Evaluation
 
+- **Rethinking Text Simplification Evaluation as Preference Learning** (2026.12) \
+  **Description**: SIMPLE Score reframes text simplification evaluation as preference learning and predicts both a reference-free quality score and its uncertainty. Across evaluation benchmarks, it agrees more closely with human judgments than prior metrics and generalizes to out-of-domain text. \
+  <a href="https://arxiv.org/abs/2612.06254"><img src="assets/icons/arxiv.svg" alt="Paper" width="20"></a>
+  <a href="https://huggingface.co/spaces/mpapucci/simple-score"><img src="assets/icons/project.svg" alt="Project" width="20"></a>
+  <a href="https://github.com/michelepapucci/simple-score"><img src="assets/icons/github.svg" alt="Code" width="20"></a>
+  <a href="https://huggingface.co/mpapucci/simple-score-large"><img src="assets/icons/huggingface.svg" alt="Hugging Face" width="20"></a>
+
 - **AltRA-Test: An Alternative Annotator Test for LLM Judges Without Shared Annotators** (2026.11) \
   **Description**: AltRA-Test uses bootstrap resampling to compare inter-annotator agreement between all-human panels and panels with one human annotation replaced by an LLM judgment, even when items have different human annotators. Across 20 text, image, audio, and video datasets, it tests when replacing a human annotator with an LLM is statistically justified. \
   <a href="https://arxiv.org/abs/2611.26073"><img src="assets/icons/arxiv.svg" alt="Paper" width="20"></a>

@@ -10,10 +10,10 @@ toc: false
   <p class="eyebrow">Research atlas</p>
   <p class="category-summary">Browse the paper catalog by research category or jump into the newest curated entries.</p>
   <div class="stat-strip">
-    <div><strong>236</strong><span>Papers</span></div>
+    <div><strong>237</strong><span>Papers</span></div>
     <div><strong>11</strong><span>Categories</span></div>
-    <div><strong>587</strong><span>Resource links</span></div>
-    <div><strong>2026.11</strong><span>Latest month</span></div>
+    <div><strong>591</strong><span>Resource links</span></div>
+    <div><strong>2026.12</strong><span>Latest month</span></div>
   </div>
 </section>
 
@@ -33,11 +33,11 @@ toc: false
   </div>
 </a>
 <a class="category-card" href="llms.html">
-  <span class="category-count">32 papers</span>
+  <span class="category-count">33 papers</span>
   <h3>LLMs</h3>
   <p>Foundation model reports, inference methods, long-context language modeling, coding, and reasoning systems.</p>
   <div class="category-foot">
-    <span>2026.11</span>
+    <span>2026.12</span>
     <span>Detection, Evaluation, Foundation Models, Inference, Interpretability</span>
   </div>
 </a>
@@ -131,6 +131,11 @@ toc: false
     <h2>Recent Papers</h2>
   </div>
   <div class="recent-list">
+<a class="recent-row" href="llms.html#rethinking-text-simplification-evaluation-as-preference-learning">
+  <span>2026.12</span>
+  <strong>Rethinking Text Simplification Evaluation as Preference Learning</strong>
+  <em>LLMs</em>
+</a>
 <a class="recent-row" href="attention.html#muir-linear-attention-with-sensitivity-allocated-gating-and-matched-filter-readout">
   <span>2026.11</span>
   <strong>Muir: Linear Attention with Sensitivity-Allocated Gating and Matched-Filter Readout</strong>
@@ -164,11 +169,6 @@ toc: false
 <a class="recent-row" href="multimodal-llms.html#jvt-just-video-transformer-makes-pixel-space-video-diffusion-simple">
   <span>2026.11</span>
   <strong>JVT: Just Video Transformer makes pixel-space video diffusion simple</strong>
-  <em>Multimodal LLMs</em>
-</a>
-<a class="recent-row" href="multimodal-llms.html#hiuni-harmonizing-understanding-and-generation-in-shared-visual-space">
-  <span>2026.11</span>
-  <strong>HiUni: Harmonizing Understanding and Generation in Shared Visual Space</strong>
   <em>Multimodal LLMs</em>
 </a>
   </div>
