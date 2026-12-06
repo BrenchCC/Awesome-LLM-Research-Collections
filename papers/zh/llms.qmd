@@ -11,8 +11,8 @@ toc: false
   <p class="eyebrow">研究分类</p>
   <p class="category-summary">基础模型报告、推理方法、长上下文语言建模、代码与推理系统研究。</p>
   <div class="stat-strip compact-strip">
-    <div><strong>33</strong><span>论文</span></div>
-    <div><strong>97</strong><span>资源链接</span></div>
+    <div><strong>34</strong><span>论文</span></div>
+    <div><strong>100</strong><span>资源链接</span></div>
     <div><strong>2026.12</strong><span>最新月份</span></div>
   </div>
   <nav class="section-nav" aria-label="子分类">
@@ -26,10 +26,23 @@ toc: false
 
 <section class="paper-section" id="foundation-models">
   <div class="section-heading compact">
-    <p class="eyebrow">19 篇论文</p>
+    <p class="eyebrow">20 篇论文</p>
     <h2>基础模型</h2>
   </div>
   <div class="paper-grid">
+<article class="paper-card" id="recurloop-transformer-superposition-across-depth-and-tokens">
+  <div class="paper-meta">
+    <span>2026.12</span>
+    <span>基础模型</span>
+  </div>
+  <h3>Recurloop Transformer: Superposition Across Depth and Tokens</h3>
+  <p>Recurloop 在单个 token 内复用共享 Transformer 层，并将最终隐状态传递给下一个 token；门控反馈与非对称双流路由缓解当前 token 信息和历史信息之间的冲突。在相同 token 数与 FLOPs 下，它在 113M 至 1.3B 参数规模上优于标准及循环基线，FLOP 效率最高提升 2.39 倍。</p>
+  <div class="paper-links">
+<a class="resource-link" href="https://arxiv.org/abs/2612.03907" target="_blank" rel="noopener"><img src="../../assets/icons/arxiv.svg" alt="" aria-hidden="true" />论文</a>
+<a class="resource-link" href="https://github.com/zgcagi/Recurloop" target="_blank" rel="noopener"><img src="../../assets/icons/github.svg" alt="" aria-hidden="true" />代码</a>
+<a class="resource-link" href="https://huggingface.co/collections/zgcagi/recurloop" target="_blank" rel="noopener"><img src="../../assets/icons/huggingface.svg" alt="" aria-hidden="true" />Hugging Face</a>
+  </div>
+</article>
 <article class="paper-card" id="bdh-cq-in-context-learning-with-recurrent-latent-reasoning">
   <div class="paper-meta">
     <span>2026.08</span>

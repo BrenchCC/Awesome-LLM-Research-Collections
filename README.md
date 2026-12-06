@@ -126,6 +126,12 @@
 
 ## Foundation Models
 
+- **Recurloop Transformer: Superposition Across Depth and Tokens** (2026.12) \
+  **Description**: Recurloop reuses shared Transformer layers within tokens and carries final hidden states across tokens, using gated feedback and asymmetric two-stream routing to avoid conflicts between current-token and historical information. At matched tokens and FLOPs, it improves over standard and looped baselines from 113M to 1.3B parameters, reaching up to 2.39x FLOP efficiency. \
+  <a href="https://arxiv.org/abs/2612.03907"><img src="assets/icons/arxiv.svg" alt="Paper" width="20"></a>
+  <a href="https://github.com/zgcagi/Recurloop"><img src="assets/icons/github.svg" alt="Code" width="20"></a>
+  <a href="https://huggingface.co/collections/zgcagi/recurloop"><img src="assets/icons/huggingface.svg" alt="Hugging Face" width="20"></a>
+
 - **BDH-CQ: In-Context Learning with Recurrent Latent Reasoning** (2026.08) \
   **Description**: BDH-CQ combines in-context learning through continuously updated recurrent memory with iterative reasoning in a high-dimensional latent space, without verbalizing intermediate reasoning. On ARC-AGI-1, its 150M-parameter configuration attains 29.5% pass@2 at a computed cost of $0.0007 per task, improving the reported cost-accuracy frontier. \
   <a href="https://arxiv.org/abs/2608.09888"><img src="assets/icons/arxiv.svg" alt="Paper" width="20"></a>
