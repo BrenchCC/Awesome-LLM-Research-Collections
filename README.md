@@ -340,6 +340,13 @@
 
 ## Video Generation
 
+- **Vidu S3: Real-Time Interaction, Editing, and Code-Driven Gaming** (2026.12) \
+  **Description**: Vidu S3 is a family of real-time video models for interactive characters, live video editing, and code-driven gaming. Its Avatar and Editing models respond to streaming inputs, while Game renders stylized gameplay from code written and updated by agents. \
+  <a href="https://arxiv.org/abs/2612.05429"><img src="assets/icons/arxiv.svg" alt="Paper" width="20"></a>
+  <a href="https://www.vidu.com/vidu-stream"><img src="assets/icons/project.svg" alt="Project" width="20"></a>
+  <a href="https://github.com/shengshu-ai/Vidu-S3"><img src="assets/icons/github.svg" alt="Code" width="20"></a>
+  <a href="https://huggingface.co/GensPI/Vidu-S3"><img src="assets/icons/huggingface.svg" alt="Hugging Face" width="20"></a>
+
 - **JVT: Just Video Transformer makes pixel-space video diffusion simple** (2026.11) \
   **Description**: JVT uses a large-patch diffusion transformer to generate videos directly in pixel space without a pretrained autoencoder or specialized multi-stage architecture. It also jointly generates camera-conditioned RGB video and disparity, improving camera following while providing explicit scene geometry. \
   <a href="https://arxiv.org/abs/2611.18549"><img src="assets/icons/arxiv.svg" alt="Paper" width="20"></a>

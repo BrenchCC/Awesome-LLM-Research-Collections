@@ -11,9 +11,9 @@ toc: false
   <p class="eyebrow">Research category</p>
   <p class="category-summary">Vision-language, video-language, and VLA research that connects perception with language reasoning.</p>
   <div class="stat-strip compact-strip">
-    <div><strong>28</strong><span>Papers</span></div>
-    <div><strong>90</strong><span>Resource links</span></div>
-    <div><strong>2026.11</strong><span>Latest month</span></div>
+    <div><strong>29</strong><span>Papers</span></div>
+    <div><strong>94</strong><span>Resource links</span></div>
+    <div><strong>2026.12</strong><span>Latest month</span></div>
   </div>
   <nav class="section-nav" aria-label="Subcategories">
     <a href="#video-generation">Video Generation</a>
@@ -25,10 +25,24 @@ toc: false
 
 <section class="paper-section" id="video-generation">
   <div class="section-heading compact">
-    <p class="eyebrow">2 papers</p>
+    <p class="eyebrow">3 papers</p>
     <h2>Video Generation</h2>
   </div>
   <div class="paper-grid">
+<article class="paper-card" id="vidu-s3-real-time-interaction-editing-and-code-driven-gaming">
+  <div class="paper-meta">
+    <span>2026.12</span>
+    <span>Video Generation</span>
+  </div>
+  <h3>Vidu S3: Real-Time Interaction, Editing, and Code-Driven Gaming</h3>
+  <p>Vidu S3 is a family of real-time video models for interactive characters, live video editing, and code-driven gaming. Its Avatar and Editing models respond to streaming inputs, while Game renders stylized gameplay from code written and updated by agents.</p>
+  <div class="paper-links">
+<a class="resource-link" href="https://arxiv.org/abs/2612.05429" target="_blank" rel="noopener"><img src="../../assets/icons/arxiv.svg" alt="" aria-hidden="true" />Paper</a>
+<a class="resource-link" href="https://www.vidu.com/vidu-stream" target="_blank" rel="noopener"><img src="../../assets/icons/project.svg" alt="" aria-hidden="true" />Project</a>
+<a class="resource-link" href="https://github.com/shengshu-ai/Vidu-S3" target="_blank" rel="noopener"><img src="../../assets/icons/github.svg" alt="" aria-hidden="true" />Code</a>
+<a class="resource-link" href="https://huggingface.co/GensPI/Vidu-S3" target="_blank" rel="noopener"><img src="../../assets/icons/huggingface.svg" alt="" aria-hidden="true" />Hugging Face</a>
+  </div>
+</article>
 <article class="paper-card" id="jvt-just-video-transformer-makes-pixel-space-video-diffusion-simple">
   <div class="paper-meta">
     <span>2026.11</span>

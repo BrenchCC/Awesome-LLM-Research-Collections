@@ -11,9 +11,9 @@ toc: false
   <p class="eyebrow">研究分类</p>
   <p class="category-summary">连接视觉、视频、动作与语言推理的多模态理解和生成研究。</p>
   <div class="stat-strip compact-strip">
-    <div><strong>28</strong><span>论文</span></div>
-    <div><strong>90</strong><span>资源链接</span></div>
-    <div><strong>2026.11</strong><span>最新月份</span></div>
+    <div><strong>29</strong><span>论文</span></div>
+    <div><strong>94</strong><span>资源链接</span></div>
+    <div><strong>2026.12</strong><span>最新月份</span></div>
   </div>
   <nav class="section-nav" aria-label="子分类">
     <a href="#video-generation">视频生成</a>
@@ -25,10 +25,24 @@ toc: false
 
 <section class="paper-section" id="video-generation">
   <div class="section-heading compact">
-    <p class="eyebrow">2 篇论文</p>
+    <p class="eyebrow">3 篇论文</p>
     <h2>视频生成</h2>
   </div>
   <div class="paper-grid">
+<article class="paper-card" id="vidu-s3-real-time-interaction-editing-and-code-driven-gaming">
+  <div class="paper-meta">
+    <span>2026.12</span>
+    <span>视频生成</span>
+  </div>
+  <h3>Vidu S3: Real-Time Interaction, Editing, and Code-Driven Gaming</h3>
+  <p>Vidu S3 是面向角色交互、实时视频编辑和代码驱动游戏的实时视频模型系列。其中 Avatar 和 Editing 模型响应流式输入，Game 则将智能体编写并持续更新的代码渲染为指定风格的游戏画面。</p>
+  <div class="paper-links">
+<a class="resource-link" href="https://arxiv.org/abs/2612.05429" target="_blank" rel="noopener"><img src="../../assets/icons/arxiv.svg" alt="" aria-hidden="true" />论文</a>
+<a class="resource-link" href="https://www.vidu.com/vidu-stream" target="_blank" rel="noopener"><img src="../../assets/icons/project.svg" alt="" aria-hidden="true" />项目</a>
+<a class="resource-link" href="https://github.com/shengshu-ai/Vidu-S3" target="_blank" rel="noopener"><img src="../../assets/icons/github.svg" alt="" aria-hidden="true" />代码</a>
+<a class="resource-link" href="https://huggingface.co/GensPI/Vidu-S3" target="_blank" rel="noopener"><img src="../../assets/icons/huggingface.svg" alt="" aria-hidden="true" />Hugging Face</a>
+  </div>
+</article>
 <article class="paper-card" id="jvt-just-video-transformer-makes-pixel-space-video-diffusion-simple">
   <div class="paper-meta">
     <span>2026.11</span>

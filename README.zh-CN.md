@@ -339,6 +339,13 @@
 
 ## 视频生成
 
+- **Vidu S3: Real-Time Interaction, Editing, and Code-Driven Gaming** (2026.12) \
+  **描述**: Vidu S3 是面向角色交互、实时视频编辑和代码驱动游戏的实时视频模型系列。其中 Avatar 和 Editing 模型响应流式输入，Game 则将智能体编写并持续更新的代码渲染为指定风格的游戏画面。 \
+  <a href="https://arxiv.org/abs/2612.05429"><img src="assets/icons/arxiv.svg" alt="论文" width="20"></a>
+  <a href="https://www.vidu.com/vidu-stream"><img src="assets/icons/project.svg" alt="项目" width="20"></a>
+  <a href="https://github.com/shengshu-ai/Vidu-S3"><img src="assets/icons/github.svg" alt="代码" width="20"></a>
+  <a href="https://huggingface.co/GensPI/Vidu-S3"><img src="assets/icons/huggingface.svg" alt="Hugging Face" width="20"></a>
+
 - **JVT: Just Video Transformer makes pixel-space video diffusion simple** (2026.11) \
   **描述**: JVT 使用大 patch 扩散 Transformer 直接在像素空间生成视频，无需预训练自编码器或专门的多阶段架构。它还能在相机轨迹条件下联合生成 RGB 视频与视差，在改善相机跟随效果的同时提供显式场景几何信息。 \
   <a href="https://arxiv.org/abs/2611.18549"><img src="assets/icons/arxiv.svg" alt="论文" width="20"></a>
