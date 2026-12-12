@@ -11,8 +11,8 @@ toc: false
   <p class="eyebrow">Research category</p>
   <p class="category-summary">Foundation model reports, inference methods, long-context language modeling, coding, and reasoning systems.</p>
   <div class="stat-strip compact-strip">
-    <div><strong>34</strong><span>Papers</span></div>
-    <div><strong>100</strong><span>Resource links</span></div>
+    <div><strong>35</strong><span>Papers</span></div>
+    <div><strong>102</strong><span>Resource links</span></div>
     <div><strong>2026.12</strong><span>Latest month</span></div>
   </div>
   <nav class="section-nav" aria-label="Subcategories">
@@ -26,7 +26,7 @@ toc: false
 
 <section class="paper-section" id="foundation-models">
   <div class="section-heading compact">
-    <p class="eyebrow">20 papers</p>
+    <p class="eyebrow">21 papers</p>
     <h2>Foundation Models</h2>
   </div>
   <div class="paper-grid">
@@ -41,6 +41,18 @@ toc: false
 <a class="resource-link" href="https://arxiv.org/abs/2612.03907" target="_blank" rel="noopener"><img src="../../assets/icons/arxiv.svg" alt="" aria-hidden="true" />Paper</a>
 <a class="resource-link" href="https://github.com/zgcagi/Recurloop" target="_blank" rel="noopener"><img src="../../assets/icons/github.svg" alt="" aria-hidden="true" />Code</a>
 <a class="resource-link" href="https://huggingface.co/collections/zgcagi/recurloop" target="_blank" rel="noopener"><img src="../../assets/icons/huggingface.svg" alt="" aria-hidden="true" />Hugging Face</a>
+  </div>
+</article>
+<article class="paper-card" id="minimax-m4-scaling-model-intelligence-under-compute-constraints">
+  <div class="paper-meta">
+    <span>2026.12</span>
+    <span>Foundation Models</span>
+  </div>
+  <h3>MiniMax-M4: Scaling Model Intelligence Under Compute Constraints</h3>
+  <p>MiniMax-M4 is a natively multimodal MoE foundation model with 2.74T total parameters, 66B active parameters per token, and a 1M-token context window. It combines hardware-aware model-system co-design, sparse attention and SSD-backed KV caching, and multi-teacher on-policy distillation to scale training and inference under compute constraints.</p>
+  <div class="paper-links">
+<a class="resource-link" href="https://arxiv.org/abs/2612.11484" target="_blank" rel="noopener"><img src="../../assets/icons/arxiv.svg" alt="" aria-hidden="true" />Paper</a>
+<a class="resource-link" href="https://www.minimax.io/blog/m4" target="_blank" rel="noopener"><img src="../../assets/icons/project.svg" alt="" aria-hidden="true" />Project</a>
   </div>
 </article>
 <article class="paper-card" id="bdh-cq-in-context-learning-with-recurrent-latent-reasoning">

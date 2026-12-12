@@ -131,6 +131,11 @@
   <a href="https://github.com/zgcagi/Recurloop"><img src="assets/icons/github.svg" alt="代码" width="20"></a>
   <a href="https://huggingface.co/collections/zgcagi/recurloop"><img src="assets/icons/huggingface.svg" alt="Hugging Face" width="20"></a>
 
+- **MiniMax-M4: Scaling Model Intelligence Under Compute Constraints** (2026.12) \
+  **描述**: MiniMax-M4 是原生多模态 MoE 基础模型，总参数量为 2.74T，每个 token 激活 66B 参数，支持 100 万 token 上下文。它结合面向硬件的模型与系统协同设计、稀疏注意力与基于 SSD 的 KV 缓存，以及多教师在线策略蒸馏，在计算资源受限时扩展训练和推理能力。 \
+  <a href="https://arxiv.org/abs/2612.11484"><img src="assets/icons/arxiv.svg" alt="论文" width="20"></a>
+  <a href="https://www.minimax.io/blog/m4"><img src="assets/icons/project.svg" alt="项目" width="20"></a>
+
 - **BDH-CQ: In-Context Learning with Recurrent Latent Reasoning** (2026.08) \
   **描述**: BDH-CQ 将通过持续更新的循环记忆实现的上下文学习，与高维潜在空间中的迭代推理相结合，无需将中间推理过程语言化。其 150M 参数配置在 ARC-AGI-1 上以每任务 $0.0007 的计算成本达到 29.5% 的 pass@2，改进了已有的成本—准确率前沿。 \
   <a href="https://arxiv.org/abs/2608.09888"><img src="assets/icons/arxiv.svg" alt="论文" width="20"></a>
