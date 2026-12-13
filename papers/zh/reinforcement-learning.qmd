@@ -11,9 +11,9 @@ toc: false
   <p class="eyebrow">研究分类</p>
   <p class="category-summary">奖励建模、RLHF 类优化、推理强化学习、智能体强化学习和 VLA 策略学习。</p>
   <div class="stat-strip compact-strip">
-    <div><strong>74</strong><span>论文</span></div>
-    <div><strong>159</strong><span>资源链接</span></div>
-    <div><strong>2026.11</strong><span>最新月份</span></div>
+    <div><strong>75</strong><span>论文</span></div>
+    <div><strong>163</strong><span>资源链接</span></div>
+    <div><strong>2026.12</strong><span>最新月份</span></div>
   </div>
   <nav class="section-nav" aria-label="子分类">
     <a href="#policy-optimization">策略优化</a>
@@ -705,10 +705,24 @@ toc: false
 </section>
 <section class="paper-section" id="agentic-rl">
   <div class="section-heading compact">
-    <p class="eyebrow">21 篇论文</p>
+    <p class="eyebrow">22 篇论文</p>
     <h2>智能体强化学习</h2>
   </div>
   <div class="paper-grid">
+<article class="paper-card" id="oscp-ordered-state-change-prediction-for-reinforcement-learning-of-agents">
+  <div class="paper-meta">
+    <span>2026.12</span>
+    <span>智能体强化学习</span>
+  </div>
+  <h3>OSCP: Ordered State-Change Prediction for Reinforcement Learning of Agents</h3>
+  <p>OSCP 为智能体强化学习加入辅助目标，利用当前策略的成功轨迹，按时间顺序预测直至任务完成的关键状态变化。联合训练在 ALFWorld 和 WebShop 上比 GRPO 获得更高成功率，且无需额外环境交互、独立世界模型或推理时开销。</p>
+  <div class="paper-links">
+<a class="resource-link" href="https://arxiv.org/abs/2612.13675" target="_blank" rel="noopener"><img src="../../assets/icons/arxiv.svg" alt="" aria-hidden="true" />论文</a>
+<a class="resource-link" href="https://zyy182.github.io/OSCP/" target="_blank" rel="noopener"><img src="../../assets/icons/project.svg" alt="" aria-hidden="true" />项目</a>
+<a class="resource-link" href="https://github.com/zyy182/OSCP" target="_blank" rel="noopener"><img src="../../assets/icons/github.svg" alt="" aria-hidden="true" />代码</a>
+<a class="resource-link" href="https://huggingface.co/yaoyinZhang/OSCP-Qwen2.5-7B-Instruct-ALFWorld" target="_blank" rel="noopener"><img src="../../assets/icons/huggingface.svg" alt="" aria-hidden="true" />Hugging Face</a>
+  </div>
+</article>
 <article class="paper-card" id="memrsi-learning-self-improving-memory-agents-via-recursive-policy-harness-evolution">
   <div class="paper-meta">
     <span>2026.11</span>

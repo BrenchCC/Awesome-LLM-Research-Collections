@@ -973,6 +973,13 @@
 
 ## 智能体强化学习
 
+- **OSCP: Ordered State-Change Prediction for Reinforcement Learning of Agents** (2026.12) \
+  **描述**: OSCP 为智能体强化学习加入辅助目标，利用当前策略的成功轨迹，按时间顺序预测直至任务完成的关键状态变化。联合训练在 ALFWorld 和 WebShop 上比 GRPO 获得更高成功率，且无需额外环境交互、独立世界模型或推理时开销。 \
+  <a href="https://arxiv.org/abs/2612.13675"><img src="assets/icons/arxiv.svg" alt="论文" width="20"></a>
+  <a href="https://zyy182.github.io/OSCP/"><img src="assets/icons/project.svg" alt="项目" width="20"></a>
+  <a href="https://github.com/zyy182/OSCP"><img src="assets/icons/github.svg" alt="代码" width="20"></a>
+  <a href="https://huggingface.co/yaoyinZhang/OSCP-Qwen2.5-7B-Instruct-ALFWorld"><img src="assets/icons/huggingface.svg" alt="Hugging Face" width="20"></a>
+
 - **MemRSI: Learning Self-Improving Memory Agents via Recursive Policy-Harness Evolution** (2026.11) \
   **描述**: MemRSI 在多模态记忆环境中，通过 SFT 和状态条件 GRPO 训练个人记忆管理器，再让管理器修订自身的训练运行框架，并仅在后续学习提升记忆效用时保留修订。在三个长期对话记忆基准上，其平均评判分数比最强的受控基线高 8.6 分。 \
   <a href="https://arxiv.org/abs/2611.36706"><img src="assets/icons/arxiv.svg" alt="论文" width="20"></a>

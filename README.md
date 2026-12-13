@@ -974,6 +974,13 @@
 
 ## Agentic RL
 
+- **OSCP: Ordered State-Change Prediction for Reinforcement Learning of Agents** (2026.12) \
+  **Description**: OSCP adds an auxiliary objective to agent reinforcement learning that uses successful on-policy rollouts to predict task-relevant state changes in temporal order until task completion. Joint training improves ALFWorld and WebShop success rates over GRPO without extra environment interactions, a separate world model, or inference-time overhead. \
+  <a href="https://arxiv.org/abs/2612.13675"><img src="assets/icons/arxiv.svg" alt="Paper" width="20"></a>
+  <a href="https://zyy182.github.io/OSCP/"><img src="assets/icons/project.svg" alt="Project" width="20"></a>
+  <a href="https://github.com/zyy182/OSCP"><img src="assets/icons/github.svg" alt="Code" width="20"></a>
+  <a href="https://huggingface.co/yaoyinZhang/OSCP-Qwen2.5-7B-Instruct-ALFWorld"><img src="assets/icons/huggingface.svg" alt="Hugging Face" width="20"></a>
+
 - **MemRSI: Learning Self-Improving Memory Agents via Recursive Policy-Harness Evolution** (2026.11) \
   **Description**: MemRSI trains a personal-memory manager with SFT and state-conditioned GRPO in a multimodal memory environment, then lets it revise its own learning harness when further training improves memory utility. Across three long-term conversational-memory benchmarks, it raises the average judge score by 8.6 points over the strongest controlled baseline. \
   <a href="https://arxiv.org/abs/2611.36706"><img src="assets/icons/arxiv.svg" alt="Paper" width="20"></a>
