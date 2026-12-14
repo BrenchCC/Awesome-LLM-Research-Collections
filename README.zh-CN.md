@@ -533,6 +533,12 @@
 
 # 嵌入模型
 
+- **WeMM-Embedding-Omni: Pushing the Embedding Frontier Across Modalities, Tasks, and Scales** (2026.12) \
+  **描述**: WeMM-Embedding-Omni 是参数规模从 0.9B 到 35B-A3B 的通用嵌入模型系列，可将文本、图像、视觉文档、音频及含音频的视频映射到共享向量空间。其三阶段训练结合全模态对齐、多教师蒸馏与闭集决策任务，在多项多模态嵌入基准上取得领先表现。 \
+  <a href="https://arxiv.org/abs/2612.15097"><img src="assets/icons/arxiv.svg" alt="论文" width="20"></a>
+  <a href="https://github.com/Tencent/WeMM-Embedding"><img src="assets/icons/github.svg" alt="代码" width="20"></a>
+  <a href="https://huggingface.co/collections/tencent/wemm-embedding"><img src="assets/icons/huggingface.svg" alt="Hugging Face" width="20"></a>
+
 - **Qwen3 Embedding: Advancing Text Embedding and Reranking Through Foundation Models** (2025.06) \
   **描述**: 该论文提出 Qwen3 Embedding，一个基于 Qwen3 基础模型构建的文本嵌入与重排序模型系列，结合多阶段训练、模型合并和 LLM 合成的多语言数据。该系列覆盖 0.6B、4B 和 8B 规模，并在多语言嵌入、检索、重排序、代码检索和跨语言检索基准上取得领先表现。 \
   <a href="https://arxiv.org/abs/2506.05176"><img src="assets/icons/arxiv.svg" alt="论文" width="20"></a>

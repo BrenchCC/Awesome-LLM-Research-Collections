@@ -534,6 +534,12 @@
 
 # Embeddings
 
+- **WeMM-Embedding-Omni: Pushing the Embedding Frontier Across Modalities, Tasks, and Scales** (2026.12) \
+  **Description**: WeMM-Embedding-Omni is a family of universal embedding models spanning 0.9B to 35B-A3B parameters that maps text, images, visual documents, audio, and audio-visual video into a shared space. Its three-stage training combines omnimodal alignment, multi-teacher distillation, and closed-set decision tasks, achieving leading results across multimodal embedding benchmarks. \
+  <a href="https://arxiv.org/abs/2612.15097"><img src="assets/icons/arxiv.svg" alt="Paper" width="20"></a>
+  <a href="https://github.com/Tencent/WeMM-Embedding"><img src="assets/icons/github.svg" alt="Code" width="20"></a>
+  <a href="https://huggingface.co/collections/tencent/wemm-embedding"><img src="assets/icons/huggingface.svg" alt="Hugging Face" width="20"></a>
+
 - **Qwen3 Embedding: Advancing Text Embedding and Reranking Through Foundation Models** (2025.06) \
   **Description**: This paper introduces Qwen3 Embedding, a family of text embedding and reranking models built on Qwen3 foundation models with a multi-stage training pipeline, model merging, and LLM-synthesized multilingual data. The series covers 0.6B, 4B, and 8B sizes and achieves state-of-the-art results across multilingual embedding, retrieval, reranking, code retrieval, and cross-lingual benchmarks. \
   <a href="https://arxiv.org/abs/2506.05176"><img src="assets/icons/arxiv.svg" alt="Paper" width="20"></a>
