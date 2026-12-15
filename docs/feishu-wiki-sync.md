@@ -107,7 +107,7 @@ python scripts/sync_feishu_wiki.py --apply
 ## 内容规则
 
 - 所有页面开头只介绍文档主题、收录范围和阅读用途，不展示同步警告或实现细节；来源路径与 Git commit 统一放在正文末尾的“文档信息”区域。
-- 论文从 `README.md` 和 `README.zh-CN.md` 的结构化条目生成，每种语言按 10 个研究分类成页。
+- 论文从 `README.md` 和 `README.zh-CN.md` 的结构化条目生成，按两份目录中实际的论文一级分类分别生成对应语言的页面。
 - 笔记读取 `notes/en/` 和 `notes/zh/` 的正文 QMD；YAML front matter 被移除，callout 转为引用块，表格、代码和公式保留。
 - 本地图片改写为 lark-cli 相对媒体引用；SVG 在临时目录转换为 PNG。缺失文件或单个媒体超过 20 MB 时检查失败。
 - 笔记附件严格按需启用：只有同时出现在 QMD `resources` 与 `other-links` 中的本地 `.pdf`/`.tex` 才会转换成 `<source>` 资源块。文件存在、目录扫描或通配符均不构成授权；中英配对页面必须使用相同的规范化路径和顺序。
