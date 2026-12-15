@@ -98,6 +98,8 @@ CATEGORY_SLUGS = {
     "智能体评测": "agent-evaluation",
     "Memory": "memory",
     "记忆": "memory",
+    "Vision Encoders": "vision-encoders",
+    "视觉编码器": "vision-encoders",
     "Generative Visual Perception": "generative-visual-perception",
     "生成式视觉感知": "generative-visual-perception",
     "Object Detection": "object-detection",

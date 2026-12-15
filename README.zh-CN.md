@@ -47,6 +47,7 @@
   - [智能体评测](#智能体评测)
   - [记忆](#记忆)
 - [视觉](#视觉)
+  - [视觉编码器](#视觉编码器)
   - [生成式视觉感知](#生成式视觉感知)
   - [目标检测](#目标检测)
   - [OCR](#ocr)
@@ -1431,6 +1432,13 @@
   <a href="https://memagent-sialab.github.io/"><img src="assets/icons/project.svg" alt="项目" width="20"></a>
 
 # 视觉
+
+## 视觉编码器
+
+- **CausalViT: A Native Causal Vision Encoder at Million-Token Scale** (2026.12) \
+  **描述**: CausalViT 在帧内采用双向注意力，在帧间采用因果注意力。它用固定大小的循环状态概括长期时序信息，并通过有限窗口保留近期帧的细节，因此即使处理数百万个视觉 token，存储历史信息所需的显存也保持不变。 \
+  <a href="https://arxiv.org/abs/2612.11463"><img src="assets/icons/arxiv.svg" alt="论文" width="20"></a>
+  <a href="https://causalvit.github.io/"><img src="assets/icons/project.svg" alt="项目" width="20"></a>
 
 ## 生成式视觉感知
 

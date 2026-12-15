@@ -48,6 +48,7 @@
   - [Agent Evaluation](#agent-evaluation)
   - [Memory](#memory)
 - [Vision](#vision)
+  - [Vision Encoders](#vision-encoders)
   - [Generative Visual Perception](#generative-visual-perception)
   - [Object Detection](#object-detection)
   - [OCR](#ocr)
@@ -1432,6 +1433,13 @@
   <a href="https://memagent-sialab.github.io/"><img src="assets/icons/project.svg" alt="Project" width="20"></a>
 
 # Vision
+
+## Vision Encoders
+
+- **CausalViT: A Native Causal Vision Encoder at Million-Token Scale** (2026.12) \
+  **Description**: CausalViT combines bidirectional attention within each frame with causal attention across frames. A fixed-size recurrent state summarizes the distant past while a bounded window retains recent details, allowing the encoder to process millions of visual tokens with constant memory for history. \
+  <a href="https://arxiv.org/abs/2612.11463"><img src="assets/icons/arxiv.svg" alt="Paper" width="20"></a>
+  <a href="https://causalvit.github.io/"><img src="assets/icons/project.svg" alt="Project" width="20"></a>
 
 ## Generative Visual Perception
 

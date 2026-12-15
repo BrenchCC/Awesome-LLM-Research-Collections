@@ -10,9 +10,9 @@ toc: false
   <p class="eyebrow">研究图谱</p>
   <p class="category-summary">按研究分类浏览论文目录，或快速查看近期收录条目。</p>
   <div class="stat-strip">
-    <div><strong>242</strong><span>论文</span></div>
+    <div><strong>243</strong><span>论文</span></div>
     <div><strong>11</strong><span>分类</span></div>
-    <div><strong>607</strong><span>资源链接</span></div>
+    <div><strong>609</strong><span>资源链接</span></div>
     <div><strong>2026.12</strong><span>最新月份</span></div>
   </div>
 </section>
@@ -105,12 +105,12 @@ toc: false
   </div>
 </a>
 <a class="category-card" href="vision.html">
-  <span class="category-count">4 篇论文</span>
+  <span class="category-count">5 篇论文</span>
   <h3>视觉</h3>
   <p>对现代多模态系统有参考价值的计算机视觉方法。</p>
   <div class="category-foot">
-    <span>2026.11</span>
-    <span>OCR、生成式视觉感知、目标检测、语义对应</span>
+    <span>2026.12</span>
+    <span>OCR、生成式视觉感知、目标检测、视觉编码器、语义对应</span>
   </div>
 </a>
 <a class="category-card" href="auto-prompt.html">
@@ -161,14 +161,14 @@ toc: false
   <strong>OSCP: Ordered State-Change Prediction for Reinforcement Learning of Agents</strong>
   <em>强化学习</em>
 </a>
+<a class="recent-row" href="vision.html#causalvit-a-native-causal-vision-encoder-at-million-token-scale">
+  <span>2026.12</span>
+  <strong>CausalViT: A Native Causal Vision Encoder at Million-Token Scale</strong>
+  <em>视觉</em>
+</a>
 <a class="recent-row" href="attention.html#muir-linear-attention-with-sensitivity-allocated-gating-and-matched-filter-readout">
   <span>2026.11</span>
   <strong>Muir: Linear Attention with Sensitivity-Allocated Gating and Matched-Filter Readout</strong>
-  <em>注意力机制</em>
-</a>
-<a class="recent-row" href="attention.html#depthgraft-structural-regularization-through-hierarchical-cross-layer-kv-reconstruction">
-  <span>2026.11</span>
-  <strong>DepthGraft: Structural Regularization through Hierarchical Cross-Layer KV Reconstruction</strong>
   <em>注意力机制</em>
 </a>
   </div>

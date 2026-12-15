@@ -11,18 +11,39 @@ toc: false
   <p class="eyebrow">Research category</p>
   <p class="category-summary">Computer vision methods that are useful background for modern multimodal systems.</p>
   <div class="stat-strip compact-strip">
-    <div><strong>4</strong><span>Papers</span></div>
-    <div><strong>13</strong><span>Resource links</span></div>
-    <div><strong>2026.11</strong><span>Latest month</span></div>
+    <div><strong>5</strong><span>Papers</span></div>
+    <div><strong>15</strong><span>Resource links</span></div>
+    <div><strong>2026.12</strong><span>Latest month</span></div>
   </div>
   <nav class="section-nav" aria-label="Subcategories">
-    <a href="#generative-visual-perception">Generative Visual Perception</a>
+    <a href="#vision-encoders">Vision Encoders</a>
+<a href="#generative-visual-perception">Generative Visual Perception</a>
 <a href="#object-detection">Object Detection</a>
 <a href="#ocr">OCR</a>
 <a href="#semantic-correspondence">Semantic Correspondence</a>
   </nav>
 </section>
 
+<section class="paper-section" id="vision-encoders">
+  <div class="section-heading compact">
+    <p class="eyebrow">1 paper</p>
+    <h2>Vision Encoders</h2>
+  </div>
+  <div class="paper-grid">
+<article class="paper-card" id="causalvit-a-native-causal-vision-encoder-at-million-token-scale">
+  <div class="paper-meta">
+    <span>2026.12</span>
+    <span>Vision Encoders</span>
+  </div>
+  <h3>CausalViT: A Native Causal Vision Encoder at Million-Token Scale</h3>
+  <p>CausalViT combines bidirectional attention within each frame with causal attention across frames. A fixed-size recurrent state summarizes the distant past while a bounded window retains recent details, allowing the encoder to process millions of visual tokens with constant memory for history.</p>
+  <div class="paper-links">
+<a class="resource-link" href="https://arxiv.org/abs/2612.11463" target="_blank" rel="noopener"><img src="../../assets/icons/arxiv.svg" alt="" aria-hidden="true" />Paper</a>
+<a class="resource-link" href="https://causalvit.github.io/" target="_blank" rel="noopener"><img src="../../assets/icons/project.svg" alt="" aria-hidden="true" />Project</a>
+  </div>
+</article>
+  </div>
+</section>
 <section class="paper-section" id="generative-visual-perception">
   <div class="section-heading compact">
     <p class="eyebrow">1 paper</p>

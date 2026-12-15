@@ -11,18 +11,39 @@ toc: false
   <p class="eyebrow">研究分类</p>
   <p class="category-summary">对现代多模态系统有参考价值的计算机视觉方法。</p>
   <div class="stat-strip compact-strip">
-    <div><strong>4</strong><span>论文</span></div>
-    <div><strong>13</strong><span>资源链接</span></div>
-    <div><strong>2026.11</strong><span>最新月份</span></div>
+    <div><strong>5</strong><span>论文</span></div>
+    <div><strong>15</strong><span>资源链接</span></div>
+    <div><strong>2026.12</strong><span>最新月份</span></div>
   </div>
   <nav class="section-nav" aria-label="子分类">
-    <a href="#generative-visual-perception">生成式视觉感知</a>
+    <a href="#vision-encoders">视觉编码器</a>
+<a href="#generative-visual-perception">生成式视觉感知</a>
 <a href="#object-detection">目标检测</a>
 <a href="#ocr">OCR</a>
 <a href="#semantic-correspondence">语义对应</a>
   </nav>
 </section>
 
+<section class="paper-section" id="vision-encoders">
+  <div class="section-heading compact">
+    <p class="eyebrow">1 篇论文</p>
+    <h2>视觉编码器</h2>
+  </div>
+  <div class="paper-grid">
+<article class="paper-card" id="causalvit-a-native-causal-vision-encoder-at-million-token-scale">
+  <div class="paper-meta">
+    <span>2026.12</span>
+    <span>视觉编码器</span>
+  </div>
+  <h3>CausalViT: A Native Causal Vision Encoder at Million-Token Scale</h3>
+  <p>CausalViT 在帧内采用双向注意力，在帧间采用因果注意力。它用固定大小的循环状态概括长期时序信息，并通过有限窗口保留近期帧的细节，因此即使处理数百万个视觉 token，存储历史信息所需的显存也保持不变。</p>
+  <div class="paper-links">
+<a class="resource-link" href="https://arxiv.org/abs/2612.11463" target="_blank" rel="noopener"><img src="../../assets/icons/arxiv.svg" alt="" aria-hidden="true" />论文</a>
+<a class="resource-link" href="https://causalvit.github.io/" target="_blank" rel="noopener"><img src="../../assets/icons/project.svg" alt="" aria-hidden="true" />项目</a>
+  </div>
+</article>
+  </div>
+</section>
 <section class="paper-section" id="generative-visual-perception">
   <div class="section-heading compact">
     <p class="eyebrow">1 篇论文</p>
