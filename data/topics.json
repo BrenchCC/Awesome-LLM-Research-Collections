@@ -1,0 +1,40 @@
+{
+  "domains": {
+    "architecture": ["Models & architecture", "模型与架构", ["llms", "attention"]],
+    "training": ["Training & alignment", "训练与对齐", ["training", "sft", "reinforcement-learning", "opd"]],
+    "agents": ["Agents & applications", "智能体与应用", ["agents-application", "agents", "auto-prompt"]],
+    "vision": ["Multimodal & vision", "多模态与视觉", ["multimodal-llms", "mllms", "vision"]],
+    "data": ["Representations & data", "表征与结构化数据", ["embeddings", "structured-data"]]
+  },
+  "topics": {
+    "long-context": ["Long context", "长上下文", "million-token", "超长上下文", "百万上下文"],
+    "kv-cache": ["KV cache", "KV 缓存", "键值缓存", "KV缓存", "KV compression"],
+    "moe": ["Mixture of Experts", "混合专家", "MoE", "mixture-of-experts"],
+    "sparse-attention": ["Sparse attention", "稀疏注意力", "CSA", "稀疏化注意力"],
+    "reasoning": ["Reasoning", "推理能力", "推理链", "chain of thought", "CoT", "思维链"],
+    "agentic-rl": ["Agentic RL", "智能体强化学习", "agent reinforcement learning", "agentic reinforcement learning"],
+    "reward": ["Reward modeling", "奖励建模", "reward model", "奖励模型", "过程奖励", "reward models"],
+    "opd": ["On-policy distillation", "在线策略蒸馏", "OPD", "同策略蒸馏"],
+    "memory": ["Agent memory", "智能体记忆", "agent memories", "episodic memory", "long-term memory", "长期记忆", "memory agents"],
+    "tools": ["Tool use", "工具调用", "tool calling", "function calling", "工具使用"],
+    "multi-agent": ["Multi-agent", "多智能体", "multi agent", "multiagent"],
+    "vlm": ["Vision-language", "视觉语言", "VLM", "VLA", "vision language"],
+    "retrieval": ["Retrieval", "检索", "RAG", "retriever", "reranking"],
+    "evaluation": ["Evaluation", "评测", "benchmark", "基准测试", "benchmarks"],
+    "grpo": ["GRPO", "组相对策略优化", "group relative policy optimization"],
+    "skills": ["Agent skills", "智能体技能", "skills", "技能库"],
+    "distillation": ["Distillation", "蒸馏", "knowledge distillation"],
+    "rsi": ["Recursive self-improvement", "递归自我改进", "RSI", "递归自我提升"],
+    "coding": ["Coding agents", "编程智能体", "coding agent", "code agents", "代码智能体"],
+    "attention": ["Attention mechanisms", "注意力机制", "Attention architecture", "linear attention", "线性注意力", "latent attention", "self-attention"],
+    "position": ["Position encoding", "位置编码", "RoPE", "MRoPE", "positional embedding"],
+    "policy": ["Policy optimization", "策略优化", "PPO", "DPO", "KTO", "策略梯度"],
+    "post-training": ["Fine-tuning", "微调", "SFT", "instruction tuning"],
+    "video": ["Video generation", "视频生成", "video transformer", "生成视频"],
+    "harness": ["Agent harness", "智能体框架", "harness", "agent development"],
+    "detection": ["Object detection", "目标检测", "DETR", "object detectors"],
+    "data-agents": ["Data agents", "数据智能体", "data agent", "数据分析智能体"],
+    "embedding": ["Embeddings", "嵌入模型", "embedding", "聚类", "clustering"],
+    "self-evolution": ["Self-evolution", "自进化", "self-evolving", "自演化"]
+  }
+}

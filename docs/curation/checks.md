@@ -21,8 +21,12 @@ python scripts/check_readme_qmd_sync.py
 python scripts/sync_notes.py
 python scripts/sync_blog_shares.py
 python scripts/check_note_attachments.py
+python scripts/build_search.py
+node tests/search.mjs
 quarto render --no-execute
 ```
+
+When content changes, refresh [local recommendations](discovery.md) before building the search index. Check the staged Pages copy separately after image or packaging changes.
 
 The local attachment check validates the same metadata as CI without packaging it. If a checker reports drift, correct the affected source or use its owning generator's `--write` mode, refresh dependent outputs and restart the checks. Attachment validation has no write mode. Verify generator idempotence when changing generator behavior. Repeating a write on unchanged input must produce no second diff or reorder other sections.
 

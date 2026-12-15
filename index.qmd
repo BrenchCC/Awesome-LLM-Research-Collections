@@ -9,7 +9,13 @@ toc: false
   <div class="language-switch"><a href="zh/index.html">中文</a></div>
   <p class="eyebrow">LLM research notes</p>
   <h1 class="home-title">Awesome LLM Research Collections</h1>
-  <p class="lede">A shared knowledge index for LLM research, collecting paper entries, reading notes, and technical essays for sustained review and reference.</p>
+  <p class="lede">Find papers, reading notes and technical essays across research topics.</p>
+  <form class="find" action="search/en/index.html" role="search">
+    <input type="search" name="q" placeholder="Title, topic or arXiv ID" aria-label="Title, topic or arXiv ID">
+    <kbd>⌘ K</kbd>
+    <button>Search</button>
+  </form>
+  <nav class="chips" id="popular" aria-label="Search"></nav>
   <div class="stat-strip">
     <div><strong>243</strong><span>Papers</span></div>
     <div><strong>35</strong><span>Notes</span></div>

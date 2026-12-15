@@ -1,7 +1,14 @@
 project:
   type: website
   output-dir: _site
+  resources:
+    - /assets/js/*.js
+    - /assets/css/*.css
+    - /assets/discovery/*.json
+    - /assets/discovery/*.xml
   render:
+    - search/*/index.qmd
+    - topics/*/index.qmd
     - index.qmd
     - papers/en/*.qmd
     - papers/zh/*.qmd
@@ -21,6 +28,7 @@ website:
   repo-url: "https://github.com/BrenchCC/Awesome-LLM-Research-Collections"
   repo-actions: [source, issue]
   page-navigation: true
+  search: false
   navbar:
     pinned: true
     left:
@@ -56,6 +64,10 @@ website:
         text: Notes
       - href: blogs/en/index.qmd
         text: Blogs
+      - href: topics/en/index.qmd
+        text: Topics
+      - href: search/en/index.qmd
+        text: Search
     right:
       - href: index.qmd
         text: English

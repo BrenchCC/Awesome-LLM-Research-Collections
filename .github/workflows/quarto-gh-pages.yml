@@ -16,6 +16,16 @@ on:
       - "assets/**"
       - "data/blog_shares.json"
       - "scripts/check_readme_qmd_sync.py"
+      - "scripts/catalog/**"
+      - "scripts/discovery/**"
+      - "scripts/build_search.py"
+      - "data/topics.json"
+      - "data/related.json"
+      - "scripts/package_pages.py"
+      - "search/**"
+      - "topics/**"
+      - "tests/test_discovery.py"
+      - "tests/search.mjs"
       - "scripts/check_note_attachments.py"
       - "scripts/sync_notes.py"
       - "scripts/sync_blog_shares.py"
@@ -63,13 +73,35 @@ jobs:
           path: _note-downloads
           if-no-files-found: error
 
+      - name: Build and test discovery index
+        run: |
+          python scripts/build_search.py
+          python -m unittest discover -s tests -p 'test_discovery.py'
+          node tests/search.mjs
+
       - name: Render site
         run: quarto render --no-execute
+
+      - name: Cache lossless previews
+        uses: actions/cache@v4
+        with:
+          path: .cache/webp-exact
+          key: webp-v1-${{ runner.os }}-${{ hashFiles('notes/assets/**/*.png') }}
+          restore-keys: webp-v1-${{ runner.os }}-
+
+      - name: Stage optimized site
+        id: stage
+        run: |
+          if ! command -v cwebp >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y webp
+          fi
+          python scripts/package_pages.py
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:
-          path: _site
+          path: ${{ steps.stage.outputs.path }}
 
   deploy:
     needs: build

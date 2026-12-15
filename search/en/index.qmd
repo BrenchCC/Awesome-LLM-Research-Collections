@@ -1,0 +1,11 @@
+---
+title: "Search the collection"
+page-layout: full
+toc: false
+---
+
+```{=html}
+<div id="discovery" class="section-block">
+  <p role="status">Loading index…</p>
+</div>
+```

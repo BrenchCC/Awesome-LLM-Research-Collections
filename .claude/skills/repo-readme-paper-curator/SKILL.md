@@ -5,6 +5,8 @@ description: "Add, correct or classify paper entries in this repository’s pair
 
 For new entries or field corrections use [source, format and parity rules](../../../docs/curation/papers.md). For placement or heading changes consult [taxonomy](../../../docs/curation/taxonomy.md). Preserve both generated Notes and Blogs sections. After edits use [generation and checks](../../../docs/curation/checks.md).
 
+Refresh the [discovery index](../../../docs/curation/discovery.md) before rendering. Reuse local embeddings when available. Report lexical fallback if semantic results are stale.
+
 ## User-Learned Best Practices & Constraints
 
 > **Auto-Generated Section**: This section is maintained by `skill-evolution-manager`. Do not edit manually.

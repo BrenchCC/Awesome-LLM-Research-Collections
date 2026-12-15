@@ -1,0 +1,11 @@
+---
+title: "搜索资料"
+page-layout: full
+toc: false
+---
+
+```{=html}
+<div id="discovery" class="section-block">
+  <p role="status">正在加载索引…</p>
+</div>
+```

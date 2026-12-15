@@ -9,7 +9,13 @@ toc: false
   <div class="language-switch"><a href="../index.html">English</a></div>
   <p class="eyebrow">LLM 研究笔记</p>
   <h1 class="home-title">Awesome LLM 研究论文合集</h1>
-  <p class="lede">面向大模型研究的知识分享索引，系统整理论文条目、阅读笔记与技术札记，便于持续复盘、归档与查阅。</p>
+  <p class="lede">搜索论文、阅读笔记与技术博客，沿研究主题发现相关资料。</p>
+  <form class="find" action="../search/zh/index.html" role="search">
+    <input type="search" name="q" placeholder="输入论文名、技术主题或 arXiv ID" aria-label="输入论文名、技术主题或 arXiv ID">
+    <kbd>⌘ K</kbd>
+    <button>搜索</button>
+  </form>
+  <nav class="chips" id="popular" aria-label="搜索"></nav>
   <div class="stat-strip">
     <div><strong>243</strong><span>论文</span></div>
     <div><strong>35</strong><span>笔记</span></div>

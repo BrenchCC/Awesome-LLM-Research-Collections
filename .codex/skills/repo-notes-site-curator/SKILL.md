@@ -5,6 +5,8 @@ description: "Create, translate, polish or synchronize paired technical reflecti
 
 Use [note metadata and translation](../../../docs/curation/notes.md) for paired edits. Check the figures section when visuals change. Apply [download rules](../../../docs/curation/downloads.md) only to authorized attachments. Preserve existing downloads. Use [generation and checks](../../../docs/curation/checks.md) for paired edits. Identify requested single-language drafts as drafts.
 
+Refresh the [discovery index](../../../docs/curation/discovery.md) before rendering. Reuse local embeddings when available. Report lexical fallback if semantic results are stale.
+
 ## User-Learned Best Practices & Constraints
 
 > **Auto-Generated Section**: This section is maintained by `skill-evolution-manager`. Do not edit manually.
