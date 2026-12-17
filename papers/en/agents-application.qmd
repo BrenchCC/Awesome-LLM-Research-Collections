@@ -11,9 +11,9 @@ toc: false
   <p class="eyebrow">Research category</p>
   <p class="category-summary">Agent systems, tool use, memory, AI research workflows, and reusable skill ecosystems.</p>
   <div class="stat-strip compact-strip">
-    <div><strong>56</strong><span>Papers</span></div>
-    <div><strong>137</strong><span>Resource links</span></div>
-    <div><strong>2026.11</strong><span>Latest month</span></div>
+    <div><strong>57</strong><span>Papers</span></div>
+    <div><strong>140</strong><span>Resource links</span></div>
+    <div><strong>2026.12</strong><span>Latest month</span></div>
   </div>
   <nav class="section-nav" aria-label="Subcategories">
     <a href="#computer-use">Computer Use</a>
@@ -311,10 +311,23 @@ toc: false
 </section>
 <section class="paper-section" id="agent-development">
   <div class="section-heading compact">
-    <p class="eyebrow">19 papers</p>
+    <p class="eyebrow">20 papers</p>
     <h2>Agent Development</h2>
   </div>
   <div class="paper-grid">
+<article class="paper-card" id="camel-framework-a-comprehensive-framework-for-scaling-agent-systems-and-applications">
+  <div class="paper-meta">
+    <span>2026.12</span>
+    <span>Agent Development</span>
+  </div>
+  <h3>CAMEL Framework: A Comprehensive Framework for Scaling Agent Systems and Applications</h3>
+  <p>CAMEL provides modular components that human developers and autonomous coding agents can combine to study how multi-agent systems scale as agents and environments grow in number and agents evolve. The authors evaluate the framework across more than 30 benchmarks and applications spanning multiple domains.</p>
+  <div class="paper-links">
+<a class="resource-link" href="https://arxiv.org/abs/2612.18082" target="_blank" rel="noopener"><img src="../../assets/icons/arxiv.svg" alt="" aria-hidden="true" />Paper</a>
+<a class="resource-link" href="https://www.camel-ai.org/" target="_blank" rel="noopener"><img src="../../assets/icons/project.svg" alt="" aria-hidden="true" />Project</a>
+<a class="resource-link" href="https://github.com/camel-ai/camel" target="_blank" rel="noopener"><img src="../../assets/icons/github.svg" alt="" aria-hidden="true" />Code</a>
+  </div>
+</article>
 <article class="paper-card" id="thinking-fast-anywhere-one-system-1-for-the-decision-points-of-any-agent-workflow">
   <div class="paper-meta">
     <span>2026.11</span>

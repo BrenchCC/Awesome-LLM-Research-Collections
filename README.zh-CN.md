@@ -1222,6 +1222,12 @@
 
 ## 智能体开发
 
+- **CAMEL Framework: A Comprehensive Framework for Scaling Agent Systems and Applications** (2026.12) \
+  **描述**: CAMEL 提供可组合的模块，让开发者和自主编程智能体搭建多智能体系统，研究智能体数量、环境数量和智能体演化如何影响系统表现。作者在涵盖多个领域的 30 多项基准测试和应用中评估了该框架。 \
+  <a href="https://arxiv.org/abs/2612.18082"><img src="assets/icons/arxiv.svg" alt="论文" width="20"></a>
+  <a href="https://www.camel-ai.org/"><img src="assets/icons/project.svg" alt="项目" width="20"></a>
+  <a href="https://github.com/camel-ai/camel"><img src="assets/icons/github.svg" alt="代码" width="20"></a>
+
 - **Thinking Fast, Anywhere: One System-1 for the Decision Points of Any Agent Workflow** (2026.11) \
   **描述**: AnyS1 从过程型智能体技能中编译可枚举的决策点，并利用执行轨迹中的状态训练一个经过置信度校准的 4B System-1，使其处理未见工作流中的常规选择。运行时，系统将低置信度决策交给 System-2，在保持任务成功率的同时降低每轮任务成本和模型调用时间。 \
   <a href="https://arxiv.org/abs/2611.23751"><img src="assets/icons/arxiv.svg" alt="论文" width="20"></a>

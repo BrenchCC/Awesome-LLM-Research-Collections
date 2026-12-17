@@ -1223,6 +1223,12 @@
 
 ## Agent Development
 
+- **CAMEL Framework: A Comprehensive Framework for Scaling Agent Systems and Applications** (2026.12) \
+  **Description**: CAMEL provides modular components that human developers and autonomous coding agents can combine to study how multi-agent systems scale as agents and environments grow in number and agents evolve. The authors evaluate the framework across more than 30 benchmarks and applications spanning multiple domains. \
+  <a href="https://arxiv.org/abs/2612.18082"><img src="assets/icons/arxiv.svg" alt="Paper" width="20"></a>
+  <a href="https://www.camel-ai.org/"><img src="assets/icons/project.svg" alt="Project" width="20"></a>
+  <a href="https://github.com/camel-ai/camel"><img src="assets/icons/github.svg" alt="Code" width="20"></a>
+
 - **Thinking Fast, Anywhere: One System-1 for the Decision Points of Any Agent Workflow** (2026.11) \
   **Description**: AnyS1 compiles enumerable decisions from procedural agent skills and trains one calibrated 4B System-1 on execution-grounded states to handle routine choices across unseen workflows. At run time, it defers uncertain decisions to System-2 while preserving task success and reducing episode cost and model-call time. \
   <a href="https://arxiv.org/abs/2611.23751"><img src="assets/icons/arxiv.svg" alt="Paper" width="20"></a>

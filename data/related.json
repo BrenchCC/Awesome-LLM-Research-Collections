@@ -125,8 +125,7 @@
       "note:agent-experience-learning",
       "note:skillrl-failure-to-reusable-skill",
       "note:cold-start-agent-evaluation-dataset",
-      "note:benchmark-behind-the-benchmark",
-      "note:self-evolving-coding-agents"
+      "note:benchmark-behind-the-benchmark"
     ]
   ],
   "note:cold-start-agent-evaluation-dataset": [
@@ -609,7 +608,7 @@
       "paper:2507.19849",
       "paper:2501.12948",
       "paper:2605.05242",
-      "paper:2602.03279"
+      "paper:2602.08234"
     ]
   ],
   "paper:2501.08313": [
@@ -1502,8 +1501,7 @@
     "5429fecff29accdd9d9a",
     [
       "paper:2605.05242",
-      "paper:2605.30611",
-      "paper:2610.18813"
+      "paper:2605.30611"
     ]
   ],
   "paper:2605.15250": [
@@ -1610,11 +1608,11 @@
     "dd51d0fdd94f76e2475a",
     [
       "paper:2608.28122",
+      "paper:2612.18082",
       "paper:2605.15184",
       "paper:2610.18813",
       "paper:towards-long-horizon-agents-a-survey",
-      "paper:2603.26499",
-      "paper:2605.18661"
+      "paper:2603.26499"
     ]
   ],
   "paper:2605.31597": [
@@ -1811,7 +1809,7 @@
       "paper:2608.23552",
       "paper:2607.13285",
       "paper:2610.18813",
-      "paper:2608.05013",
+      "paper:2612.18082",
       "paper:2606.26300"
     ]
   ],
@@ -1932,8 +1930,8 @@
       "paper:2601.07348",
       "paper:2609.33439",
       "note:rsi-guide",
-      "paper:towards-long-horizon-agents-a-survey",
-      "paper:2505.22954"
+      "paper:2612.18082",
+      "paper:towards-long-horizon-agents-a-survey"
     ]
   ],
   "paper:2608.05013": [
@@ -2102,10 +2100,10 @@
     [
       "paper:2609.33439",
       "paper:2608.05013",
+      "paper:2612.18082",
       "paper:2608.01964",
       "paper:2611.23751",
-      "paper:2607.13285",
-      "paper:2610.32253"
+      "paper:2607.13285"
     ]
   ],
   "paper:2608.23552": [
@@ -2416,8 +2414,8 @@
   "paper:2610.11765": [
     "d33e5b7b0a8b86569e44",
     [
-      "paper:2506.02515",
       "paper:2611.30494",
+      "paper:2506.02515",
       "paper:2611.26073",
       "paper:2603.22784",
       "paper:2611.16961",
@@ -2472,11 +2470,11 @@
     "07ce7aabe71e0ba35c14",
     [
       "paper:2511.21631",
-      "paper:2610.18829",
       "paper:2610.31329",
       "paper:2502.13923",
       "paper:2611.26107",
-      "paper:2409.12191"
+      "paper:2409.12191",
+      "paper:2609.17488"
     ]
   ],
   "paper:2610.26860": [
@@ -2899,6 +2897,17 @@
       "paper:2610.26860",
       "paper:2308.12966",
       "paper:2605.18678"
+    ]
+  ],
+  "paper:2612.18082": [
+    "5079cc868f1efa9381fd",
+    [
+      "paper:2608.23283",
+      "paper:2608.03392",
+      "paper:2610.32253",
+      "paper:towards-long-horizon-agents-a-survey",
+      "paper:2610.18813",
+      "paper:2605.30611"
     ]
   ],
   "paper:bigbang-pursuing-open-ended-intelligence-through-self-evolving-synthesis-of-verifiable-frontier-tasks": [
