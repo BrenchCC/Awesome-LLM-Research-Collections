@@ -1341,6 +1341,12 @@
 
 ## Agent Evaluation
 
+- **AutoCV-Bench: Can Frontier Models Autonomously Solve Computer Vision Problems?** (2026.12) \
+  **Description**: AutoCV-Bench tests whether models can build deployable computer vision systems on 46 tasks across six domains, each with a compute budget and a human expert reference. When models guided a fixed coding agent instead of handling development independently, the average score rose from 68.9 to 69.5 and token costs fell by 59%. \
+  <a href="https://arxiv.org/abs/2612.29408"><img src="assets/icons/arxiv.svg" alt="Paper" width="20"></a>
+  <a href="https://mbzuai-oryx.github.io/autocv-bench/"><img src="assets/icons/project.svg" alt="Project" width="20"></a>
+  <a href="https://github.com/mbzuai-oryx/autocv-bench"><img src="assets/icons/github.svg" alt="Code" width="20"></a>
+
 - **Self-Evolving Evaluation Environments for Computer-Use Agents** (2026.11) \
   **Description**: CUA-SEE is a closed-loop evaluation environment that co-evolves tasks and executable verifiers from computer-use agent rollouts. It expands benchmark difficulty and coverage, probes agent-specific capability boundaries, and validates state-grounded checkpoints to improve evaluation precision. \
   <a href="https://arxiv.org/abs/2611.30962"><img src="assets/icons/arxiv.svg" alt="Paper" width="20"></a>

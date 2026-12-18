@@ -10,9 +10,9 @@ toc: false
   <p class="eyebrow">Research atlas</p>
   <p class="category-summary">Browse the paper catalog by research category or jump into the newest curated entries.</p>
   <div class="stat-strip">
-    <div><strong>244</strong><span>Papers</span></div>
+    <div><strong>245</strong><span>Papers</span></div>
     <div><strong>11</strong><span>Categories</span></div>
-    <div><strong>612</strong><span>Resource links</span></div>
+    <div><strong>615</strong><span>Resource links</span></div>
     <div><strong>2026.12</strong><span>Latest month</span></div>
   </div>
 </section>
@@ -96,7 +96,7 @@ toc: false
   </div>
 </a>
 <a class="category-card" href="agents-application.html">
-  <span class="category-count">57 papers</span>
+  <span class="category-count">58 papers</span>
   <h3>Agents Application</h3>
   <p>Agent systems, tool use, memory, AI research workflows, and reusable skill ecosystems.</p>
   <div class="category-foot">
@@ -166,10 +166,10 @@ toc: false
   <strong>CAMEL Framework: A Comprehensive Framework for Scaling Agent Systems and Applications</strong>
   <em>Agents Application</em>
 </a>
-<a class="recent-row" href="vision.html#causalvit-a-native-causal-vision-encoder-at-million-token-scale">
+<a class="recent-row" href="agents-application.html#autocv-bench-can-frontier-models-autonomously-solve-computer-vision-problems">
   <span>2026.12</span>
-  <strong>CausalViT: A Native Causal Vision Encoder at Million-Token Scale</strong>
-  <em>Vision</em>
+  <strong>AutoCV-Bench: Can Frontier Models Autonomously Solve Computer Vision Problems?</strong>
+  <em>Agents Application</em>
 </a>
   </div>
 </section>

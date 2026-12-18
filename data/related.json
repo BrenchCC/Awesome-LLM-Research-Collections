@@ -17,7 +17,8 @@
       "note:rl-matters",
       "paper:2308.12966",
       "paper:2609.25270",
-      "paper:2502.13923"
+      "paper:2502.13923",
+      "paper:2601.06487"
     ]
   ],
   "note:Entropy_Collapse": [
@@ -608,7 +609,7 @@
       "paper:2507.19849",
       "paper:2501.12948",
       "paper:2605.05242",
-      "paper:2602.08234"
+      "paper:2602.03279"
     ]
   ],
   "paper:2501.08313": [
@@ -953,8 +954,8 @@
     [
       "paper:2308.12966",
       "paper:2502.13923",
-      "paper:2610.18829",
       "paper:2409.12191",
+      "paper:2610.18829",
       "paper:2610.31329",
       "paper:2610.36671"
     ]
@@ -1106,7 +1107,7 @@
       "paper:2501.12948",
       "paper:2603.19835",
       "paper:2507.19849",
-      "paper:2607.22529"
+      "paper:2602.20945"
     ]
   ],
   "paper:2602.03647": [
@@ -1494,7 +1495,8 @@
     "bfc8cfcf1204026d4082",
     [
       "paper:2611.06728",
-      "paper:2611.18549"
+      "paper:2611.18549",
+      "paper:2611.03142"
     ]
   ],
   "paper:2605.15184": [
@@ -1651,12 +1653,12 @@
   "paper:2606.05080": [
     "10748c7efd065438c151",
     [
+      "paper:2612.29408",
       "paper:2608.09802",
       "paper:2608.16859",
       "paper:2610.30932",
       "paper:towards-long-horizon-agents-a-survey",
-      "paper:2608.28122",
-      "paper:2611.30962"
+      "paper:2608.28122"
     ]
   ],
   "paper:2606.08625": [
@@ -1981,11 +1983,11 @@
     "af16c0e01675522331a6",
     [
       "paper:2606.05080",
+      "paper:2612.29408",
       "paper:2608.16859",
       "paper:2608.28281",
       "paper:2506.11066",
-      "note:benchmark-behind-the-benchmark",
-      "paper:2505.22954"
+      "note:benchmark-behind-the-benchmark"
     ]
   ],
   "paper:2608.09888": [
@@ -2047,8 +2049,8 @@
       "paper:2606.08625",
       "paper:2608.09802",
       "paper:2611.30962",
-      "paper:2610.28402",
-      "paper:2608.28122"
+      "paper:2612.29408",
+      "paper:2610.28402"
     ]
   ],
   "paper:2608.17906": [
@@ -2131,12 +2133,12 @@
   "paper:2608.28281": [
     "564a7370ab0efe88c3bd",
     [
+      "paper:2612.29408",
       "paper:2608.09802",
       "paper:2606.05080",
       "paper:2610.30932",
       "paper:2611.30962",
-      "note:benchmark-behind-the-benchmark",
-      "paper:2608.06867"
+      "note:benchmark-behind-the-benchmark"
     ]
   ],
   "paper:2608.28476": [
@@ -2556,8 +2558,8 @@
       "paper:2603.10600",
       "paper:2611.14320",
       "paper:2608.20202",
-      "paper:2610.01415",
       "paper:2508.01832",
+      "paper:2610.01415",
       "paper:2507.02259"
     ]
   ],
@@ -2792,8 +2794,8 @@
       "paper:1911.02150",
       "paper:2603.15031",
       "paper:2605.15250",
-      "paper:2510.26692",
       "paper:2611.08376",
+      "paper:2510.26692",
       "paper:2104.09864"
     ]
   ],
@@ -2908,6 +2910,17 @@
       "paper:towards-long-horizon-agents-a-survey",
       "paper:2610.18813",
       "paper:2605.30611"
+    ]
+  ],
+  "paper:2612.29408": [
+    "7275199cf9f4b9ea05bf",
+    [
+      "paper:2606.05080",
+      "paper:2608.28281",
+      "paper:2608.09802",
+      "paper:2608.16859",
+      "paper:2612.18082",
+      "paper:2608.28122"
     ]
   ],
   "paper:bigbang-pursuing-open-ended-intelligence-through-self-evolving-synthesis-of-verifiable-frontier-tasks": [

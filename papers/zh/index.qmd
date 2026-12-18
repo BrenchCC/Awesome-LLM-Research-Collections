@@ -10,9 +10,9 @@ toc: false
   <p class="eyebrow">研究图谱</p>
   <p class="category-summary">按研究分类浏览论文目录，或快速查看近期收录条目。</p>
   <div class="stat-strip">
-    <div><strong>244</strong><span>论文</span></div>
+    <div><strong>245</strong><span>论文</span></div>
     <div><strong>11</strong><span>分类</span></div>
-    <div><strong>612</strong><span>资源链接</span></div>
+    <div><strong>615</strong><span>资源链接</span></div>
     <div><strong>2026.12</strong><span>最新月份</span></div>
   </div>
 </section>
@@ -96,7 +96,7 @@ toc: false
   </div>
 </a>
 <a class="category-card" href="agents-application.html">
-  <span class="category-count">57 篇论文</span>
+  <span class="category-count">58 篇论文</span>
   <h3>智能体应用</h3>
   <p>智能体系统、工具调用、记忆、AI 研究工作流和可复用技能生态。</p>
   <div class="category-foot">
@@ -166,10 +166,10 @@ toc: false
   <strong>CAMEL Framework: A Comprehensive Framework for Scaling Agent Systems and Applications</strong>
   <em>智能体应用</em>
 </a>
-<a class="recent-row" href="vision.html#causalvit-a-native-causal-vision-encoder-at-million-token-scale">
+<a class="recent-row" href="agents-application.html#autocv-bench-can-frontier-models-autonomously-solve-computer-vision-problems">
   <span>2026.12</span>
-  <strong>CausalViT: A Native Causal Vision Encoder at Million-Token Scale</strong>
-  <em>视觉</em>
+  <strong>AutoCV-Bench: Can Frontier Models Autonomously Solve Computer Vision Problems?</strong>
+  <em>智能体应用</em>
 </a>
   </div>
 </section>

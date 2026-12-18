@@ -1340,6 +1340,12 @@
 
 ## 智能体评测
 
+- **AutoCV-Bench: Can Frontier Models Autonomously Solve Computer Vision Problems?** (2026.12) \
+  **描述**: AutoCV-Bench 用六个领域的 46 项任务评测模型能否在给定算力预算内构建可部署的计算机视觉系统，每项任务都提供人类专家的参考方案。与模型独立完成开发相比，由模型指导固定的编程智能体实现方案时，平均得分从 68.9 升至 69.5，Token 成本降低了 59%。 \
+  <a href="https://arxiv.org/abs/2612.29408"><img src="assets/icons/arxiv.svg" alt="论文" width="20"></a>
+  <a href="https://mbzuai-oryx.github.io/autocv-bench/"><img src="assets/icons/project.svg" alt="项目" width="20"></a>
+  <a href="https://github.com/mbzuai-oryx/autocv-bench"><img src="assets/icons/github.svg" alt="代码" width="20"></a>
+
 - **Self-Evolving Evaluation Environments for Computer-Use Agents** (2026.11) \
   **描述**: CUA-SEE 是一个闭环评测环境，根据计算机使用智能体的执行轨迹共同演化任务与可执行验证器。它扩展基准的难度和覆盖范围，探测特定智能体的能力边界，并验证基于环境状态的检查点，以提高评测精度。 \
   <a href="https://arxiv.org/abs/2611.30962"><img src="assets/icons/arxiv.svg" alt="论文" width="20"></a>
