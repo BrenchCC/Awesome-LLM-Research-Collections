@@ -17,7 +17,7 @@ toc: false
   </form>
   <nav class="chips" id="popular" aria-label="搜索"></nav>
   <div class="stat-strip">
-    <div><strong>245</strong><span>论文</span></div>
+    <div><strong>246</strong><span>论文</span></div>
     <div><strong>35</strong><span>笔记</span></div>
     <div><strong>1</strong><span>博客分享</span></div>
     <div><strong>2026.12</strong><span>最新论文</span></div>
@@ -35,7 +35,7 @@ toc: false
   <h2>论文</h2>
   <p>按主题整理的大模型、多模态、训练、强化学习、智能体与提示优化研究目录。</p>
   <div class="collection-metrics">
-    <span><strong>245</strong>论文</span>
+    <span><strong>246</strong>论文</span>
     <span><strong>11</strong>分类</span>
   </div>
   <span class="collection-action">进入索引</span>

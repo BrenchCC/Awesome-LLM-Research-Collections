@@ -10,9 +10,9 @@ toc: false
   <p class="eyebrow">研究图谱</p>
   <p class="category-summary">按研究分类浏览论文目录，或快速查看近期收录条目。</p>
   <div class="stat-strip">
-    <div><strong>245</strong><span>论文</span></div>
+    <div><strong>246</strong><span>论文</span></div>
     <div><strong>11</strong><span>分类</span></div>
-    <div><strong>615</strong><span>资源链接</span></div>
+    <div><strong>617</strong><span>资源链接</span></div>
     <div><strong>2026.12</strong><span>最新月份</span></div>
   </div>
 </section>
@@ -87,7 +87,7 @@ toc: false
   </div>
 </a>
 <a class="category-card" href="reinforcement-learning.html">
-  <span class="category-count">75 篇论文</span>
+  <span class="category-count">76 篇论文</span>
   <h3>强化学习</h3>
   <p>奖励建模、RLHF 类优化、推理强化学习、智能体强化学习和 VLA 策略学习。</p>
   <div class="category-foot">
@@ -156,6 +156,11 @@ toc: false
   <strong>WeMM-Embedding-Omni: Pushing the Embedding Frontier Across Modalities, Tasks, and Scales</strong>
   <em>嵌入模型</em>
 </a>
+<a class="recent-row" href="reinforcement-learning.html#reinforce-k-stable-asynchronous-rl-with-kl-regularized-importance-sampling">
+  <span>2026.12</span>
+  <strong>REINFORCE-K: Stable Asynchronous RL with KL-Regularized Importance Sampling</strong>
+  <em>强化学习</em>
+</a>
 <a class="recent-row" href="reinforcement-learning.html#oscp-ordered-state-change-prediction-for-reinforcement-learning-of-agents">
   <span>2026.12</span>
   <strong>OSCP: Ordered State-Change Prediction for Reinforcement Learning of Agents</strong>
@@ -164,11 +169,6 @@ toc: false
 <a class="recent-row" href="agents-application.html#camel-framework-a-comprehensive-framework-for-scaling-agent-systems-and-applications">
   <span>2026.12</span>
   <strong>CAMEL Framework: A Comprehensive Framework for Scaling Agent Systems and Applications</strong>
-  <em>智能体应用</em>
-</a>
-<a class="recent-row" href="agents-application.html#autocv-bench-can-frontier-models-autonomously-solve-computer-vision-problems">
-  <span>2026.12</span>
-  <strong>AutoCV-Bench: Can Frontier Models Autonomously Solve Computer Vision Problems?</strong>
   <em>智能体应用</em>
 </a>
   </div>

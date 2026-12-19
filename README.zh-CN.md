@@ -704,6 +704,11 @@
 
 ## 策略优化
 
+- **REINFORCE-K: Stable Asynchronous RL with KL-Regularized Importance Sampling** (2026.12) \
+  **描述**: 异步强化学习中，权重滞后和计算内核差异会使训练端与采样端对同一词元给出不同的概率。REINFORCE-K 保留不裁剪的重要性采样，并对训练策略相对于采样策略的 KL 散度施加惩罚，在概率比有界时控制重要性权重的方差，同时保持逐词元奖励更新的无偏性。 \
+  <a href="https://arxiv.org/abs/2612.27713"><img src="assets/icons/arxiv.svg" alt="论文" width="20"></a>
+  <a href="https://github.com/NVIDIA-NeMo/labs-molt"><img src="assets/icons/github.svg" alt="代码" width="20"></a>
+
 - **Bellman Policy Optimization** (2026.09) \
   **描述**: 该论文提出 Bellman Policy Optimization (BPO)，一种无需评论器的 RLVR 方法，利用贝尔曼方程将 Policy Mirror Descent 重写为具有相同唯一最优解的轨迹级目标，从而避免估计中间状态价值。其实用损失以基于平滑互补 token 概率的失配修正权重替代 GRPO 的重要性采样比率。 \
   <a href="https://arxiv.org/abs/2609.15987"><img src="assets/icons/arxiv.svg" alt="论文" width="20"></a>

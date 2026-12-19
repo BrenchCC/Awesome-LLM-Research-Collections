@@ -705,6 +705,11 @@
 
 ## Policy Optimization
 
+- **REINFORCE-K: Stable Asynchronous RL with KL-Regularized Importance Sampling** (2026.12) \
+  **Description**: In asynchronous RL, stale weights and different compute kernels can cause the learner and rollout engine to assign different probabilities to the same token. REINFORCE-K keeps importance sampling unclipped and penalizes the KL divergence of the learner policy from the rollout policy, bounding the variance of importance weights when probability ratios are bounded while preserving unbiased per-token reward updates. \
+  <a href="https://arxiv.org/abs/2612.27713"><img src="assets/icons/arxiv.svg" alt="Paper" width="20"></a>
+  <a href="https://github.com/NVIDIA-NeMo/labs-molt"><img src="assets/icons/github.svg" alt="Code" width="20"></a>
+
 - **Bellman Policy Optimization** (2026.09) \
   **Description**: This paper introduces Bellman Policy Optimization (BPO), a critic-free RLVR method that uses the Bellman equations to reformulate Policy Mirror Descent as a trajectory-level objective with the same unique optimum, avoiding intermediate state-value estimation. Its practical loss replaces GRPO's importance-sampling ratio with a mismatch-correction weight based on smoothed complementary token probabilities. \
   <a href="https://arxiv.org/abs/2609.15987"><img src="assets/icons/arxiv.svg" alt="Paper" width="20"></a>

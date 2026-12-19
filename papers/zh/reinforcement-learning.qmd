@@ -11,8 +11,8 @@ toc: false
   <p class="eyebrow">研究分类</p>
   <p class="category-summary">奖励建模、RLHF 类优化、推理强化学习、智能体强化学习和 VLA 策略学习。</p>
   <div class="stat-strip compact-strip">
-    <div><strong>75</strong><span>论文</span></div>
-    <div><strong>163</strong><span>资源链接</span></div>
+    <div><strong>76</strong><span>论文</span></div>
+    <div><strong>165</strong><span>资源链接</span></div>
     <div><strong>2026.12</strong><span>最新月份</span></div>
   </div>
   <nav class="section-nav" aria-label="子分类">
@@ -29,10 +29,22 @@ toc: false
 
 <section class="paper-section" id="policy-optimization">
   <div class="section-heading compact">
-    <p class="eyebrow">15 篇论文</p>
+    <p class="eyebrow">16 篇论文</p>
     <h2>策略优化</h2>
   </div>
   <div class="paper-grid">
+<article class="paper-card" id="reinforce-k-stable-asynchronous-rl-with-kl-regularized-importance-sampling">
+  <div class="paper-meta">
+    <span>2026.12</span>
+    <span>策略优化</span>
+  </div>
+  <h3>REINFORCE-K: Stable Asynchronous RL with KL-Regularized Importance Sampling</h3>
+  <p>异步强化学习中，权重滞后和计算内核差异会使训练端与采样端对同一词元给出不同的概率。REINFORCE-K 保留不裁剪的重要性采样，并对训练策略相对于采样策略的 KL 散度施加惩罚，在概率比有界时控制重要性权重的方差，同时保持逐词元奖励更新的无偏性。</p>
+  <div class="paper-links">
+<a class="resource-link" href="https://arxiv.org/abs/2612.27713" target="_blank" rel="noopener"><img src="../../assets/icons/arxiv.svg" alt="" aria-hidden="true" />论文</a>
+<a class="resource-link" href="https://github.com/NVIDIA-NeMo/labs-molt" target="_blank" rel="noopener"><img src="../../assets/icons/github.svg" alt="" aria-hidden="true" />代码</a>
+  </div>
+</article>
 <article class="paper-card" id="bellman-policy-optimization">
   <div class="paper-meta">
     <span>2026.09</span>
