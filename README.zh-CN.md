@@ -634,6 +634,12 @@
 
 ## 优化
 
+- **In-Context Learning as a Rehearsal of Recovery for Depth Pruning** (2026.12) \
+  **描述**: 为选出适合剪去的 Transformer 层，作者用少量前向计算测量移除候选层后上下文学习能力的下降幅度，据此预测模型经微调恢复后的表现。在剪去 25% 的层时，该方法在两种微调目标下均取得了五个语言模型上的最佳平均表现。 \
+  <a href="https://arxiv.org/abs/2612.29360"><img src="assets/icons/arxiv.svg" alt="论文" width="20"></a>
+  <a href="https://naver-ai.github.io/ICL4DepthPruning/"><img src="assets/icons/project.svg" alt="项目" width="20"></a>
+  <a href="https://github.com/naver-ai/ICL4DepthPruning"><img src="assets/icons/github.svg" alt="代码" width="20"></a>
+
 - **Think Less, Locally: Local Preference Learning for Reasoning Compression** (2026.11) \
   **描述**: LoCo 从模型自行生成的推理轨迹中定位过度思考状态，固定相同前缀后重新生成更短且经验证的续写，再用局部偏好对进行 DPO 训练，让模型学会何时结束推理。仅使用数学数据训练后，数学任务的生成长度缩短 41.7–45.4%，代码任务缩短 23.4–36.3%，同时保持或提高准确率。 \
   <a href="https://arxiv.org/abs/2611.04814"><img src="assets/icons/arxiv.svg" alt="论文" width="20"></a>

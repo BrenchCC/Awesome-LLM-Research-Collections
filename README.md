@@ -635,6 +635,12 @@
 
 ## Optimization
 
+- **In-Context Learning as a Rehearsal of Recovery for Depth Pruning** (2026.12) \
+  **Description**: To select Transformer layers for pruning, the authors use a few forward passes to measure how much removing a candidate layer impairs in-context learning and predict performance after fine-tuning. At 25% layer removal, this method achieved the best average performance across five language models under both fine-tuning objectives. \
+  <a href="https://arxiv.org/abs/2612.29360"><img src="assets/icons/arxiv.svg" alt="Paper" width="20"></a>
+  <a href="https://naver-ai.github.io/ICL4DepthPruning/"><img src="assets/icons/project.svg" alt="Project" width="20"></a>
+  <a href="https://github.com/naver-ai/ICL4DepthPruning"><img src="assets/icons/github.svg" alt="Code" width="20"></a>
+
 - **Think Less, Locally: Local Preference Learning for Reasoning Compression** (2026.11) \
   **Description**: LoCo identifies overthinking states in self-generated reasoning traces, regenerates shorter verified continuations from the same prefixes, and uses DPO on these local preference pairs to teach when to conclude. Trained only on mathematics, it cuts completion length by 41.7–45.4% on math and 23.4–36.3% on code while maintaining or improving accuracy. \
   <a href="https://arxiv.org/abs/2611.04814"><img src="assets/icons/arxiv.svg" alt="Paper" width="20"></a>

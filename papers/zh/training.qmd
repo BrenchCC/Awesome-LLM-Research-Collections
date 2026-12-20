@@ -11,9 +11,9 @@ toc: false
   <p class="eyebrow">研究分类</p>
   <p class="category-summary">可复用训练配方、监督微调、数据选择、蒸馏和优化实践。</p>
   <div class="stat-strip compact-strip">
-    <div><strong>18</strong><span>论文</span></div>
-    <div><strong>41</strong><span>资源链接</span></div>
-    <div><strong>2026.11</strong><span>最新月份</span></div>
+    <div><strong>19</strong><span>论文</span></div>
+    <div><strong>44</strong><span>资源链接</span></div>
+    <div><strong>2026.12</strong><span>最新月份</span></div>
   </div>
   <nav class="section-nav" aria-label="子分类">
     <a href="#data-preparation">数据准备</a>
@@ -98,10 +98,23 @@ toc: false
 </section>
 <section class="paper-section" id="optimization">
   <div class="section-heading compact">
-    <p class="eyebrow">3 篇论文</p>
+    <p class="eyebrow">4 篇论文</p>
     <h2>优化</h2>
   </div>
   <div class="paper-grid">
+<article class="paper-card" id="in-context-learning-as-a-rehearsal-of-recovery-for-depth-pruning">
+  <div class="paper-meta">
+    <span>2026.12</span>
+    <span>优化</span>
+  </div>
+  <h3>In-Context Learning as a Rehearsal of Recovery for Depth Pruning</h3>
+  <p>为选出适合剪去的 Transformer 层，作者用少量前向计算测量移除候选层后上下文学习能力的下降幅度，据此预测模型经微调恢复后的表现。在剪去 25% 的层时，该方法在两种微调目标下均取得了五个语言模型上的最佳平均表现。</p>
+  <div class="paper-links">
+<a class="resource-link" href="https://arxiv.org/abs/2612.29360" target="_blank" rel="noopener"><img src="../../assets/icons/arxiv.svg" alt="" aria-hidden="true" />论文</a>
+<a class="resource-link" href="https://naver-ai.github.io/ICL4DepthPruning/" target="_blank" rel="noopener"><img src="../../assets/icons/project.svg" alt="" aria-hidden="true" />项目</a>
+<a class="resource-link" href="https://github.com/naver-ai/ICL4DepthPruning" target="_blank" rel="noopener"><img src="../../assets/icons/github.svg" alt="" aria-hidden="true" />代码</a>
+  </div>
+</article>
 <article class="paper-card" id="think-less-locally-local-preference-learning-for-reasoning-compression">
   <div class="paper-meta">
     <span>2026.11</span>

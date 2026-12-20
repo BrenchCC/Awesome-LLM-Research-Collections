@@ -10,9 +10,9 @@ toc: false
   <p class="eyebrow">Research atlas</p>
   <p class="category-summary">Browse the paper catalog by research category or jump into the newest curated entries.</p>
   <div class="stat-strip">
-    <div><strong>246</strong><span>Papers</span></div>
+    <div><strong>247</strong><span>Papers</span></div>
     <div><strong>11</strong><span>Categories</span></div>
-    <div><strong>617</strong><span>Resource links</span></div>
+    <div><strong>620</strong><span>Resource links</span></div>
     <div><strong>2026.12</strong><span>Latest month</span></div>
   </div>
 </section>
@@ -78,11 +78,11 @@ toc: false
   </div>
 </a>
 <a class="category-card" href="training.html">
-  <span class="category-count">18 papers</span>
+  <span class="category-count">19 papers</span>
   <h3>Training</h3>
   <p>Reusable training recipes, SFT methods, data selection, distillation, and optimization practice.</p>
   <div class="category-foot">
-    <span>2026.11</span>
+    <span>2026.12</span>
     <span>Data Preparation, Distillation, Optimization</span>
   </div>
 </a>
@@ -156,6 +156,11 @@ toc: false
   <strong>WeMM-Embedding-Omni: Pushing the Embedding Frontier Across Modalities, Tasks, and Scales</strong>
   <em>Embeddings</em>
 </a>
+<a class="recent-row" href="training.html#in-context-learning-as-a-rehearsal-of-recovery-for-depth-pruning">
+  <span>2026.12</span>
+  <strong>In-Context Learning as a Rehearsal of Recovery for Depth Pruning</strong>
+  <em>Training</em>
+</a>
 <a class="recent-row" href="reinforcement-learning.html#reinforce-k-stable-asynchronous-rl-with-kl-regularized-importance-sampling">
   <span>2026.12</span>
   <strong>REINFORCE-K: Stable Asynchronous RL with KL-Regularized Importance Sampling</strong>
@@ -165,11 +170,6 @@ toc: false
   <span>2026.12</span>
   <strong>OSCP: Ordered State-Change Prediction for Reinforcement Learning of Agents</strong>
   <em>Reinforcement Learning</em>
-</a>
-<a class="recent-row" href="agents-application.html#camel-framework-a-comprehensive-framework-for-scaling-agent-systems-and-applications">
-  <span>2026.12</span>
-  <strong>CAMEL Framework: A Comprehensive Framework for Scaling Agent Systems and Applications</strong>
-  <em>Agents Application</em>
 </a>
   </div>
 </section>
