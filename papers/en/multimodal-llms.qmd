@@ -11,8 +11,8 @@ toc: false
   <p class="eyebrow">Research category</p>
   <p class="category-summary">Vision-language, video-language, and VLA research that connects perception with language reasoning.</p>
   <div class="stat-strip compact-strip">
-    <div><strong>29</strong><span>Papers</span></div>
-    <div><strong>94</strong><span>Resource links</span></div>
+    <div><strong>30</strong><span>Papers</span></div>
+    <div><strong>97</strong><span>Resource links</span></div>
     <div><strong>2026.12</strong><span>Latest month</span></div>
   </div>
   <nav class="section-nav" aria-label="Subcategories">
@@ -344,10 +344,23 @@ toc: false
 </section>
 <section class="paper-section" id="multimodal-reasoning">
   <div class="section-heading compact">
-    <p class="eyebrow">2 papers</p>
+    <p class="eyebrow">3 papers</p>
     <h2>Multimodal Reasoning</h2>
   </div>
   <div class="paper-grid">
+<article class="paper-card" id="demystifying-thinking-with-images">
+  <div class="paper-meta">
+    <span>2026.12</span>
+    <span>Multimodal Reasoning</span>
+  </div>
+  <h3>Demystifying Thinking With Images</h3>
+  <p>Ablations across three frameworks and 13 benchmarks show that disabling region localization and cropping at inference does not reduce average accuracy on general benchmarks. Once the input is detailed enough to locate the target, the accuracy gain from Thinking With Images grows with the resolution gap between the input and the available crop.</p>
+  <div class="paper-links">
+<a class="resource-link" href="https://arxiv.org/abs/2612.12272" target="_blank" rel="noopener"><img src="../../assets/icons/arxiv.svg" alt="" aria-hidden="true" />Paper</a>
+<a class="resource-link" href="https://irisicy4.github.io/DemystifyingTWI/" target="_blank" rel="noopener"><img src="../../assets/icons/project.svg" alt="" aria-hidden="true" />Project</a>
+<a class="resource-link" href="https://github.com/Irisicy4/DemystifyingTWI" target="_blank" rel="noopener"><img src="../../assets/icons/github.svg" alt="" aria-hidden="true" />Code</a>
+  </div>
+</article>
 <article class="paper-card" id="think-before-you-link-rarity-reasoning-and-retrieval-in-multilingual-entity-linking">
   <div class="paper-meta">
     <span>2026.09</span>

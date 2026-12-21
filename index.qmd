@@ -17,7 +17,7 @@ toc: false
   </form>
   <nav class="chips" id="popular" aria-label="Search"></nav>
   <div class="stat-strip">
-    <div><strong>247</strong><span>Papers</span></div>
+    <div><strong>248</strong><span>Papers</span></div>
     <div><strong>35</strong><span>Notes</span></div>
     <div><strong>1</strong><span>Blog shares</span></div>
     <div><strong>2026.12</strong><span>Latest paper</span></div>
@@ -35,7 +35,7 @@ toc: false
   <h2>Papers</h2>
   <p>A topic-indexed catalog of LLM, multimodal, training, reinforcement learning, agent, and prompting research.</p>
   <div class="collection-metrics">
-    <span><strong>247</strong>Papers</span>
+    <span><strong>248</strong>Papers</span>
     <span><strong>11</strong>Categories</span>
   </div>
   <span class="collection-action">Open index</span>

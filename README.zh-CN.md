@@ -491,6 +491,12 @@
 
 ## 多模态推理
 
+- **Demystifying Thinking With Images** (2026.12) \
+  **描述**: 作者在三个框架和 13 个基准上进行消融实验，发现模型在通用基准上关闭图像定位与裁剪后，平均准确率并未下降。当输入图像足以定位目标时，局部裁剪相对原始输入的分辨率提升越大，模型借助图像推理获得的准确率增益也越大。 \
+  <a href="https://arxiv.org/abs/2612.12272"><img src="assets/icons/arxiv.svg" alt="论文" width="20"></a>
+  <a href="https://irisicy4.github.io/DemystifyingTWI/"><img src="assets/icons/project.svg" alt="项目" width="20"></a>
+  <a href="https://github.com/Irisicy4/DemystifyingTWI"><img src="assets/icons/github.svg" alt="代码" width="20"></a>
+
 - **Think Before You Link: Rarity, Reasoning, and Retrieval in Multilingual Entity Linking** (2026.09) \
   **描述**: 该论文使用覆盖流行度、文档完整性、知识图谱结构和跨语言覆盖的 15 项指标，系统刻画多语言多模态实体链接中的稀有实体失效问题。它提出无需训练的视觉语言框架，通过迭代检索并推理 Wikipedia 证据提升整体准确率，尤其改善稀有实体切片表现，同时发布 MERLIN-Rare 基准。 \
   <a href="https://arxiv.org/abs/2609.10745"><img src="assets/icons/arxiv.svg" alt="论文" width="20"></a>

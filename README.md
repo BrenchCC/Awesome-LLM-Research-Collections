@@ -492,6 +492,12 @@
 
 ## Multimodal Reasoning
 
+- **Demystifying Thinking With Images** (2026.12) \
+  **Description**: Ablations across three frameworks and 13 benchmarks show that disabling region localization and cropping at inference does not reduce average accuracy on general benchmarks. Once the input is detailed enough to locate the target, the accuracy gain from Thinking With Images grows with the resolution gap between the input and the available crop. \
+  <a href="https://arxiv.org/abs/2612.12272"><img src="assets/icons/arxiv.svg" alt="Paper" width="20"></a>
+  <a href="https://irisicy4.github.io/DemystifyingTWI/"><img src="assets/icons/project.svg" alt="Project" width="20"></a>
+  <a href="https://github.com/Irisicy4/DemystifyingTWI"><img src="assets/icons/github.svg" alt="Code" width="20"></a>
+
 - **Think Before You Link: Rarity, Reasoning, and Retrieval in Multilingual Entity Linking** (2026.09) \
   **Description**: This paper characterizes rare-entity failures in multilingual multimodal entity linking using 15 metrics spanning popularity, documentation, knowledge-graph structure, and cross-lingual coverage. It introduces a training-free vision-language framework that iteratively retrieves and reasons over Wikipedia evidence, improving accuracy overall and especially on rare-entity slices, and releases the MERLIN-Rare benchmark. \
   <a href="https://arxiv.org/abs/2609.10745"><img src="assets/icons/arxiv.svg" alt="Paper" width="20"></a>

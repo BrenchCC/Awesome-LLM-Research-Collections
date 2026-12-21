@@ -10,9 +10,9 @@ toc: false
   <p class="eyebrow">研究图谱</p>
   <p class="category-summary">按研究分类浏览论文目录，或快速查看近期收录条目。</p>
   <div class="stat-strip">
-    <div><strong>247</strong><span>论文</span></div>
+    <div><strong>248</strong><span>论文</span></div>
     <div><strong>11</strong><span>分类</span></div>
-    <div><strong>620</strong><span>资源链接</span></div>
+    <div><strong>623</strong><span>资源链接</span></div>
     <div><strong>2026.12</strong><span>最新月份</span></div>
   </div>
 </section>
@@ -42,7 +42,7 @@ toc: false
   </div>
 </a>
 <a class="category-card" href="multimodal-llms.html">
-  <span class="category-count">29 篇论文</span>
+  <span class="category-count">30 篇论文</span>
   <h3>多模态大模型</h3>
   <p>连接视觉、视频、动作与语言推理的多模态理解和生成研究。</p>
   <div class="category-foot">
@@ -151,6 +151,11 @@ toc: false
   <strong>Vidu S3: Real-Time Interaction, Editing, and Code-Driven Gaming</strong>
   <em>多模态大模型</em>
 </a>
+<a class="recent-row" href="multimodal-llms.html#demystifying-thinking-with-images">
+  <span>2026.12</span>
+  <strong>Demystifying Thinking With Images</strong>
+  <em>多模态大模型</em>
+</a>
 <a class="recent-row" href="embeddings.html#wemm-embedding-omni-pushing-the-embedding-frontier-across-modalities-tasks-and-scales">
   <span>2026.12</span>
   <strong>WeMM-Embedding-Omni: Pushing the Embedding Frontier Across Modalities, Tasks, and Scales</strong>
@@ -164,11 +169,6 @@ toc: false
 <a class="recent-row" href="reinforcement-learning.html#reinforce-k-stable-asynchronous-rl-with-kl-regularized-importance-sampling">
   <span>2026.12</span>
   <strong>REINFORCE-K: Stable Asynchronous RL with KL-Regularized Importance Sampling</strong>
-  <em>强化学习</em>
-</a>
-<a class="recent-row" href="reinforcement-learning.html#oscp-ordered-state-change-prediction-for-reinforcement-learning-of-agents">
-  <span>2026.12</span>
-  <strong>OSCP: Ordered State-Change Prediction for Reinforcement Learning of Agents</strong>
   <em>强化学习</em>
 </a>
   </div>
