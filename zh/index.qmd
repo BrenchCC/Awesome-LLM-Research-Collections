@@ -19,7 +19,7 @@ toc: false
   <div class="stat-strip">
     <div><strong>248</strong><span>论文</span></div>
     <div><strong>35</strong><span>笔记</span></div>
-    <div><strong>1</strong><span>博客分享</span></div>
+    <div><strong>2</strong><span>博客分享</span></div>
     <div><strong>2026.12</strong><span>最新论文</span></div>
   </div>
 </section>
@@ -55,8 +55,8 @@ toc: false
   <h2>博客分享</h2>
   <p>与论文目录并行追踪的技术长文、研究分享和工程观察。</p>
   <div class="collection-metrics">
-    <span><strong>1</strong>博客分享</span>
-    <span><strong>2026-06-04</strong>最新分享</span>
+    <span><strong>2</strong>博客分享</span>
+    <span><strong>2026-08-03</strong>最新分享</span>
   </div>
   <span class="collection-action">进入索引</span>
 </a>

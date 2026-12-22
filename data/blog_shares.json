@@ -1,5 +1,15 @@
 [
   {
+    "slug": "qwen3-8-max",
+    "date": "2026-08-03",
+    "title_en": "Qwen3.8-Max: A New Bar for Coding and Cowork",
+    "title_zh": "Qwen3.8-Max：编程与办公，全面跃升",
+    "description_en": "The Qwen team shows how Qwen3.8-Max built and refined the oh-my-cli coding agent autonomously for over ten days and how it extracts insights from text and charts across hundreds of pages of financial reports.",
+    "description_zh": "千问团队展示了 Qwen3.8-Max 如何连续十多天自主开发和改进命令行编程智能体 oh-my-cli，以及如何结合数百页财报中的文字和图表提炼关键信息。",
+    "blog_url": "https://qwen.ai/blog?id=qwen3.8",
+    "github_url": "https://github.com/qwen-code-dev-bot/oh-my-cli"
+  },
+  {
     "slug": "when-ai-builds-itself",
     "date": "2026-06-04",
     "title_en": "When AI builds itself",

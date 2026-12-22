@@ -1711,6 +1711,11 @@
 
 # Blogs
 
+- **Qwen3.8-Max: A New Bar for Coding and Cowork** (2026-08-03) \
+  **Description**: The Qwen team shows how Qwen3.8-Max built and refined the oh-my-cli coding agent autonomously for over ten days and how it extracts insights from text and charts across hundreds of pages of financial reports. \
+  [[Blog](https://qwen.ai/blog?id=qwen3.8)]
+  [[GitHub](https://github.com/qwen-code-dev-bot/oh-my-cli)]
+
 - **When AI builds itself** (2026-06-04) \
   **Description**: Anthropic Institute uses public benchmarks and internal Anthropic data to argue that AI is already accelerating AI development, then discusses recursive self-improvement, future scenarios, and the need for stronger oversight and coordination. \
   [[Blog](https://www.anthropic.com/institute/recursive-self-improvement)]

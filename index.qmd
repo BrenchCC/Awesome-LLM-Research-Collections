@@ -19,7 +19,7 @@ toc: false
   <div class="stat-strip">
     <div><strong>248</strong><span>Papers</span></div>
     <div><strong>35</strong><span>Notes</span></div>
-    <div><strong>1</strong><span>Blog shares</span></div>
+    <div><strong>2</strong><span>Blog shares</span></div>
     <div><strong>2026.12</strong><span>Latest paper</span></div>
   </div>
 </section>
@@ -55,8 +55,8 @@ toc: false
   <h2>Blog Shares</h2>
   <p>Selected technical essays and research writeups worth tracking alongside the paper catalog.</p>
   <div class="collection-metrics">
-    <span><strong>1</strong>Blog shares</span>
-    <span><strong>2026-06-04</strong>Latest share</span>
+    <span><strong>2</strong>Blog shares</span>
+    <span><strong>2026-08-03</strong>Latest share</span>
   </div>
   <span class="collection-action">Open index</span>
 </a>

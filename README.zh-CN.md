@@ -1710,6 +1710,11 @@
 
 # 博客
 
+- **Qwen3.8-Max：编程与办公，全面跃升** (2026-08-03) \
+  **描述**: 千问团队展示了 Qwen3.8-Max 如何连续十多天自主开发和改进命令行编程智能体 oh-my-cli，以及如何结合数百页财报中的文字和图表提炼关键信息。 \
+  [[博客](https://qwen.ai/blog?id=qwen3.8)]
+  [[GitHub](https://github.com/qwen-code-dev-bot/oh-my-cli)]
+
 - **When AI builds itself** (2026-06-04) \
   **描述**: Anthropic Institute 结合公开基准和 Anthropic 内部数据，讨论 AI 已在加速 AI 研发，并分析递归自我改进的可能路径、风险以及提前建设监督与协调机制的必要性。 \
   [[博客](https://www.anthropic.com/institute/recursive-self-improvement)]

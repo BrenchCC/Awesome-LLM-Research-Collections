@@ -9,9 +9,9 @@ toc: false
   <p class="eyebrow">Curated blogs</p>
   <p class="category-summary">Selected technical blog posts and long-form essays worth tracking alongside the paper catalog.</p>
   <div class="stat-strip compact-strip">
-    <div><strong>1</strong><span>Blogs</span></div>
-    <div><strong>1</strong><span>Sources</span></div>
-    <div><strong>2026-06-04</strong><span>Latest date</span></div>
+    <div><strong>2</strong><span>Blogs</span></div>
+    <div><strong>2</strong><span>Sources</span></div>
+    <div><strong>2026-08-03</strong><span>Latest date</span></div>
   </div>
 </section>
 
@@ -21,6 +21,18 @@ toc: false
     <h2>Latest Blogs</h2>
   </div>
   <div class="paper-grid">
+<article class="paper-card" id="qwen3-8-max">
+  <div class="paper-meta">
+    <span>2026-08-03</span>
+    <span>Blog</span>
+  </div>
+  <h3>Qwen3.8-Max: A New Bar for Coding and Cowork</h3>
+  <p>The Qwen team shows how Qwen3.8-Max built and refined the oh-my-cli coding agent autonomously for over ten days and how it extracts insights from text and charts across hundreds of pages of financial reports.</p>
+  <div class="paper-links">
+<a class="resource-link" href="https://qwen.ai/blog?id=qwen3.8" target="_blank" rel="noopener"><img src="../../assets/icons/project.svg" alt="" aria-hidden="true" />Blog</a>
+<a class="resource-link" href="https://github.com/qwen-code-dev-bot/oh-my-cli" target="_blank" rel="noopener"><img src="../../assets/icons/github.svg" alt="" aria-hidden="true" />GitHub</a>
+  </div>
+</article>
 <article class="paper-card" id="when-ai-builds-itself">
   <div class="paper-meta">
     <span>2026-06-04</span>
