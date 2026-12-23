@@ -1,7 +1,7 @@
 ---
 author: Brench
 date: 2026-07-29
-date-modified: 2026-08-15
+date-modified: 2026-12-23
 title: "Data Agents: Levels, State of the Art, and Open Problems"
 description: "A lifecycle-based reading of the L0–L5 autonomy framework, tracing data agents from responsive assistants and procedural executors to supervised orchestrators while examining gaps in responsibility, governance, and evaluation."
 order: 1
@@ -15,9 +15,9 @@ tags:
   - Data Governance
 ---
 
-If a chat box that writes SQL, an executor that runs a notebook, and a planner that revises an analytical workflow are all called a Data Agent, the label has little discriminating power. The product name looks the same to a user even though task scope, failure impact, and responsibility differ substantially. [Data Agents: Levels, State of the Art, and Open Problems](https://arxiv.org/abs/2602.04261) addresses precisely this vocabulary problem.
+The label Data Agent covers SQL chat interfaces, notebook executors, and planners that revise analytical workflows. They differ in task scope, the consequences of failure, and who bears responsibility. [Data Agents: Levels, State of the Art, and Open Problems](https://arxiv.org/abs/2602.04261) proposes a classification to distinguish them.
 
-The paper borrows the form of driving-automation levels and classifies data agents from L0 to L5. The useful part is not the existence of six bins by itself. The taxonomy forces three questions to be asked together: who decides what happens next, who can directly change data or systems, and who remains responsible when the workflow fails. On those terms, most present research is still L1 or L2. A smaller group of systems exhibits portions of end-to-end orchestration, for which the paper deliberately uses Proto-L3. L4 and L5 are research visions rather than benchmarked product capabilities.
+The paper borrows the form of driving-automation levels and classifies data agents from L0 to L5. The levels distinguish who decides what happens next, who can directly change data or systems, and who remains responsible when the workflow fails. On those terms, most present research is still L1 or L2. A smaller group of systems exhibits portions of end-to-end orchestration, for which the paper deliberately uses Proto-L3. L4 and L5 are research visions rather than benchmarked product capabilities.
 
 ```{mermaid}
 %%| fig-width: 10
@@ -198,7 +198,7 @@ The three projects substantiate different pieces of Proto-L3:
 | AgenticData | A feedback loop spanning data profiles, semantic validation, memory, and plan optimization | Generality of undefined tools, dynamic environments, and responsibility transfer |
 | DeepAnalyze | Multi-action orchestration internalized through curriculum training and agentic RL | Proactive task discovery, reliable validation of open-ended outputs, and production governance |
 
-No single module creates L3. A planner without a verifier may execute the wrong workflow to completion. A verifier without a mutable plan can only reject repeatedly. Memory without provenance and versioning can carry obsolete experience into a new environment. Training can internalize behavior while making rule updates and audits less visible. The “proto” in Proto-L3 is not politeness; it accurately preserves these missing capabilities.
+No single module creates L3. A planner without a verifier may execute the wrong workflow to completion. A verifier without a mutable plan can only reject repeatedly. Memory without provenance and versioning can carry obsolete experience into a new environment. Training can internalize behavior while making rule updates and audits less visible. The prefix in Proto-L3 marks these gaps.
 
 ## 6. Real systems must also manage identity, network, and service boundaries
 
@@ -208,7 +208,7 @@ Academic systems in the tutorial emphasize task capabilities. A deployed environ
 
 _Figure 11: Official Google Cloud cross-cloud open data lakehouse architecture. Data ingestion, VPC, credential verification, lakehouse services, and agent-serving boundaries are explicit. Source: [Google Cloud Architecture Center](https://docs.cloud.google.com/architecture/agentic-ai-build-multicloud-open-data-lakehouse)._
 
-The diagram does not prove that a cloud product has reached L3. It establishes a different point: as an agent approaches production, it cannot become a superuser that bypasses platform governance. It should read through constrained interfaces, use short-lived credentials, and act only within VPC, IAM, and audit policy. High autonomy in a data system does not mean broader permissions. It means completing more decisions within a well-defined operating envelope and stopping reliably, with an explanation, outside it.
+The diagram does not prove that a cloud product has reached L3. It establishes a different point: as an agent approaches production, it cannot become a superuser that bypasses platform governance. It should read through constrained interfaces, use short-lived credentials, and act only within VPC, IAM, and audit policy. Greater autonomy means making more decisions within a well-defined operating envelope and stopping reliably, with an explanation, outside it.
 
 ## 7. The taxonomy works better as capability and responsibility labels
 
@@ -268,7 +268,7 @@ The paper's research agenda forms several dependent technical chains.
 
 **Perception over large data estates.** A data agent cannot place an entire lakehouse in context. It needs catalogs, profiles, samples, indexes, lineage, and learned representations to form queryable perception: decide which structures to inspect first, then drill down. If perception misses the relevant table or misreads a field, stronger downstream planning cannot recover the absent evidence.
 
-**Undefined operators and tool evolution.** Current systems are effective at composing registered SQL, Python, retrieval, and visualization tools. When no suitable operator exists, an agent must generate code, test side effects, decide whether it should become a reusable tool, and manage versions and dependencies. Writing the function is not the hardest part. The hard part is establishing that the operator can safely enter this pipeline under current data, permission, and cost constraints.
+**Undefined operators and tool evolution.** Current systems are effective at composing registered SQL, Python, retrieval, and visualization tools. When no suitable operator exists, an agent must generate code, test side effects, decide whether it should become a reusable tool, and manage versions and dependencies. The main challenge is establishing that the operator can safely enter this pipeline under current data, permission, and cost constraints.
 
 **Causal and meta reasoning.** Successful execution does not establish valid analysis. An agent has to distinguish correlation from causation, identify leakage and selection bias, and reject an inappropriate metric. It also needs to diagnose why it failed: insufficient data, a broken tool, a false hypothesis, or a flawed plan structure. Without diagnosis, “replanning” is undirected variation.
 
@@ -286,7 +286,7 @@ The tutorial's most useful contribution is the order in which it asks questions.
 
 On those terms, the current state is reasonably clear. L1 is widespread. L2 has stable patterns around SQL, cleaning, retrieval, code execution, and visualization. Data Interpreter, AgenticData, and DeepAnalyze show how hierarchical planning, semantic validation, memory, and training-based internalization are beginning to meet, which constitutes Proto-L3 evidence. Full L3 still lacks unified validation across the lifecycle, dynamic environments, governance, and responsibility. L4 and L5 should continue to be treated as hypotheses under test.
 
-I would use L0–L5 as capability and responsibility labels, not as a marketing upgrade path. A constrained, auditable L2 that stops at its boundary is often more trustworthy than a purported L4 that cannot explain where its data came from. The next step for data agents is not to add more automatic arrows to pipeline diagrams. It is to support every transfer of control with corresponding evidence of validation, permission, and accountability.
+I would use L0–L5 as capability and responsibility labels. A constrained, auditable L2 that stops at its boundary is often more trustworthy than a purported L4 that cannot explain where its data came from. Each handoff should document who authorized it, how the result was checked, and who remains accountable.
 
 ## References
 

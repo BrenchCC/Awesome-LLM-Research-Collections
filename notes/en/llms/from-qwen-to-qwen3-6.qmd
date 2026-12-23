@@ -1,7 +1,7 @@
 ---
 author: Brench
 date: 2026-07-28
-date-modified: 2026-08-22
+date-modified: 2026-12-23
 title: "From Qwen to Qwen3.6: The Architecture and Training Evolution of Seven Generations"
 description: "A seven-generation account of how Qwen evolved across attention, MoE, data, post-training, native multimodality, and agent environments—and why Qwen3-Next is an architectural bridge rather than a separate generation."
 order: 1
@@ -17,7 +17,7 @@ tags:
 
 ## Abstract
 
-The rising version numbers between Qwen in 2023 and Qwen3.6 in 2026 do not describe seven successive backbone rewrites. The official mainline contains seven generations: Qwen, Qwen1.5, Qwen2, Qwen2.5, Qwen3, Qwen3.5, and Qwen3.6. Qwen3-Next is not counted as an eighth. Its purpose was to expose and validate a next-generation architecture between Qwen3 and Qwen3.5: Gated DeltaNet, a 3:1 hybrid attention pattern, ultra-sparse MoE, Zero-Centered RMSNorm, and Multi-Token Prediction (MTP). Those mechanisms subsequently became the structural foundation of Qwen3.5 and Qwen3.6.[^qwen3next]
+The Qwen mainline spans seven generations from Qwen in 2023 to Qwen3.6 in 2026, with some releases sharing a backbone. In order, they are Qwen, Qwen1.5, Qwen2, Qwen2.5, Qwen3, Qwen3.5, and Qwen3.6. Qwen3-Next is not counted as an eighth. Its purpose was to expose and validate a next-generation architecture between Qwen3 and Qwen3.5: Gated DeltaNet, a 3:1 hybrid attention pattern, ultra-sparse MoE, Zero-Centered RMSNorm, and Multi-Token Prediction (MTP). Those mechanisms subsequently became the structural foundation of Qwen3.5 and Qwen3.6.[^qwen3next]
 
 The lineage has two broad phases. From Qwen through Qwen2.5, the engineering problem was to scale, lengthen, and sparsify a stable decoder-only Transformer. The tokenizer and multilingual corpus expanded; MHA became GQA; DCA and YaRN supported longer contexts; fine-grained MoE moved from a pilot into a regular model family. Representative pre-training budgets grew from roughly 3T to 18T tokens, while post-training moved from an SFT–reward model–PPO stack toward large-scale SFT, DPO, and online reinforcement learning. After Qwen3, the emphasis shifted to controlled reasoning, efficient long-sequence inference, native visual-language learning, and interaction with executable environments. QK-Norm, four-stage reasoning post-training, strong-to-weak distillation, hybrid linear/full attention, native multimodal pre-training, and asynchronous agent RL entered the mainline in that order.[^qwen][^qwen2][^qwen25][^qwen3][^qwen35card]
 
@@ -80,13 +80,13 @@ The reports disclose source classes and a general cleaning process, not a sample
 
 Post-training followed the then-standard three-part RLHF stack. Instruction and conversation data first produced an SFT model. Preference data then trained reward or process-aware preference models. PPO finally updated the Chat policy. This separated “behaves like an assistant” from “receives a higher preference score,” but required a reward model, online rollouts, a reference policy, and a stable policy-optimization system. DPO in later releases shortened this chain.
 
-The reward model could only express distinctions present in its preference data. If annotators favored a concise but unchecked answer, the policy could learn a stylistic proxy for quality. A KL constraint limited sudden drift from SFT but did not make the reward correct. Mathematics and code later moved toward executable verifiers because an answer checker or test suite can provide a harder signal than general preference. Agent RL would place that verifier inside an environment, gaining richer feedback while introducing reward hacking and environment leakage.
+The reward model could only express distinctions present in its preference data. If annotators favored a concise but unchecked answer, the policy could learn a stylistic proxy for quality. A KL constraint limited sudden drift from SFT but did not make the reward correct. Mathematics and code later moved toward executable verifiers because an answer checker or test suite can provide a harder signal than general preference. Qwen3.5’s agent RL places the verifier inside the environment, gaining richer feedback while introducing risks of reward hacking and environment leakage. Across seven generations, the criteria for rewarding a policy changed along with the evidence available to evaluate it.
 
 ![The first Qwen generation separates its BBPE-fed decoder-only foundation from SFT, preference modeling, and PPO. Based on the Qwen technical report.](../../assets/from-qwen-to-qwen3-6/qwen-foundation-rlhf.svg){fig-alt="Diagram of first-generation Qwen training with a roughly 152K-token BBPE vocabulary, MHA and RoPE backbone components, SFT, reward or process-aware preference modeling, and PPO RLHF"}
 
 ![Figure 1 from the Qwen technical report: a pre-trained base branches into Chat, code, mathematics, vision-language, reward, and RLHF models.](../../assets/from-qwen-to-qwen3-6/qwen-model-lineage.png){fig-alt="The Qwen technical report model lineage showing Qwen, Qwen-Chat, Qwen-RM, Qwen-Chat-RLHF, Code-Qwen, Math-Qwen-Chat, and Qwen-VL"}
 
-The figure records one more important fact. Code, mathematics, visual language, and reward modeling were already present in the first-generation program, but they occupied separate branches. Qwen3.5 did not mark the first time Qwen processed an image. It moved vision-language learning from a specialized branch into the foundation model’s early pre-training. “A family contains a vision model” and “the shared backbone is natively multimodal” are different claims.
+The figure records one more important fact. Code, mathematics, visual language, and reward modeling were already present in the first-generation program, but they occupied separate branches. Qwen3.5 moved vision-language learning from a specialized branch into the foundation model’s early pre-training. “A family contains a vision model” and “the shared backbone is natively multimodal” are different claims.
 
 ## 3. Qwen1.5: Deployment Standardization and the First Fine-Grained MoE Validation
 
@@ -122,7 +122,7 @@ DCA and YaRN also address different failure modes. A positional method can remai
 
 ![KV Cache under MHA and GQA. The illustrated eight query heads and two KV groups explain sharing; they are not the literal head counts of a particular Qwen checkpoint.](../../assets/from-qwen-to-qwen3-6/qwen-gqa-kv-cache.svg){fig-alt="Side-by-side MHA and GQA diagram: MHA caches an independent key and value head for every query head, while GQA shares fewer KV groups among multiple query heads to reduce decode memory and bandwidth"}
 
-Qwen2 retained RoPE, RMSNorm, SwiGLU, and QKV bias and released both dense and MoE checkpoints. Qwen2-57B-A14B used 64 routed experts, selected eight per token, and added eight shared experts. Relative to Qwen1.5-MoE, it slightly raised total routed experts and doubled selected routed experts. Relative to Qwen3, it still relied on a substantial shared path. MoE evolution was not a monotonic expert-count race; it repeatedly rebalanced expert granularity, shared capacity, activation cost, and load balancing.[^qwen2]
+Qwen2 retained RoPE, RMSNorm, SwiGLU, and QKV bias and released both dense and MoE checkpoints. Qwen2-57B-A14B used 64 routed experts, selected eight per token, and added eight shared experts. Relative to Qwen1.5-MoE, it slightly raised total routed experts and doubled selected routed experts. Relative to Qwen3, it still relied on a substantial shared path. Successive MoE designs rebalanced expert granularity, shared capacity, activation cost, and load balancing.[^qwen2]
 
 One pre-training number did not cover all sizes. The report gives approximately 7T tokens for Qwen2-72B, 4.5T for Qwen2-57B-A14B, and 12T for the 0.5B model. A small model receiving more tokens is not contradictory: more data can improve capability per parameter while remaining cheaper than training a large model on the same number of tokens. Qwen2 also increased code, mathematics, and multilingual data and added 27 languages. Those mixture changes matter as much as the headline 7T.
 
@@ -175,7 +175,7 @@ Thinking and non-thinking coexistence also requires more than a prompt switch. A
 
 ## 7. Qwen3-Next: The Real Architectural Break, but Not an Eighth Generation
 
-Qwen3-Next replaced a uniform self-attention stack with a 3:1 hybrid cycle: three Gated DeltaNet (GDN) layers followed by one Gated Attention layer. GDN is a gated linear-attention or recurrent-state mechanism. It does not require every layer to retain and reread a full KV Cache over a long sequence. Periodic full attention restores high-capacity content addressing. The design does not claim that linear attention universally replaces softmax attention; it concentrates expensive full attention in roughly one quarter of the layers.[^qwen3next]
+Qwen3-Next replaced a uniform self-attention stack with a 3:1 hybrid cycle: three Gated DeltaNet (GDN) layers followed by one Gated Attention layer. GDN is a gated linear-attention or recurrent-state mechanism. It does not require every layer to retain and reread a full KV Cache over a long sequence. Periodic full attention restores high-capacity content addressing. The design concentrates expensive full attention in roughly one quarter of the layers.[^qwen3next]
 
 The hybrid retains full attention because compressed recurrent state and explicit KV memory have complementary failure modes. A fixed-shape state offers smooth memory and throughput but may discard token-level details that later require exact lookup. Full attention preserves explicit addressing but becomes increasingly expensive with context length. The 3:1 cycle acts as a periodic correction mechanism: GDN carries most state updates cheaply, while gated full attention performs high-capacity retrieval. The ratio is Qwen3-Next’s engineering choice, not a universal optimum for every hybrid model.
 
@@ -247,7 +247,7 @@ Expert parallelism also turns model design into a network problem. Routed tokens
 
 ### 10.3 Data and Context: From Token Expansion to Structured Curricula
 
-The public 3T, 7T, 18T, and approximately 36T figures describe a large part of the Qwen1.5-72B to Qwen3 expansion. Qwen3, however, already split its total into general, knowledge-intensive, and long-context stages. Text, image, and video token accounting became less comparable in Qwen3.5, and no same-basis total was disclosed. The defensible trend is not “tokens double every generation,” but a shift from a broad text mixture toward curricula structured by domain, length, modality, and environment.
+The public 3T, 7T, 18T, and approximately 36T figures describe a large part of the Qwen1.5-72B to Qwen3 expansion. Qwen3, however, already split its total into general, knowledge-intensive, and long-context stages. Text, image, and video token accounting became less comparable in Qwen3.5, and no same-basis total was disclosed. The evidence supports a shift from a broad text mixture toward curricula structured by domain, length, modality, and environment.
 
 A token also has different marginal value at different stages. General data builds language and broad knowledge. Dense code, mathematics, and synthetic data target specific weaknesses. Long sequences and high-quality instructions alter behavior later. A total cannot reveal whether new compute expanded coverage or repeated a narrow domain. Qwen3’s stage breakdown is more informative than a single number; the missing Qwen3.5/3.6 totals should remain missing rather than be reconstructed from duration or patch counts.
 

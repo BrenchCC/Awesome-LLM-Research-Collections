@@ -1,7 +1,7 @@
 ---
 author: Brench
 date: 2026-06-30
-date-modified: 2026-07-01
+date-modified: 2026-12-23
 title: "SAPO：用连续软门控替代策略比率的硬截断"
 description: "从代理目标、梯度权重、非对称温度与 Qwen3-VL 实验出发，分析 SAPO 如何在 token 级保留有效梯度，并在小步更新条件下近似序列级软信任域。"
 order: 4
@@ -23,7 +23,7 @@ tags:
 - **核心问题**：如何在抑制高方差 off-policy 更新的同时，避免硬截断直接丢弃仍有价值的 token 级梯度。
 :::
 
-SAPO（Soft Adaptive Policy Optimization）处理的是 group-based RL 中一个很具体的优化问题：同一批 rollout 被重复更新后，当前策略与采样策略之间会产生偏移，token 级重要性采样比率随之偏离 1。GRPO 用 hard clip 阻断危险方向上的大幅更新，GSPO 则把约束提升到序列级；二者都可能在越过固定边界后直接移除梯度。
+SAPO（Soft Adaptive Policy Optimization）关注组内强化学习中复用 rollout 带来的策略偏移。用同一批样本多次更新后，当前策略与采样策略之间会产生偏移，token 级重要性采样比率随之偏离 1。GRPO 用 hard clip 限制沿优势方向的过大更新，GSPO 则把约束提升到序列级。二者都可能在越过固定边界后直接移除梯度。
 
 SAPO 没有重新设计 reward 或 advantage estimator。它替换的是代理目标中作用于策略比率的函数：hard clip 改为以 $r=1$ 为中心的 sigmoid soft gate。真正进入梯度的门控权重是一条平滑钟形曲线，偏移越大，权重越小；正、负 advantage 还使用不同温度，以更快抑制负向更新造成的全词表扩散。
 
@@ -256,7 +256,7 @@ $$
 \end{cases}
 $$
 
-当 $\widehat{A}>0$ 时，梯度上升会提高采样 token 的 logit，并压低未采样 token。负 advantage 的方向相反：采样 token 被压低，词表中大量未采样 token 的 logit 都会得到正向变化。语言模型的词表通常有数十万 token，而某个状态下真正合理的动作只占很小一部分，因此负向更新更容易把梯度扩散到无关 token。
+当 $\widehat{A}>0$ 时，梯度上升会提高采样 token 的 logit，并降低未采样 token 的 logit。优势为负时，采样 token 的 logit 下降，许多未采样 token 的 logit 则会上升。语言模型的词表通常有数十万 token，而某个状态下真正合理的动作只占很小一部分，因此负向更新更容易把梯度扩散到无关 token。
 
 增大 $\tau_{\mathrm{neg}}$ 会缩窄负样本的 soft trust region，使它们在偏离 on-policy 点后更快衰减。论文的受控实验采用
 
@@ -364,6 +364,8 @@ SAPO 论文还从 Qwen3-VL-30B-A3B 的 preliminary cold-start checkpoint 出发�
 需要保留一个文献边界：技术报告在 Reasoning RL 的「RL Algorithm」段落点名 SAPO，General RL 小节没有再次说明 optimizer。SAPO 论文确实报告了跨文本和多模态任务的混合训练，但仅凭技术报告的章节位置，不能进一步断言 General RL 中每一种任务都由完全相同的 SAPO 配置更新。
 
 # 7. 三种 group-based 优化方法的差异
+
+GRPO 和 SAPO 都在 token 级施加约束，前者用硬裁剪，后者用平滑门控。GSPO 则把约束施加在整条序列上。
 
 | 维度 | GRPO | GSPO | SAPO |
 |---|---|---|---|

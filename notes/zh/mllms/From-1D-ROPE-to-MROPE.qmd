@@ -1,7 +1,7 @@
 ---
 author: Brench
 date: 2026-06-29
-date-modified: 2026-06-29
+date-modified: 2026-12-23
 title: "从 1D-RoPE 到 Qwen 的 MRoPE：旋转位置编码的频率分配"
 description: "从一个 6 维向量出发，推导 1D-RoPE 的相对位置性质，并分析 Qwen2.5-VL 分块式 MRoPE 与 Qwen3-VL Interleaved-MRoPE 的差异。"
 order: 2
@@ -14,7 +14,7 @@ tags:
   - Position Encoding
 ---
 
-> **TL;DR：** RoPE 不向 token 特征中叠加位置向量，而是根据位置旋转 query 和 key。MRoPE 沿用同一套旋转，只把频率对分配给时间、高度和宽度三个坐标。Qwen2.5-VL 采用连续分块，不同坐标接触到的频段并不均衡；Qwen3-VL 改用 Interleaved-MRoPE，让三个坐标都能覆盖高频和低频。本文用一个 6 维向量说明这套机制。
+> **TL;DR：** RoPE 通过旋转 query 和 key 编码位置，省去了在 token 特征上叠加位置向量的步骤。MRoPE 沿用同一套旋转，只把频率对分配给时间、高度和宽度三个坐标。Qwen2.5-VL 采用连续分块，各坐标分到的频段不均衡。Qwen3-VL 改用 Interleaved-MRoPE，让三个坐标都能覆盖高频和低频。本文用一个 6 维向量说明这套机制。
 
 ## 1. RoPE 与加性位置编码的区别
 
@@ -170,7 +170,7 @@ $$
 
 RoPE 同时布置多个频率，用不同周期覆盖不同距离尺度。高频更适合表示局部相对位移，低频在更长范围内缓慢变化。单个频率仍有周期性，但多个频率组合后的表示不容易在同一位置差上同时重合。
 
-这一点也是理解 MRoPE 的入口。多模态位置编码面对的主要问题不是如何发明新的旋转矩阵，而是如何把已有频率分配给多个坐标轴。
+MRoPE 沿用 RoPE 的旋转矩阵。扩展到多个坐标轴时，需要决定每个轴分到哪些频率。
 
 ## 5. 从一维位置到三维位置
 

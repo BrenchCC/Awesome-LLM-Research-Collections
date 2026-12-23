@@ -1,7 +1,7 @@
 ---
 author: Brench
 date: 2026-08-26
-date-modified: 2026-08-26
+date-modified: 2026-12-23
 title: "Agentic RL Trajectory Data Contracts: From Harness State to Trainable Samples"
 description: "A practical account of how Agentic RL preserves auditable token-level training data from model calls, context reconstruction, rollout grouping, and credit assignment."
 order: 1
@@ -15,9 +15,9 @@ tags:
   - Credit Assignment
 ---
 
-Agentic RL is often reduced to “run an agent, then apply RL to the result.” That description misses its most fragile layer: a trainer updates actions sampled by a particular policy under a particular token prefix, not a conversation log or a terminal reward. If a harness changes the next context, or the rollout service and trainer disagree about tokenization, an apparently complete trajectory is not yet a reliable training sample.
+An agentic RL trainer updates the policy using sampled actions. To reconstruct the sampling conditions for each action, it needs the behavior policy and the exact token prefix in addition to the conversation log and terminal reward. If a harness changes the next context, or the rollout service and trainer disagree about tokenization, an apparently complete trajectory is not yet a reliable training sample.
 
-This note follows one data path. A harness maintains state, a protocol adapter builds a request, and an inference service emits the actual tokens. Completed calls are assembled into rollouts; only then do scoring, reward transformation, credit assignment, and sample packing occur. The goal is not to prescribe one training framework, but to identify the boundaries every system should preserve.
+This note follows one data path. A harness maintains state, a protocol adapter builds a request, and an inference service emits the actual tokens. Completed calls are assembled into rollouts; only then do scoring, reward transformation, credit assignment, and sample packing occur. Tracing that path identifies the boundaries every training framework needs to record.
 
 ![Bilingual Agentic RL trajectory data contract: the upper lane follows one model call from harness state to the next state; the lower lane follows a completed rollout from grouping and raw scoring to a trainable sample.](../../assets/agentic-rl-trajectory-data-contract/trajectory-data-contract.svg){width="95%" fig-align="center" fig-alt="Bilingual Agentic RL trajectory data contract: an inference-runtime lane and a training-data lane, linked by exact token-level model calls."}
 
@@ -48,7 +48,7 @@ The two records that must be retained are $p_i^{\mathrm{tok}}$ and $a_i^{\mathrm
 
 ## 2. A multi-turn rollout usually has no token-prefix guarantee
 
-Saving a session as append-only data does not imply that each model input merely appends to the previous input. Summarization, branch recovery, tool-result truncation, dynamic system prompts, and protocol conversion can all rewrite the effective context of the next call.
+An append-only session log can still produce different model contexts across turns. Summarization, branch recovery, and truncated tool output can alter the history. Dynamic system prompts and protocol conversions can also change the input.
 
 Pi's compaction documentation provides one concrete implementation: older messages are summarized and the next call is rebuilt from that summary plus retained messages. It shows how compaction can change the history seen by a model; it does not claim that every harness behaves this way.[^pi]
 

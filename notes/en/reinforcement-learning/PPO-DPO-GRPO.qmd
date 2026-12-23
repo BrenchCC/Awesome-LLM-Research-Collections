@@ -3,7 +3,7 @@ author: Brench
 title: "PPO, DPO, and GRPO: Objectives and Training Loops for LLM Alignment"
 description: "A comparison of PPO, DPO, and GRPO through their objectives, advantage estimators, training loops, engineering tradeoffs, and practical boundaries."
 date: 2026-06-16
-date-modified: 2026-06-16
+date-modified: 2026-12-23
 order: 2
 note_type: technical-reflection
 topic: reinforcement-learning
@@ -16,7 +16,7 @@ tags:
 ---
 
 ::: {.callout-note title="Scope"}
-PPO, DPO, and GRPO are often presented as successive steps in one algorithmic progression, but they solve different optimization problems. PPO estimates advantages with a Critic and GAE. DPO rewrites KL-regularized preference learning as an offline classification loss. GRPO retains online policy optimization while replacing the Critic with group-relative rewards. This note compares the three methods through their objectives, preference or advantage signals, training loops, engineering costs, and practical boundaries.
+PPO, DPO, and GRPO differ in where their training signals come from and how they use them to update the policy. PPO estimates advantages with a Critic and GAE. DPO rewrites KL-regularized preference learning as an offline classification loss. GRPO retains online policy optimization while replacing the Critic with group-relative rewards. These choices shape the objective and training loop, with practical consequences for cost and applicability.
 :::
 
 ---
@@ -356,6 +356,8 @@ DPO's derivation includes KL regularization, but its practical loss is not equiv
 
 ## 2.4 DPO Compared with PPO
 
+Replacing online PPO with DPO changes the training pipeline, the models it requires, and how it optimizes preferences.
+
 | Dimension | PPO | DPO | Practical effect |
 | --------- | --- | --- | ---------------- |
 | Training pipeline | SFT → Reward Model → online PPO | SFT → offline preference optimization | DPO removes independent RM training and online rollouts. |
@@ -454,6 +456,8 @@ Group sampling is required to estimate relative advantages and can also reduce g
 
 ### 3.3.2 A Different Advantage Source
 
+PPO computes advantages using a critic and GAE. GRPO compares rewards across responses in the same group.
+
 | Dimension | PPO | GRPO |
 | --------- | --- | ---- |
 | Advantage source | Critic $V(s_t)$ + GAE | Normalized group rewards |
@@ -502,6 +506,8 @@ Rollouts come from $\pi_{\theta_{\text{old}}}$, but $\pi_\theta$ changes after e
 Clipping limits $\rho_{i,t}$ to the effective range around $[1-\varepsilon, 1+\varepsilon]$ in the surrogate objective. The ratio corrects for the gap between current and sampling policies; clipping limits update size. Together they support limited reuse of each rollout batch.
 
 ## 3.5 Comparison Summary
+
+Training costs depend on whether each method samples online, trains a critic, and uses preferences or rewards.
 
 | Dimension | PPO | DPO | GRPO |
 | --------- | --- | --- | ---- |

@@ -1,7 +1,7 @@
 ---
 author: Brench
 date: 2026-09-20
-date-modified: 2026-09-20
+date-modified: 2026-12-23
 title: "KDA and Gated DeltaNet: How Linear Attention Reads and Writes Finite State"
 description: "A concise comparison of Kimi KDA and Qwen Gated DeltaNet through the delta rule, decay granularity, hybrid stacks, and public code."
 order: 1
@@ -17,9 +17,9 @@ tags:
 
 ## Core assessment
 
-Qwen's Gated DeltaNet (GDN) and Kimi Delta Attention (KDA) become easier to understand before considering their kernels. Both compress history into a fixed-shape associative-memory matrix $S_t$. At each token, they test what the current key retrieves and write back the prediction error. Their main difference is narrow: GDN uses one scalar forget gate per head, whereas KDA assigns a decay coefficient to every key channel.
+Qwen's Gated DeltaNet (GDN) and Kimi Delta Attention (KDA) both compress history into a fixed-shape associative-memory matrix $S_t$. At each token, they test what the current key retrieves and write back the prediction error. They control forgetting at different scales. GDN uses one scalar forget gate per head, whereas KDA assigns a decay coefficient to every key channel.
 
-This change improves the granularity of finite-state memory management; it does not make the state unlimited. Qwen3-Next and Kimi Linear therefore retain Softmax attention in roughly one out of four layers. Recurrent layers carry most long-sequence processing, while full-attention layers periodically restore token-addressable access. Saying that these layers preserve an explicit route back to historical positions is more accurate than claiming that “global semantics cannot be lost.”
+This change improves the granularity of finite-state memory management; it does not make the state unlimited. Qwen3-Next and Kimi Linear therefore retain Softmax attention in roughly one out of four layers. Recurrent layers carry most long-sequence processing, while full-attention layers periodically restore token-addressable access. These layers give the model a way to revisit explicit positions in the history. Some global information can still be lost.
 
 This note covers the mechanism, model configurations, and public inference paths. The supplied conversation JSON determined the question order but is not factual evidence. See [Kimi Linear and KDA](kimi-linear-kda.qmd) for the full experimental and kernel discussion, and [From Qwen to Qwen3.6](../llms/from-qwen-to-qwen3-6.qmd) for the broader model lineage.
 
@@ -41,7 +41,7 @@ $$
 S_t=S_{t-1}+\beta_tk_t\left(v_t-\hat v_t\right)^{\top}.
 $$
 
-$\beta_t$ acts like an online learning rate. The update edits the mapping addressed by $k_t$ rather than blindly adding another $k_tv_t^{\top}$. The delta rule explains how to overwrite, but not which long-unused content should decay. GDN and KDA both add forgetting before correction.
+$\beta_t$ acts like an online learning rate. Simple accumulation adds $k_tv_t^{\top}$ to the state. The delta rule corrects the existing mapping at $k_t$. The delta rule explains how to overwrite, but not which long-unused content should decay. GDN and KDA both add forgetting before correction.
 
 ![The predict-correct delta update and the difference between GDN scalar decay and KDA channel-wise decay.](../../assets/kda-vs-gated-deltanet/state-update-comparison.svg){width="95%" fig-align="center" fig-alt="Original state-update comparison: Gated DeltaNet applies one alpha to a whole head, while KDA applies an independent alpha to every key channel"}
 

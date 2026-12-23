@@ -1,7 +1,7 @@
 ---
 author: Brench
 date: 2026-08-03
-date-modified: 2026-08-22
+date-modified: 2026-12-23
 title: "Kimi Linear and KDA: From Channel-Wise Forgetting to Hardware-Efficient Linear Attention"
 description: "A technical reading of Kimi Linear through its recurrence, WY/UT parallel algorithm, 3:1 KDA/MLA hybrid, experiments, and public implementations."
 order: 1
@@ -17,15 +17,15 @@ tags:
 
 ## Summary and core assessment
 
-[Kimi Linear](https://arxiv.org/abs/2510.26692) does not merely ask how to approximate Softmax more cheaply. Its narrower and more useful question is how a fixed-size linear-attention state should forget selectively while remaining parallelizable on GPUs. Kimi Delta Attention (KDA) replaces Gated DeltaNet's single decay coefficient with a channel vector, so each row of the state matrix can operate at a different time scale. It also restricts the update to a special diagonal-plus-low-rank (DPLR) form. That restriction removes secondary chunking and several matrix multiplications from the general algorithm. Kimi Linear then interleaves three KDA layers with one MLA layer: most layers use compressed, fixed-state memory, while a minority retain token-level retrieval.
+[Kimi Linear](https://arxiv.org/abs/2510.26692) aims to let a fixed-size linear attention state forget selectively while supporting parallel training on GPUs. Kimi Delta Attention (KDA) replaces Gated DeltaNet's single decay coefficient with a channel vector, so each row of the state matrix can operate at a different time scale. It also restricts the update to a special diagonal-plus-low-rank (DPLR) form. That restriction removes secondary chunking and several matrix multiplications from the general algorithm. Kimi Linear then interleaves three KDA layers with one MLA layer: most layers use compressed, fixed-state memory, while a minority retain token-level retrieval.
 
-The headline numbers refer to different experiments. The 1.4T-token models form the controlled architectural comparison. The released checkpoint was trained on 5.7T tokens. The 1M number is its maximum context window after long-context training. Efficiency also has three meanings: Figure 7 reports roughly 2.2x batch-one decoding TPOT at 1M; Figure 1 reports 6.3x TPOT when the smaller cache enables a larger batch; and “up to 75% KV-cache reduction” concerns memory capacity. Latency, batched throughput, and cache footprint are not interchangeable.
+The three token counts describe different experimental settings. The 1.4T-token models form the controlled architectural comparison. The released checkpoint was trained on 5.7T tokens. The 1M number is its maximum context window after long-context training. Efficiency also has three meanings: Figure 7 reports roughly 2.2x batch-one decoding TPOT at 1M; Figure 1 reports 6.3x TPOT when the smaller cache enables a larger batch; and “up to 75% KV-cache reduction” concerns memory capacity. Latency, batched throughput, and cache footprint are not interchangeable.
 
 ![Performance–acceleration trade-off in the 1.4T controlled comparison and batched long-context TPOT.](../../assets/kimi-linear-kda/paper-figure-1-performance-efficiency.png){fig-alt="Kimi Linear paper Figure 1, comparing MLA, GDN-H, and Kimi Linear on performance versus decoding acceleration and TPOT versus decoding length"}
 
 *Source: [Kimi Linear](https://arxiv.org/abs/2510.26692), Figure 1, page 1.*
 
-My assessment has five parts. First, KDA adds forgetting resolution, not unlimited memory capacity; a fixed matrix still compresses and interferes. Second, the 3:1 hybrid is not an embarrassed compromise. It uses a small number of MLA layers to repair a structural weakness of purely recurrent state: exact access to old tokens. Third, 1.16x scaling efficiency is a meaningful but restrained training result, not a sixfold training speedup. Fourth, the system gain depends on kernels, layer ratio, parallelism, and batching; the recurrence alone is insufficient to reproduce it. Fifth, FlashKDA, Gated DeltaNet-2, and Preconditioned DeltaNet expose three boundaries of the original design: the kernel can still improve, erase and write share one scalar gate, and the delta rule remains a first-order update that ignores regression curvature.
+My assessment has five parts. First, KDA adds forgetting resolution, not unlimited memory capacity; a fixed matrix still compresses and interferes. Second, the 3:1 hybrid uses a small number of MLA layers to repair a structural weakness of purely recurrent state: exact access to old tokens. Third, 1.16x scaling efficiency is a meaningful but restrained training result, not a sixfold training speedup. Fourth, the system gain depends on kernels, layer ratio, parallelism, and batching; the recurrence alone is insufficient to reproduce it. Fifth, FlashKDA, Gated DeltaNet-2, and Preconditioned DeltaNet expose three boundaries of the original design: the kernel can still improve, erase and write share one scalar gate, and the delta rule remains a first-order update that ignores regression curvature.
 
 ## 1. Evidence boundaries: three model regimes under one name
 
@@ -126,7 +126,7 @@ $$
 
 The general DPLR algorithm combines repeated “diagonal minus rank-one” transforms within a chunk into a compact WY representation. Instead of explicitly materializing every product, it organizes accumulated diagonal factors and low-rank corrections as a triangular system, then computes an entire token block with GEMMs. UT is the corresponding transposed/upper-triangular organization used to map dependencies to efficient matrix products and triangular solves.
 
-KDA's constraint is the important part. In generic DPLR, $D_t$, $a_t$, and $b_t$ are independent, so block products need smaller secondary chunks to control intermediates and dependencies. In KDA, $b_t=k_t\odot\alpha_t$ shares structure with $D_t$ and $k_t$. The paper exploits this relation to remove two secondary-chunking stages and about three matrix multiplications. Recurrence is not eliminated; it becomes parallel within each chunk, with a compact state passed between chunks.
+KDA's constraint is the important part. In generic DPLR, $D_t$, $a_t$, and $b_t$ are independent, so block products need smaller secondary chunks to control intermediates and dependencies. In KDA, $b_t=k_t\odot\alpha_t$ shares structure with $D_t$ and $k_t$. The paper exploits this relation to remove two secondary-chunking stages and about three matrix multiplications. The recurrence runs in parallel within each chunk, with a compact state passed between chunks.
 
 ![Execution time of the specialized KDA kernel and general DPLR kernel.](../../assets/kimi-linear-kda/paper-figure-2-kernel-dplr.png){fig-alt="Kimi Linear paper Figure 2, execution-time curves for the specialized KDA and general DPLR kernels from 2K to 64K input length"}
 
@@ -178,7 +178,7 @@ The experiment establishes easier learning in small controlled memory problems, 
 
 ## 6. Experiment II: ablating the 3:1 ratio, convolution, and output gate
 
-Table 1 jointly tests hybrid ratio and block components. MLA-only (0:1) reaches train/validation PPL 9.45/5.77; 1:1 reaches 9.29/5.66; 3:1 reaches 9.23/5.65; 7:1 matches 9.23 train PPL but worsens validation to 5.70; and 15:1 reaches 9.34/5.82. The result is not “more KDA is always better.” A minority of MLA layers remains important for generalization. The differences are small enough that the optimal ratio may move with data, scale, or kernel cost.
+Table 1 jointly tests hybrid ratio and block components. MLA-only (0:1) reaches train/validation PPL 9.45/5.77; 1:1 reaches 9.29/5.66; 3:1 reaches 9.23/5.65; 7:1 matches 9.23 train PPL but worsens validation to 5.70; and 15:1 reaches 9.34/5.82. A minority of MLA layers remains important for generalization. The differences are small enough that the optimal ratio may move with data, scale, or kernel cost.
 
 ![Ablations of KDA/MLA ratio, output gate, and ShortConv.](../../assets/kimi-linear-kda/paper-table-1-ablation.png){fig-alt="Kimi Linear paper Table 1, comparing 3:1, 0:1, 1:1, 7:1, and 15:1 hybrid ratios and variants without or with a different output gate and without convolution"}
 
@@ -266,7 +266,7 @@ Changing $\alpha_t$ from a scalar to a vector looks minor, but it connects three
 
 The strongest contribution is a coherent evidence chain rather than one maximum speedup. Synthetic tasks test learnability of finer forgetting; ablations select the hybrid ratio; scaling laws show about 1.16x compute at equal loss; long-context and RL results show that quality does not broadly collapse; kernel and systems measurements locate the deployment gains. Counterevidence is equally clear: LongBench V2 and Frames do not lead, batch-one TPOT is roughly 2.2x rather than 6.3x, and fixed-state compression still discards information.
 
-My final view is that Kimi Linear is not a “Softmax killer.” It is a co-design of compressed memory, occasional exact retrieval, and executable GPU structure. The transferable lesson is not to copy one recurrence, but to choose a state edit expressive enough for the task and then verify that it can be chunked, fused, and tested stably. Subsequent work confirms that the design remains in motion: kernels can become faster, gates more independent, and updates curvature-aware. The real open question is not whether linear attention can run at one million tokens, but what a finite state retains on a given task—and what it forgets to get there.
+I see Kimi Linear as a joint design for compressed memory, exact retrieval, and GPU execution. To apply the lesson from KDA, first identify the state changes a task requires. Then check whether the update can be chunked, fused, and tested reliably. Subsequent work explores faster kernels, more independent gates, and curvature-aware updates. Even at one million tokens, the question remains which information a fixed-size state retains for each task and what it costs to forget the rest.
 
 ## References
 

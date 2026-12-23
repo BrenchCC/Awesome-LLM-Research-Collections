@@ -15,18 +15,17 @@
     ]
   ],
   "note:CapRL": [
-    "d25f0207795c4803de09",
+    "b87dc4f48b7f22c55e8b",
     [
       "paper:2604.09529",
       "note:rl-matters",
       "paper:2308.12966",
       "paper:2609.25270",
-      "paper:2502.13923",
-      "paper:2601.06487"
+      "paper:2502.13923"
     ]
   ],
   "note:Entropy_Collapse": [
-    "c56c08aff1a79ff85639",
+    "3c641f8a930b5da42125",
     [
       "note:policy-lag-and-advantage-collapse",
       "note:kl-divergence-llm-rl",
@@ -37,17 +36,17 @@
     ]
   ],
   "note:From-1D-ROPE-to-MROPE": [
-    "055d9218ac6864ba9de7",
+    "fb5ade8a44f7ca1897bc",
     [
       "note:From-Qwen-VL-to-Qwen3-VL",
       "paper:2409.12191",
       "note:from-qwen-to-qwen3-6",
-      "paper:2610.32411",
-      "paper:2308.12966"
+      "paper:2308.12966",
+      "paper:2610.32411"
     ]
   ],
   "note:From-Qwen-VL-to-Qwen3-VL": [
-    "8f7c5ccb3192e6bcc3c3",
+    "689a4723964f58751682",
     [
       "note:From-1D-ROPE-to-MROPE",
       "note:from-qwen-to-qwen3-6",
@@ -58,7 +57,7 @@
     ]
   ],
   "note:PPO-DPO-GRPO": [
-    "753c14d29e20474518c2",
+    "4637c55e1cbdce5a9887",
     [
       "note:policy-lag-and-advantage-collapse",
       "note:kl-divergence-llm-rl",
@@ -69,7 +68,7 @@
     ]
   ],
   "note:SAPO": [
-    "6a54c7ab398b9c79514a",
+    "3690693a57378a9cc2dd",
     [
       "note:grpo-loss-analysis",
       "note:Entropy_Collapse",
@@ -80,7 +79,7 @@
     ]
   ],
   "note:agent-experience-learning": [
-    "684328e4e10ed982d3be",
+    "947ea43a7d47a427d2c6",
     [
       "note:skill-design-sharing",
       "note:self-evolving-coding-agents",
@@ -91,7 +90,7 @@
     ]
   ],
   "note:agentic-rl-long-horizon-verification": [
-    "a5247eb0a4e1b3b16d49",
+    "fa30a95ceb6d9dd2d96f",
     [
       "note:agentic-rl-trajectory-data-contract",
       "note:policy-lag-and-advantage-collapse",
@@ -102,7 +101,7 @@
     ]
   ],
   "note:agentic-rl-trajectory-data-contract": [
-    "fefbfbe94193888c91d0",
+    "fca480641ad8711a3df4",
     [
       "note:agentic-rl-long-horizon-verification",
       "paper:2609.02786",
@@ -113,7 +112,7 @@
     ]
   ],
   "note:benchmark-behind-the-benchmark": [
-    "891daf30dacb9fb1baac",
+    "a6e97f7813b266e6c40f",
     [
       "note:scientific-agent-evaluation",
       "note:cold-start-agent-evaluation-dataset",
@@ -124,7 +123,7 @@
     ]
   ],
   "note:clio-llm-embedding-clustering": [
-    "c32420d829fb0a70dab9",
+    "2cd21ad2f2fedb387a0c",
     [
       "note:skill-design-sharing",
       "note:agent-experience-learning",
@@ -134,7 +133,7 @@
     ]
   ],
   "note:cold-start-agent-evaluation-dataset": [
-    "9a27717a14c00fca5891",
+    "f20534df561f3ccd534c",
     [
       "note:scientific-agent-evaluation",
       "note:data-agents-levels",
@@ -145,7 +144,7 @@
     ]
   ],
   "note:data-agents-levels": [
-    "0e8f54cd5595dbb89fc5",
+    "656ace5c34dfb75641cb",
     [
       "note:cold-start-agent-evaluation-dataset",
       "note:scientific-agent-evaluation",
@@ -156,7 +155,7 @@
     ]
   ],
   "note:deepseek-v4-hybrid-attention": [
-    "ca073c17b49906bd79d5",
+    "bbf520dbe86415b5cf8b",
     [
       "paper:2606.09079",
       "note:kimi-linear-kda",
@@ -167,7 +166,7 @@
     ]
   ],
   "note:dino-series": [
-    "5debada450f83b6e4b79",
+    "204a561da14eb1587706",
     [
       "paper:2611.40817",
       "note:query-understanding-and-rewriting",
@@ -176,7 +175,7 @@
     ]
   ],
   "note:dpo-with-sft-loss": [
-    "73c4205784b9aec7c8db",
+    "c54f488f557dcb1f45c2",
     [
       "note:PPO-DPO-GRPO",
       "note:reasoning-effort-training",
@@ -187,7 +186,7 @@
     ]
   ],
   "note:from-qwen-to-qwen3-6": [
-    "3bce4d44a64ef36736af",
+    "7281943232f2695bc71a",
     [
       "note:From-Qwen-VL-to-Qwen3-VL",
       "note:kimi-k3-open-frontier-intelligence",
@@ -198,7 +197,7 @@
     ]
   ],
   "note:grpo-loss-analysis": [
-    "c97e789b3b621ad97f38",
+    "22ce0544197f25373028",
     [
       "note:PPO-DPO-GRPO",
       "note:policy-lag-and-advantage-collapse",
@@ -209,7 +208,7 @@
     ]
   ],
   "note:jev-system-one-decision-model": [
-    "4e62298d34a1745c7205",
+    "2b9fa38c69bef9e96f6b",
     [
       "note:scientific-agent-evaluation",
       "note:cold-start-agent-evaluation-dataset",
@@ -220,7 +219,7 @@
     ]
   ],
   "note:kda-vs-gated-deltanet": [
-    "e2d5ce05915e753a1740",
+    "bf46f39491d1541c6f89",
     [
       "note:kimi-linear-kda",
       "paper:2611.08376",
@@ -231,7 +230,7 @@
     ]
   ],
   "note:kimi-k3-open-frontier-intelligence": [
-    "0b3447e77a1f911a7566",
+    "80d60b35b0486768a08b",
     [
       "note:kimi-linear-kda",
       "note:from-qwen-to-qwen3-6",
@@ -242,29 +241,29 @@
     ]
   ],
   "note:kimi-linear-kda": [
-    "6d69e1eb0a571c36a0b4",
+    "f6b7fa899c456488c654",
     [
       "note:kda-vs-gated-deltanet",
       "note:kimi-k3-open-frontier-intelligence",
       "note:deepseek-v4-hybrid-attention",
       "paper:2611.08376",
       "paper:2606.13392",
-      "paper:1911.02150"
+      "paper:2605.15250"
     ]
   ],
   "note:kl-divergence-llm-rl": [
-    "f75e0cda688e6797d718",
+    "cca0e2178832c9cebf68",
     [
       "note:PPO-DPO-GRPO",
       "note:policy-lag-and-advantage-collapse",
       "note:Entropy_Collapse",
       "paper:2609.35259",
       "note:grpo-loss-analysis",
-      "paper:2602.12125"
+      "note:opd-local-credit-global-correctness"
     ]
   ],
   "note:opd-local-credit-global-correctness": [
-    "636ed78c945f6db36324",
+    "2c60dd242f8ebb81a717",
     [
       "note:post-training-opd",
       "paper:2602.12125",
@@ -275,7 +274,7 @@
     ]
   ],
   "note:policy-lag-and-advantage-collapse": [
-    "01b0387da3280ef0f263",
+    "58c7ff552144756cafc9",
     [
       "note:Entropy_Collapse",
       "note:PPO-DPO-GRPO",
@@ -286,7 +285,7 @@
     ]
   ],
   "note:post-training-opd": [
-    "4c4782d7f81367abc948",
+    "7d9a6e3aaad85775ef32",
     [
       "note:opd-local-credit-global-correctness",
       "paper:2602.12125",
@@ -297,7 +296,7 @@
     ]
   ],
   "note:query-understanding-and-rewriting": [
-    "2d3f4c38937f144dbe44",
+    "791e1ac9e0ac853da961",
     [
       "note:skill-design-sharing",
       "note:cold-start-agent-evaluation-dataset",
@@ -308,7 +307,7 @@
     ]
   ],
   "note:reasoning-effort-training": [
-    "4539bbf8a6e776de105b",
+    "a1c523138f4aabdc2b48",
     [
       "note:rl-matters",
       "note:dpo-with-sft-loss",
@@ -319,7 +318,7 @@
     ]
   ],
   "note:recursive-self-improvement": [
-    "7defa3899ca3bc109835",
+    "17075ffe03f74ed7e628",
     [
       "note:rsi-guide",
       "paper:2611.18856",
@@ -330,10 +329,10 @@
     ]
   ],
   "note:rl-matters": [
-    "f8fd8744e8992f2ed03e",
+    "d580a39e80091adca7ff",
     [
-      "note:post-training-opd",
       "note:kl-divergence-llm-rl",
+      "note:post-training-opd",
       "note:Entropy_Collapse",
       "note:reasoning-effort-training",
       "paper:2609.35259",
@@ -341,7 +340,7 @@
     ]
   ],
   "note:rsi-guide": [
-    "864c3cd79ce36c01368f",
+    "32b7eb400af0a6e6c203",
     [
       "note:self-evolving-coding-agents",
       "note:recursive-self-improvement",
@@ -352,7 +351,7 @@
     ]
   ],
   "note:scientific-agent-evaluation": [
-    "0c17c3df3c86d4abccda",
+    "0bde9565026fe14cc393",
     [
       "note:cold-start-agent-evaluation-dataset",
       "note:benchmark-behind-the-benchmark",
@@ -363,7 +362,7 @@
     ]
   ],
   "note:self-evolving-coding-agents": [
-    "391c2c8e3ac3ad8a4098",
+    "836956ab3d243473512d",
     [
       "note:rsi-guide",
       "note:agent-experience-learning",
@@ -374,7 +373,7 @@
     ]
   ],
   "note:skill-design-sharing": [
-    "10abaecf492900837e1e",
+    "a165e91170eefdf51314",
     [
       "note:agent-experience-learning",
       "note:clio-llm-embedding-clustering",
@@ -385,7 +384,7 @@
     ]
   ],
   "note:skillrl-failure-to-reusable-skill": [
-    "7ad7536f53c23d28b256",
+    "600966c6378276857c17",
     [
       "note:agent-experience-learning",
       "note:policy-lag-and-advantage-collapse",
@@ -1382,8 +1381,8 @@
       "paper:2601.09195",
       "paper:2509.15974",
       "paper:2602.20945",
-      "note:reasoning-effort-training",
-      "note:dpo-with-sft-loss"
+      "note:dpo-with-sft-loss",
+      "note:reasoning-effort-training"
     ]
   ],
   "paper:2604.09529": [
@@ -2212,8 +2211,8 @@
       "paper:2608.19880",
       "paper:2607.22529",
       "paper:2602.08234",
-      "paper:2609.33439",
       "note:agentic-rl-trajectory-data-contract",
+      "paper:2609.33439",
       "paper:2607.21557"
     ]
   ],
@@ -2274,8 +2273,8 @@
     [
       "paper:2606.09821",
       "paper:2612.27713",
-      "paper:2603.04918",
       "paper:2405.16436",
+      "paper:2603.04918",
       "paper:1707.06347",
       "paper:2609.15987"
     ]
@@ -2389,8 +2388,7 @@
       "paper:2610.33568",
       "paper:bigbang-pursuing-open-ended-intelligence-through-self-evolving-synthesis-of-verifiable-frontier-tasks",
       "paper:2608.23283",
-      "note:skill-design-sharing",
-      "paper:2607.20465"
+      "note:skill-design-sharing"
     ]
   ],
   "paper:2610.01415": [

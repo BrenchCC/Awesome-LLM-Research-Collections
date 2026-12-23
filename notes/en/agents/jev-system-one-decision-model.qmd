@@ -1,7 +1,7 @@
 ---
 author: Brench
 date: 2026-09-22
-date-modified: 2026-09-23
+date-modified: 2026-12-23
 title: "Jev in One Reading: From a System One Decision Model to Interactive Agents"
 description: "A source-bounded explanation of why Jev gives up text generation, how its probabilistic interface works, and where it fits in agents, video editing, and interactive narratives."
 order: 1
@@ -15,9 +15,9 @@ tags:
   - Interactive Media
 ---
 
-Jev can be compressed into one sentence: **give it program state and questions whose answer spaces are known in advance, and it returns probabilistic typed values rather than prose.**
+Jev takes program state and a set of questions. The caller defines the possible answers to each question in advance, and Jev returns typed values with probabilities.
 
-That may sound like a stricter version of structured output. The meaningful change is at the software boundary. A caller no longer asks a model to write JSON and then parses, validates, or repairs it. It receives a Choice, Score, or Noul that ordinary code can compare, threshold, rank, and route to a person. TypeSafe therefore presents Jev as the first public System One model: a model for fast, bounded judgment rather than slow, open-ended reasoning and generation.
+A caller no longer asks a model to write JSON and then parses, validates, or repairs it. It receives a Choice, Score, or Noul that ordinary code can compare, threshold, rank, and route to a person. TypeSafe therefore presents Jev as the first public System One model: a model for fast, bounded judgment rather than slow, open-ended reasoning and generation.
 
 This framing explains why Jev attracted agent developers immediately after launch. An agent makes many small decisions on every run: which tool to call, which retrieved passage deserves context, whether a tool trace looks abnormal, and whether to act, clarify, or escalate. A general reasoning model is capable of these judgments, but its latency and cost are difficult to sustain inside a high-frequency loop. Jev returns much less, deliberately, and that narrow output matches this layer of “intelligent if statements.”
 
@@ -99,7 +99,7 @@ TypeSafe lists a price of $0.042 per million input tokens with output free and c
 
 _Figure 4: TypeSafe's average accuracy-versus-cost plot over four workflows. Diamonds are structured workflows; circles put the policy into a single prompt. Jev occupies the vendor evaluation's low-cost edge. TypeSafe controls the model versions, label construction, and harness, so this note does not treat the plot as an independent benchmark. Sources: [launch post](https://typesafe.ai/blog/introducing-system-one-models-and-jev) and [workflow evals](https://evals.typesafe.ai/)._
 
-The interesting point is not merely another cheaper model. An agent may call an open planner a few times while making tens or thousands of repetitive judgments: rerank each passage, inspect every tool call, score each candidate action, or choose a move on every interaction step. A generative model's output capacity is often wasted there, while handwritten rules cannot cover natural language and fuzzy semantics. Jev sits between those two options.
+These models change the cost structure of an agent. An agent may call an open planner a few times while making tens or thousands of repetitive judgments: rerank each passage, inspect every tool call, score each candidate action, or choose a move on every interaction step. A generative model's output capacity is often wasted there, while handwritten rules cannot cover natural language and fuzzy semantics. Jev sits between those two options.
 
 The pitch holds only under two conditions. First, the task must actually admit a closed question. If an answer must be invented, another system has to generate candidates first. Second, the probabilities must be usable on the deployment distribution. Producing a hundred million uncalibrated scores cheaply does not create controlled automation.
 
@@ -134,7 +134,7 @@ Several agent tasks fit especially well:
 
 ## 6. Video editing and interactive narrative: turn pixels into judgeable state
 
-Jev 1.13 is not a vision model. TypeSafe's Doom demo used a textual structured state rather than image input. A sound editing integration therefore does not send a video file to Jev. ASR, shot segmentation, a VLM, OCR, audio analysis, and conventional code first produce timeline metadata such as:
+Jev 1.13 is not a vision model. TypeSafe's Doom demo used a textual structured state rather than image input. ASR, shot segmentation, a VLM, OCR, audio analysis, and conventional code first produce timeline metadata such as:
 
 ```json
 {
@@ -226,7 +226,7 @@ For a business-specific model, start from the decision contract rather than a mo
 6. **Accept by automation risk.** In addition to accuracy and F1, inspect NLL, Brier, ECE, confident-error rate, and the risk–coverage curve: at a 1% or 5% error allowance, what share can actually run automatically? Test question isolation, option order, out-of-domain inputs, and missing-evidence cases separately.
 7. **Shadow before opening thresholds.** Record decisions without firing tools, changing an editing timeline, or advancing the plot. Recalibrate against online human outcomes. Code and approval still own permissions, budgets, and irreversible actions.
 
-The difficult part of training a decision model is usually not reducing loss. It is defining “cannot tell” and “must go to a person.” A dataset containing only answerable examples teaches a model to bet on every request, which defeats selective automation through a probability interface.
+The hardest training decision is often how to distinguish insufficient evidence from cases that require human review. Training only on answerable examples encourages the model to decide every case, making it harder for callers to use probabilities to select requests for automation.
 
 ## 8. Known failure modes define the engineering boundary
 

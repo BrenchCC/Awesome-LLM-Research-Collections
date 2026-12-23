@@ -1,7 +1,7 @@
 ---
 author: Brench
 date: 2026-08-27
-date-modified: 2026-08-27
+date-modified: 2026-12-23
 title: "KL 散度：从数学推导到 LLM 强化学习"
 description: "看懂 KL 散度的数学结构，并理解它在 PPO、DPO、GRPO、On Policy Distillation 中究竟控制了什么。"
 order: 1
@@ -29,11 +29,11 @@ other-links:
     icon: file-earmark-code
 ---
 
-目标：看懂 KL 散度的数学结构，并理解它在 PPO、DPO、GRPO、On Policy Distillation 中究竟控制了什么。
+比较 PPO、DPO 和 GRPO 中的 KL 散度与在线策略蒸馏（On-Policy Distillation）中的 KL 散度，先要确定参与比较的两个分布，再看最小化散度会怎样改变策略。
 
 ## 先给结论：KL 在 LLM 训练里做什么
 
-KL 散度衡量两个概率分布有多不一样。对大语言模型而言，一个模型在每个 token 上都会输出一个概率分布，所以两个模型之间的差异天然可以用 KL 来衡量。
+KL 散度衡量两个概率分布的差异。给定相同的前缀，两个语言模型各自给出下一个 token 的概率分布。计算这两个分布之间的 KL 散度，就能量化模型在这一步的预测差异。
 
 在 LLM 强化学习与对齐中，KL 最常见的作用可以概括为一句话：
 
@@ -114,7 +114,6 @@ D_{\mathrm{KL}}\!\left(P\,\middle\|\,Q\right)
 \left[
 \log\frac{P(x)}{Q(x)}
 \right].
-
 \end{aligned}
 $$
 
@@ -612,7 +611,6 @@ $$
 }{
 \pi_{\mathrm{ref}}(y_t|x,y_{\lt t})
 }.
-
 \end{aligned}
 $$
 
@@ -639,7 +637,6 @@ D_{\mathrm{KL}}\!\left(\pi_{\theta}(\cdot|x)\,\middle\|\,\pi_{\mathrm{ref}}(\cdo
 \pi_{\mathrm{ref}}(y_t|x,y_{\lt t})
 }
 \right].
-
 \end{aligned}
 $$
 
@@ -658,7 +655,6 @@ D_{\mathrm{KL}}\!\left(
 \pi_{\mathrm{ref}}(\cdot|x,y_{\lt t})
 \right)
 \right].
-
 \end{aligned}
 $$
 
@@ -789,7 +785,6 @@ p_\theta(x)
 \log
 \frac{p_\theta(x)}{q(x)}
 \right].
-
 \end{aligned}
 $$
 
@@ -1746,11 +1741,13 @@ $$
 
 - RL：告诉 student 整条轨迹最终得多少分。
 
-- OPD：student 先自己走，然后 teacher 在 student 真正走到的每一步给出概率分布参考。
+- OPD：student 采样轨迹，teacher 在每一步根据 student 已生成的前缀提供目标分布。
 
 需要避免一个过强的说法：teacher 并没有逐 token 给出“绝对正确或错误”的标签。teacher 给的是一个概率分布，表示它在当前 prefix 下更倾向哪些 next token。
 
 ## 四种方法放在一起比较
+
+比较这四种方法时，先看样本由谁生成，再看参考分布如何进入目标函数。
 
 | 方法 | 数据来源 | KL 或 reference 出现位置 | KL 主要作用 | 一句话理解 |
 |:---|:---|:---|:---|:---|

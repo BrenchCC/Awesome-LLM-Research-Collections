@@ -1,7 +1,7 @@
 ---
 author: Brench
 date: 2026-09-01
-date-modified: 2026-09-01
+date-modified: 2026-12-23
 title: "从策略滞后到优势坍缩：LLM 强化学习中的有效更新信号"
 description: "从 rollout policy、PPO clip 与 GRPO 组内零优势出发，分析 LLM 强化学习中的无效更新，并给出数据、采样、监督和优化层面的处理顺序。"
 order: 1
@@ -16,7 +16,7 @@ tags:
   - Advantage Estimation
 ---
 
-PPO 和 GRPO 经常被归入 on-policy 算法，但实际的 LLM 强化学习很少满足「当前策略采样、立即只更新一次」这一理想条件。rollout 生成昂贵，同一批数据通常会被切成 mini-batch 并复用多轮；异步系统还会让 rollout worker 落后于 trainer。结果是，训练从一开始就要面对两个问题：采样策略与当前策略逐渐错位，以及采到的数据是否还含有可用的 reward 差异。
+PPO 和 GRPO 通常归为 on-policy 算法。理想情况下，当前策略采样后立即更新一次。在大模型训练中，rollout 生成昂贵，同一批数据通常会被切成 mini-batch 并复用多轮。异步系统还会让 rollout worker 落后于 trainer。因此要分别检查当前策略偏离采样策略多远，以及同批样本的奖励差异是否足以指导更新。
 
 这两个问题不能混在一起处理。PPO clip 管的是前者。当 GRPO 对同一 prompt 的所有回答给出相同 reward 时，问题出在后者：advantage 已经变成零，ratio、clip 乃至更宽的 Clip-Higher 都无从发挥作用。
 
@@ -134,7 +134,7 @@ Dynamic Sampling 不能自动教会 hard prompt。一个持续 $0/16$ 的问题�
 
 增大 group size 对 rare success 有效。全错概率从 $(1-p)^G$ 随 $G$ 增大而下降，但 rollout 成本近似线性增长，并且收益很快递减。提高 temperature 或调整 top-p 也可能让低概率轨迹出现，同时会增加无效和不可验证输出；它们需要和 pass@$G$、格式失败率及 verifier precision 一起观察。
 
-若长期 pass@$G=0$，更合理的处理是加入少量高质量 demonstration，让正确轨迹进入当前策略的支持集，再回到 RL。SFT 的目标不是把所有训练题直接推到 $p\approx1$，而是把 $p\approx0$ 推到可探索区域。否则会从「全错无梯度」直接移动到「全对无梯度」。[DeepSeek-R1](https://arxiv.org/abs/2501.12948)采用 cold-start data 与后续 reasoning RL 的多阶段流程，这说明冷启动与 RL 可以分工，但不能单凭该报告断言 cold start 专门解决了 advantage collapse。
+若长期 pass@$G=0$，更合理的处理是加入少量高质量 demonstration，让正确轨迹进入当前策略的支持集，再回到 RL。SFT 无需让所有训练题都达到 $p\approx1$。只需把 $p\approx0$ 推到可探索区域。否则会从「全错无梯度」直接移动到「全对无梯度」。[DeepSeek-R1](https://arxiv.org/abs/2501.12948)采用 cold-start data 与后续 reasoning RL 的多阶段流程，这说明冷启动与 RL 可以分工，但不能单凭该报告断言 cold start 专门解决了 advantage collapse。
 
 ## 7. Process reward 同时改善稀疏反馈与信用分配
 
@@ -146,7 +146,7 @@ Outcome reward 只告诉模型最终答案是否正确。同一条轨迹中的�
 
 *来源：[VeriGate，Figure 2](https://arxiv.org/abs/2605.30451)。图中是特定 PRM 与数学数据集的结果，不能推出所有过程奖励模型都具有相同失配程度。*
 
-[VeriGate](https://arxiv.org/abs/2605.30451) 的处理更克制：outcome verifier 能区分组内轨迹时仍以它为准，只有 outcome reward 退化时才引入 step-level supervision，并将其转换为 token-level relative advantage。这个设计值得借鉴的不是某个固定公式，而是监督优先级：可靠 verifier 负责最终正确性，PRM 只在缺少区分度时补充局部信用。
+[VeriGate](https://arxiv.org/abs/2605.30451) 的处理更克制：outcome verifier 能区分组内轨迹时仍以它为准，只有 outcome reward 退化时才引入 step-level supervision，并将其转换为 token-level relative advantage。这里可以借鉴监督信号的优先顺序。可靠 verifier 负责最终正确性，PRM 只在缺少区分度时补充局部信用。
 
 ## 8. 2026 年方案：可验证结果与尚未成熟的外推
 
@@ -178,7 +178,7 @@ Outcome reward 只告诉模型最终答案是否正确。同一条轨迹中的�
 5. 监控 ACR、nonzero advantage rate、clip fraction、KL、entropy、response length、pass@1 与 pass@$G$。这些指标共同判断训练是在学习、过度收缩，还是只把计算花在零梯度组上。
 6. 只有前述链路正常后，再比较 AVSPO、VeriGate、Sign advantage 或 Critic baseline，并用独立任务检查泛化和 reward hacking。
 
-这里的核心判断很简单：PPO clip 只能约束已经存在的 policy-gradient signal；GRPO 的 group reward 没有差异时，第一任务是恢复**可辨别且方向可信**的反馈。全对数据通常应该退出主训练区，全错数据则要判断是系统判错、探索不足，还是能力尚未进入策略支持集。把这三种情况分开，才能让 rollout 算力真正落在模型当前可学习的边界上。
+PPO 裁剪只能约束已有的策略梯度信号。GRPO 组内奖励相同时，第一任务是恢复**可辨别且方向可信**的反馈。全对数据通常应该退出主训练区，全错数据则要判断是系统判错、探索不足，还是能力尚未进入策略支持集。把这三种情况分开，才能让 rollout 算力真正落在模型当前可学习的边界上。
 
 ## 参考资料
 

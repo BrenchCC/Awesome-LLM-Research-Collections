@@ -1,7 +1,7 @@
 ---
 author: Brench
 date: 2026-08-01
-date-modified: 2026-08-22
+date-modified: 2026-12-23
 title: "Kimi K3: Architecture, Training, and Million-Token Agentic RL"
 description: "A plain-language explanation of Kimi K3's KDA, Block AttnRes, LatentMoE, 1M context, and nine-policy RL, with clear boundaries between paper claims and external tests."
 order: 1
@@ -21,7 +21,7 @@ tags:
 
 ## Summary and Core Assessment
 
-The headline Kimi K3 figures are 2.8T total parameters, 104.2B active parameters, and a one-million-token context window. The paper is not simply about making those numbers larger. K3 changes four information paths at once. KDA compresses long history into an updated recurrent state. Periodic Gated MLA layers still retrieve information directly from earlier tokens. Block AttnRes lets a layer choose which earlier blocks to read. Stable LatentMoE compresses features before routing them through a pool of 896 experts. MoonViT-V2 brings images, video, and text into the same model from the beginning of pre-training. The common goal is practical: the model must remain trainable and deployable while handling long inputs and complex tool-use trajectories.
+Kimi K3 has 2.8T parameters, activates 104.2B, and supports a one-million-token context window. K3 routes information along four paths. KDA compresses long history into an updated recurrent state. Periodic Gated MLA layers still retrieve information directly from earlier tokens. Block AttnRes lets a layer choose which earlier blocks to read. Stable LatentMoE compresses features before routing them through a pool of 896 experts. MoonViT-V2 brings images, video, and text into the same model from the beginning of pre-training. The design aims to keep the model trainable and deployable while handling long inputs and complex tool-use trajectories.
 
 A short terminology guide makes the rest of the note easier to read:
 
@@ -69,7 +69,7 @@ The paper organizes the design along sequence, depth, and width, with vision as 
 
 Figure 2 is easy to misread because it overlays four information paths. Black lines show sequential computation and ordinary residual flow within the current module. The wine-red lines on the right carry the embedding and completed block outputs across depth. A circled $w$ is the learned pseudo-query of the current module, and the red $\alpha$ values are its Softmax weights over those depth sources. The $\alpha$ inside the KDA detail at lower left is entirely different: it is a channel-wise retention factor used to update state along the token sequence.
 
-The `3×` and `1×` labels on the right do not reduce the entire 93-layer backbone to four layers. They define one repeated unit: three “KDA + Stable LatentMoE” pairs followed by one “Gated MLA + Stable LatentMoE” pair. The reported 69 KDA and 24 Gated MLA layers reconstruct exactly as
+The `3×` and `1×` labels on the right define a repeated unit in the 93-layer backbone consisting of three “KDA + Stable LatentMoE” pairs followed by one “Gated MLA + Stable LatentMoE” pair. The reported 69 KDA and 24 Gated MLA layers reconstruct exactly as
 
 $$
 23\times
@@ -300,7 +300,7 @@ $$
 h_l=\sum_{i=0}^{l-1}\alpha_{i\to l}v_i.
 $$
 
-Unlike a sequence-attention query, the pseudo-query is a learned vector for the layer and is not derived from the current token. Keys and values are the representations of that token at different depths, so the attention weights remain token-dependent. Full AttnRes requires all layer outputs to remain accessible. Activation recomputation and pipeline parallelism turn its $O(Ld)$ storage and cross-stage communication into a practical obstacle.
+AttnRes computes attention across layers for a single token. The pseudo-query is a learned vector for the layer and is not derived from the current token. Keys and values are the representations of that token at different depths, so the attention weights remain token-dependent. Full AttnRes requires all layer outputs to remain accessible. Activation recomputation and pipeline parallelism turn its $O(Ld)$ storage and cross-stage communication into a practical obstacle.
 
 ![Figure 1 from Attention Residuals: standard residuals, Full AttnRes, and Block AttnRes.](../../assets/kimi-k3-open-frontier-intelligence/attention-residuals-figure-1.png){fig-alt="Figure 1 from Attention Residuals comparing standard residual accumulation, Full AttnRes over all earlier layers, and summarized Block AttnRes"}
 

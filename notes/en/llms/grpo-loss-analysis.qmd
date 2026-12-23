@@ -1,7 +1,7 @@
 ---
 author: Brench
 date: 2026-06-30
-date-modified: 2026-07-02
+date-modified: 2026-12-23
 title: "Dissecting GRPO Loss in Code: Components, Negative Values, and Objective Ascent"
 description: "A line-by-line analysis of importance ratios, clipping, KL penalties, and aggregation in a minimal GRPO implementation, explaining negative loss values, objective ascent, and near-zero experiments."
 order: 1
@@ -16,9 +16,9 @@ tags:
 
 ## Abstract
 
-The question that first motivated this analysis was not where the GRPO formula came from, but a more immediate training observation: why can the loss be negative? The optimizer performs gradient descent, while the paper describes objective ascent. If reward increases, which direction should the loss move?
+Three questions prompted my analysis of GRPO. Why can the loss be negative? Why does the paper maximize an objective when the optimizer uses gradient descent? And when reward rises, which way should the loss move?
 
-The short answer is that the implementation returns the negative of the GRPO objective:
+The implementation returns the negative of the GRPO objective as the loss.
 
 $$
 \mathcal{L}_{\mathrm{GRPO}}(\theta) = -J_{\mathrm{GRPO}}(\theta)

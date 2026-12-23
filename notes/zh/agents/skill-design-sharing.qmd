@@ -1,7 +1,7 @@
 ---
 author: Brench
 date: 2026-08-05
-date-modified: 2026-08-06
+date-modified: 2026-12-23
 title: "把 Agent 当作算法使用：Skill、CLI 与 Workflow 的工程化设计"
 description: "从职责切分、按需披露、Gate 校验、状态持久化与 Workflow 编排出发，讨论如何约束 Agent 的执行随机性并提升多步任务的可恢复性。"
 order: 1
@@ -16,7 +16,7 @@ tags:
 
 ![Agent 进入确定性控制通道](../../assets/skill-design-sharing/00-agent-control-channel-hero.png)
 
-我想解决的并不是「如何写出更强的提示词」，而是一个更具体的工程问题：怎样让 Agent 在多工具、多步骤、可能中断的任务中稳定执行，同时把上下文消耗和错误定位成本控制在可接受范围内。
+我在设计多工具工作流时遇到一个问题。任务跨越多个步骤，中途还可能中断，怎样让 Agent 稳定执行，同时控制上下文用量和排查错误的成本？
 
 最后形成的方案由三部分组成：Skill 负责描述入口和行为边界，CLI 接管确定性操作，Workflow 保存流程顺序与运行状态。Agent 仍然负责理解自然语言、判断选项和组织回复，但不再直接维护 API 参数、步骤依赖或跨会话记忆。
 
@@ -189,6 +189,8 @@ workflows/create-permission-set/
 
 ### 5.2 Workflow 与 Skill 的结构同构
 
+Skill 描述一项能力，Workflow 定义一组步骤。两者都把入口说明和具体步骤分开，由 CLI 触发执行。
+
 | Skill | Workflow |
 | --- | --- |
 | `SKILL.md` 描述能力入口 | `WorkFlow.md` 描述流程入口 |
@@ -199,6 +201,8 @@ workflows/create-permission-set/
 这种同构让已有资产可以迁移。一个稳定的 `permission-set-skill` 可以把步骤文档转为另一个 Skill 的 Workflow；成熟 Workflow 也可以独立为单独的 Skill。迁移并非完全零成本，至少需要复核工具名、模板路径、Gate 字段和权限边界，但不必重写全部业务说明。
 
 ### 5.3 三类约束决定 Workflow 是否可靠
+
+检查 Workflow 的可靠性时，可以把每种失败对应到一条约束，再检查执行机制能否落实这条约束。
 
 | 约束 | 未显式建模时的结果 | 对应机制 |
 | --- | --- | --- |
@@ -243,7 +247,7 @@ Agent 通过 `--advance --gate-data '{...}'` 提交字段，CLI 按顺序执行�
 
 ![Gate 对不完整输入的判定过程](../../assets/skill-design-sharing/04-gate-validation.svg)
 
-Gate 的作用不是让 Agent 变得更聪明，而是让「完成」拥有程序可判定的定义。Agent 可以用不同措辞向用户提问，但最终提交的数据必须满足同一份 schema。
+Gate 把任务完成条件写成程序可以检查的规则。Agent 可以用不同措辞向用户提问，但最终提交的数据必须满足同一份 schema。
 
 ### 5.6 状态持久化：恢复点不依赖会话上下文
 

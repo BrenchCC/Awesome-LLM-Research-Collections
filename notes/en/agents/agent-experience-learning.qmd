@@ -1,7 +1,7 @@
 ---
 author: Brench
 date: 2026-06-30
-date-modified: 2026-06-30
+date-modified: 2026-12-23
 title: "Agent Experience Learning: From Textual Reflection and Programmatic Skills to Policy Internalization"
 description: "A technical synthesis of how LLM agents turn task trajectories into retrievable experience, executable skills, and parametric behavior, with an emphasis on library maintenance, evaluation, and engineering boundaries."
 order: 1
@@ -14,9 +14,9 @@ tags:
   - Self-Evolving Agents
 ---
 
-LLM-based agents can now reason, search, call tools, and complete multi-step tasks in browsers, code repositories, and desktop environments. Most systems, however, still behave like executors whose memory resets every day. An API pitfall diagnosed today is encountered again tomorrow. A failed trajectory exposes a bad strategy, yet the same strategy reappears on the next task. A user may repeatedly correct a formatting preference, but the correction remains effective only inside the current conversation.
+LLM agents can reason, search, and call tools to complete multistep tasks in browsers, code repositories, and desktop environments. What often fails is transfer across tasks. An agent may repeat an API mistake it just diagnosed, reuse a strategy that failed, or forget a user's repeated formatting corrections when a new conversation starts.
 
-The question “How can an agent accumulate experience?” is therefore not answered by attaching another vector store to the context window. The real problem is how to compress states, actions, environment feedback, and outcomes from one task into a capability unit that can be triggered correctly, executed reliably, and maintained over time.
+A vector store can retrieve past records. To reuse them, an agent must connect its actions and their outcomes to the task state and environmental feedback. It also needs a way to decide when a lesson applies, execute it reliably, and keep it up to date.
 
 Research from the past three years offers several answers. Reflexion writes post-failure reflections into episodic memory. AWM induces workflows from trajectories. Voyager stores experience as executable code. SkillOpt and SkillGrad treat skill documents as optimizable external parameters. SKILL0 gradually removes skill context during training so that behavior moves into model parameters. These systems do not form four clean technological generations. The more useful axes are **where experience is stored, how it is represented, when it is updated, and how feedback is assigned to a particular skill.**
 
@@ -71,7 +71,7 @@ s = \{
 \}.
 $$
 
-These fields are not meant to turn Markdown into a needlessly complicated schema. They supply boundaries that plain reflections omit. `procedure` explains what to do. `preconditions` and `scope` limit incorrect transfer. `verifier` supplies observable completion criteria. `fallback` lets the agent choose a simpler strategy when cost or environment compatibility becomes a problem. `provenance` links the conclusion to the trajectories and feedback that support it.
+These Markdown fields supply boundaries that plain reflections omit. `procedure` explains what to do. `preconditions` and `scope` limit incorrect transfer. `verifier` supplies observable completion criteria. `fallback` lets the agent choose a simpler strategy when cost or environment compatibility becomes a problem. `provenance` links the conclusion to the trajectories and feedback that support it.
 
 A skill should not be retained merely because a task succeeded after loading it. The more relevant target is marginal utility:
 
@@ -275,4 +275,4 @@ Agent experience learning is moving toward skill-centric representations, but �
 - RL can train models to select, use, and edit skills. Genuine parameter internalization requires capability to survive after external scaffolding is removed at inference time.
 - Benchmarks show that curated skills can be highly useful and that self-generated skills, incorrect retrieval, and extra cost can erase the benefit.
 
-The next question worth tracking is therefore not how many skills an agent can write in one run. It is whether the agent can answer four concrete questions from sparse feedback: Does this lesson transfer? Under which conditions should it trigger? What evidence shows positive marginal utility? When the environment changes, should the skill be revised or removed? Experience is accumulated only when those questions are answered reliably.
+With sparse feedback, counting skills written per run measures output alone. To assess what the agent has learned, test whether each skill transfers to new tasks, identify when it should trigger, measure its incremental benefit, and decide when changes in the environment warrant revising or retiring it.

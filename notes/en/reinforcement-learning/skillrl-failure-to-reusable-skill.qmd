@@ -1,7 +1,7 @@
 ---
 author: Brench
 date: 2026-08-10
-date-modified: 2026-08-11
+date-modified: 2026-12-23
 title: "SkillRL: How a Failure Becomes a Reusable Skill"
 description: "A reading of SkillRL through ALFWorld's Skipping State Changes failure, tracing candidate-skill extraction, SkillBank organization, skill-aware policy training, and the boundary between paper evidence, repository behavior, and production admission controls."
 order: 5
@@ -18,7 +18,7 @@ tags:
 
 ![The SkillRL paper title and author list](../../assets/skillrl-failure-to-reusable-skill/paper-title-authors.png)
 
-When does a failed run become learning? Keeping the full trace is not enough. A future task will not repeat the same tokens, and the log contains redundant exploration, accidental actions, and environment noise. The reusable part is usually much smaller: where the run went wrong, why the decision was wrong, which action should replace it, and under what conditions that correction applies.
+To learn from a failed run, identify the step where the agent misjudged the situation, specify the corrective action, and state when the correction applies. A new task rarely repeats the same token sequence. Reusing the log wholesale also carries over redundant exploration, accidental actions, and environmental noise.
 
 [SkillRL](https://arxiv.org/abs/2602.08234) connects this compression step to policy training. It distills structured experience from successful and failed trajectories, builds a hierarchical SkillBank, uses cold-start SFT to teach the policy how to apply skills, and updates the bank during GRPO training. This note stays on that single method rather than turning into a survey. The running example is `Skipping State Changes` from the paper's ALFWorld failure taxonomy: an agent finds the target object and places it without first satisfying a cleanliness or temperature precondition.
 
@@ -122,7 +122,7 @@ The instruction contains the task, retrieved skills, recent observations, and ac
 
 ![SkillRL's data-construction loop, RL loop, and the production admission gate proposed in this note](../../assets/skillrl-failure-to-reusable-skill/failure-to-skill-loop-en.svg)
 
-The left column is data construction: rollout logs become trajectory-local memories, then a SkillBank, then skill-augmented successful SFT examples. The center column is RL: the SFT policy samples complete trajectories in skill context, receives an outcome reward, and exposes low-success categories for another update. The right column is not part of SkillRL; it is the production admission process proposed later in this note.
+The left column is data construction: rollout logs become trajectory-local memories, then a SkillBank, then skill-augmented successful SFT examples. The center column is RL: the SFT policy samples complete trajectories in skill context, receives an outcome reward, and exposes low-success categories for another update. The right column shows the additional production checks I propose.
 
 These columns should not be collapsed into one “self-evolution” arrow. Data construction determines what the training target is. RL determines how the policy uses skills. Production admission determines whether a generated skill is safe and useful enough to influence live actions. Each requires a different acceptance test.
 
@@ -193,7 +193,7 @@ $$
 }.
 $$
 
-The KL term anchors optimization to the cold-start reference. It does not certify that each skill is correct; it limits how quickly RL can erase the skill-use behavior learned during SFT.
+The KL term anchors optimization to the cold-start reference. It aims to slow the loss of skill-use behavior learned during SFT as RL optimizes success. Each skill still needs separate validation.
 
 ## 7. Algorithm 1 and Commit `8e66726` Are Not the Same System
 
@@ -280,7 +280,7 @@ $$
 4. After offline acceptance, expose the candidate only through a small canary. Monitor success, steps, token use, anomalous actions, and fallback frequency.
 5. Keep an explicit rollback point. When the environment version changes or a skill remains unused, mark it stale instead of allowing append-only growth.
 
-These gates are recommendations in this note, not features implemented by SkillRL. They address the production question the paper leaves open: when a generated rule may influence real user tasks, and how to identify and undo negative transfer.
+I propose these gates to decide when a new skill can affect real user tasks and to trace and reverse updates that cause negative transfer. The SkillRL paper leaves these deployment mechanisms unimplemented.
 
 ## Conclusion
 

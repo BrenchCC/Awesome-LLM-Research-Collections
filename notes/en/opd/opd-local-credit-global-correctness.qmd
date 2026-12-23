@@ -1,7 +1,7 @@
 ---
 author: Brench
 date: 2026-08-25
-date-modified: 2026-09-01
+date-modified: 2026-12-23
 title: "Local Credit Assignment and the Boundary of Global Correctness in OPD: Starting from a Distilled-RL Intuition"
 description: "Starting from a teacher-defined dense reward intuition, this note derives OPD's reverse-KL signal, examines local agreement after a corrupted prefix, and separates the roles of KAT, BRTS, TrOPD, local support matching, and verifiers."
 order: 1
@@ -15,9 +15,9 @@ tags:
   - Verifier
 ---
 
-My first mental model of OPD was simple: it looked like a form of "distilled reinforcement learning." The student would generate a trajectory, the teacher would provide dense feedback on every token, and the teacher–student log-probability ratio would act as an implicit reward. Compared with RL driven by a terminal score, this appeared to move credit assignment down from the whole sequence to individual tokens. Compared with SFT, it seemed able to tell the student where its own reasoning went wrong.
+I initially thought of OPD as reinforcement learning through distillation. The student would generate a trajectory, the teacher would provide dense feedback on every token, and the teacher–student log-probability ratio would act as an implicit reward. Compared with RL driven by a terminal score, this appeared to move credit assignment down from the whole sequence to individual tokens. Compared with SFT, it seemed able to tell the student where its own reasoning went wrong.
 
-That intuition captures the most useful engineering property of OPD, but it also hides two implementation errors. Standard OPD does not generate one student trajectory and one teacher trajectory and align them token by token. Only the student rolls out; the teacher is teacher-forced on the same student prefix. Nor is the teacher merely the reference model used in PPO or RLHF to limit policy drift. It is the target policy that defines where the student should move.
+Two roles matter in a standard OPD implementation. Only the student samples a trajectory. The teacher scores the same student prefixes using teacher forcing, so there are no independently generated trajectories to align. The teacher defines the target policy the student should approach. In PPO/RLHF, a reference model serves a different purpose by limiting policy drift.
 
 The more consequential correction appeared when I asked what happens after the student has already taken a wrong branch. A teacher conditional distribution answers: **given this prefix, which next tokens are plausible?** It does not directly answer: **is the reasoning state represented by this prefix globally correct?** This distinction explains why OPD can sharply penalize some forking tokens while returning to low KL later in an incorrect trajectory.
 
@@ -56,7 +56,7 @@ I also initially imagined that the teacher solved the same prompt separately and
 
 The teacher does not need to solve the prompt again. It is placed at the state the student has already reached and asked how it would distribute probability over the next token from there.
 
-This also gives a practical implementation check: the two logit tensors at a position must correspond to the same prompt, student prefix, attention mask, and token boundary. If the teacher reads its own generated prefix, or if chat templates, special tokens, or truncation points shift the two contexts, the resulting KL no longer means “policy disagreement at one state.” The computation may still return a number and the loss may even decrease, but the supervised object has silently changed. Prefix alignment is not a data-cleaning detail in OPD; it is a precondition for the objective.
+This also gives a practical implementation check: the two logit tensors at a position must correspond to the same prompt, student prefix, attention mask, and token boundary. If the teacher reads its own generated prefix, or if chat templates, special tokens, or truncation points shift the two contexts, the resulting KL no longer means “policy disagreement at one state.” The computation may still return a number and the loss may even decrease, but the supervised object has silently changed. In OPD, prefix alignment is a precondition for the objective.
 
 ![Standard OPD has one student rollout; the teacher provides a next-token distribution on the same student prefix. This diagram follows the Thinking Machines OPD recipe.](../../assets/opd-local-credit-global-correctness/opd-reverse-kl-training-flow.svg){#fig-opd-reverse-kl-training-flow-en fig-align="center" width="92%"}
 
@@ -175,7 +175,7 @@ Consider a mathematical solution in which the student reasons correctly for seve
 
 This can be read as a counterfactual continuation problem. Suppose a solution should obtain $x=3$, but the student writes $x=-3$ while rearranging an equation. The teacher may assign low probability to the minus sign at the fork. Once the prefix explicitly states $x=-3$, however, the continuation “therefore $x^2=9$” is locally valid. Teacher forcing requires the teacher to respect the supplied text condition; it does not delete the sign and restart from the correct branch. The strongest correction can therefore remain concentrated near the fork even though every later step serves the wrong conclusion.
 
-This does not mean that the teacher failed to understand the problem. Two questions have been conflated. A conditional language-model distribution evaluates plausible continuation after a given history. A trajectory judge evaluates whether that history still satisfies the original problem constraints. The former can remain coherent inside a false world; the latter must revisit the prompt, check invariants, or execute an external computation. OPD's local credit remains valuable because it may concentrate pressure on the action that changed branches. It simply cannot turn low KL in the suffix into an endorsement of the whole path.
+Two questions matter when interpreting teacher feedback. A conditional language-model distribution evaluates plausible continuation after a given history. A trajectory judge evaluates whether that history still satisfies the original problem constraints. The former can remain coherent inside a false world; the latter must revisit the prompt, check invariants, or execute an external computation. OPD's local credit remains valuable because it may concentrate pressure on the action that changed branches. It simply cannot turn low KL in the suffix into an endorsement of the whole path.
 
 The Thinking Machines visualization shows exactly this pattern: a forking token that sends the reasoning down the wrong branch is penalized, while the final answer, though wrong, is predictable from the preceding corrupted sequence and receives little penalty.
 
@@ -312,7 +312,7 @@ $$
 
 Trusted tokens retain sampled-token RKL. Outliers are not forced through the same signal; TrOPD approximates FKL over the teacher top-$K$ set. The paper also evaluates clipping and masking, but its complete objective keeps teacher-supported information in outlier regions rather than discarding all of it.
 
-TrOPD adds teacher-prefix guidance as well. A teacher-generated prefix is followed by a student continuation, and the teacher portion receives FKL supervision. The maximum teacher-prefix length is annealed to zero with a cosine schedule, making generation fully on-policy by the end of training. This is not a permanent replacement of OPD with off-policy SFT. It is a scaffold that is gradually removed as the student returns to a region the teacher can supervise reliably.
+TrOPD adds teacher-prefix guidance as well. A teacher-generated prefix is followed by a student continuation, and the teacher portion receives FKL supervision. The maximum teacher-prefix length is annealed to zero with a cosine schedule, making generation fully on-policy by the end of training. The temporary guidance acts as a scaffold that is gradually removed as the student returns to a region the teacher can supervise reliably.
 
 ### 6.4 Teacher top-$K$ local support matching: one sampled token should not represent a distribution
 
@@ -396,7 +396,7 @@ The shorter version is:
 
 This does not mean every OPD system needs a verifier. When teacher and student are close and the task mainly values behavioral imitation, pure OPD may be sufficient. The boundary is narrower: a plausible continuation under a corrupted prefix is not validation of that prefix. Once those two ideas are separated, KAT's termination, BRTS's teacher-context support, TrOPD's trust region, and local support matching's estimator correction each occupy a distinct place.
 
-My next experiment would not begin by adding another loss. I would plot KL, a state verifier, and final outcome along the same rollouts. If the three signals agree near a forking token while only KL remains low in the agreement suffix, this mental model will have an evidence chain rather than merely an appealing explanation.
+In my next experiment, I would plot KL, a state verifier, and final outcome along the same rollouts. If the three signals agree near a forking token while only KL remains low in the agreement suffix, this mental model will have an evidence chain rather than merely an appealing explanation.
 
 ## References
 

@@ -1,7 +1,7 @@
 ---
 author: Brench
 date: 2026-06-30
-date-modified: 2026-07-02
+date-modified: 2026-12-23
 title: "从代码拆解 GRPO Loss：各组成项、负值与目标上升"
 description: "沿着最小 GRPO 实现拆解 importance ratio、clipping、KL penalty 与聚合过程，解释负 loss、目标上升和近零实验现象。"
 order: 1
@@ -16,9 +16,9 @@ tags:
 
 ## 摘要
 
-我在拆解 GRPO loss 时，最初关注的不是公式出处，而是训练中几个更直接的现象：为什么 loss 可以小于 0？优化器执行的是 gradient descent，论文为什么写 objective ascent？reward 上升时，loss 又应该向哪个方向变化？
+我在拆解 GRPO loss 时，先遇到了三个问题。为什么 loss 可以小于 0？优化器用梯度下降，论文为什么说要最大化目标函数？reward 上升时，loss 应该往哪个方向变？
 
-结论先写在前面。代码返回的是 GRPO objective 的相反数：
+代码把 GRPO 目标函数取负后作为损失返回。
 
 $$
 \mathcal{L}_{\mathrm{GRPO}}(\theta) = -J_{\mathrm{GRPO}}(\theta)

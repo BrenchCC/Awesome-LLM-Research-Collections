@@ -1,7 +1,7 @@
 ---
 author: Brench
 date: 2026-05-28
-date-modified: 2026-08-25
+date-modified: 2026-12-23
 title: "OPD: Capability Integration Interface in Post-training"
 description: "A technical reflection on how OPD becomes a capability integration interface in post-training through Qwen3, GLM-5, MiMo-V2, and DeepSeek-V4."
 order: 1
@@ -13,9 +13,9 @@ tags:
   - Distillation
 ---
 
-Large model development often looks like a competition over model architectures and training algorithms. In the post-training trenches, however, the harder work is usually about data sources, stage handoff, and capability conflicts.
+Teams working on post-training need to decide where to source data for each capability, how to connect training stages, and how to resolve conflicts between objectives.
 
-This is especially true in collaborative post-training. The most straightforward workflow is to let each person own one capability area, prepare their own SFT data, and merge everything into one final training set. A slightly more advanced version is to train adapters or expert models separately, then try weight averaging, adapter stacking, or mixed training.
+The most straightforward workflow is to let each person own one capability area, prepare their own SFT data, and merge everything into one final training set. A slightly more advanced version is to train adapters or expert models separately, then try weight averaging, adapter stacking, or mixed training.
 
 These methods are simple, and they have been useful for a while. But they often run into a familiar problem:
 
@@ -174,7 +174,7 @@ Within the specific Qwen3 Table 21 comparison for the 8B student, OPD reports ro
 
 ## Four teams, four usages
 
-The basic idea of OPD is not complicated, but each team makes different implementation choices. These differences show that OPD is not a single recipe, but a set of post-training tools that can be composed.
+The basic idea of OPD is not complicated, but each team makes different implementation choices. Teams can combine these components to suit their post-training tasks.
 
 ### Qwen3: compress flagship capability into lightweight models
 
@@ -244,7 +244,7 @@ Putting the four teams together reveals several key divergences.
 | Teacher choice | Single teacher / same-architecture checkpoint | Multi-teacher / expert collection | Single teacher is simple and stable; multi-teacher is better for capability fusion |
 | Pipeline position | Lightweight model subflow / final repair stage | Main integration stage / unification stage | OPD can be a cost-reduction tool or a capability integration tool |
 
-This is why OPD is worth attention. It is not one team's trick, but a basic capability that can be embedded into different post-training pipelines.
+Teams can incorporate OPD into different post-training pipelines.
 
 ## Logit space as an integration interface
 
@@ -284,7 +284,7 @@ I now understand OPD in one sentence:
 
 This sentence sounds simple, but it is powerful in post-training. It explains OPD's efficiency advantage over pure RL, its mitigation of exposure bias compared with off-policy distillation, and how multi-teacher knowledge can avoid the mess of parameter merging and instead integrate in logit space.
 
-If you are working on model post-training, OPD deserves serious study. It may not fit every scenario, but understanding its tradeoffs will change how you view the goal of post-training: you are not only training a model, but also designing an interface for capabilities to flow.
+Choosing OPD also means specifying how capabilities transfer between models. Which behaviors the student samples and where the teacher provides feedback determine whether this interface fits a particular post-training task.
 
 ## References
 

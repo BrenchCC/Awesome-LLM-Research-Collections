@@ -1,7 +1,7 @@
 ---
 author: Brench
 date: 2026-06-29
-date-modified: 2026-06-29
+date-modified: 2026-12-23
 title: "From 1D-RoPE to Qwen's MRoPE: Frequency Allocation in Rotary Position Embeddings"
 description: "Starting from a six-dimensional vector, this note derives the relative-position property of 1D-RoPE and compares blockwise MRoPE in Qwen2.5-VL with Interleaved-MRoPE in Qwen3-VL."
 order: 2
@@ -14,7 +14,7 @@ tags:
   - Position Encoding
 ---
 
-> **TL;DR:** RoPE does not add a position vector to token features. Instead, it rotates queries and keys according to their positions. MRoPE keeps the same rotation mechanism but assigns frequency pairs to the temporal, height, and width coordinates. Qwen2.5-VL uses contiguous blocks, giving each coordinate uneven access to the frequency spectrum. Qwen3-VL adopts Interleaved-MRoPE so that all three coordinates receive both high- and low-frequency components. This note develops the mechanism from a six-dimensional example.
+> **TL;DR:** RoPE encodes position by rotating queries and keys, leaving token features free of added position vectors. MRoPE keeps the same rotation mechanism but assigns frequency pairs to the temporal, height, and width coordinates. Qwen2.5-VL uses contiguous blocks, giving each coordinate uneven access to the frequency spectrum. Qwen3-VL adopts Interleaved-MRoPE so that all three coordinates receive both high- and low-frequency components. This note develops the mechanism from a six-dimensional example.
 
 ## 1. RoPE versus additive position embeddings
 
@@ -170,7 +170,7 @@ If every dimension pair used the same high frequency, the representation would d
 
 RoPE covers several distance scales with multiple frequencies. High-frequency components are more responsive to local offsets, while low-frequency components change slowly over longer ranges. Each component remains periodic, but a combination of frequencies is less likely to coincide at the same displacement.
 
-This observation leads directly to MRoPE. The main multimodal design problem is not inventing another rotation matrix; it is deciding how to allocate the existing frequencies across multiple coordinate axes.
+MRoPE reuses the RoPE rotation matrix. Extending it to multiple axes requires choosing which frequencies each axis receives.
 
 ## 5. From one-dimensional to three-dimensional positions
 

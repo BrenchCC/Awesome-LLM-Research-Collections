@@ -1,7 +1,7 @@
 ---
 author: Brench
 date: 2026-08-27
-date-modified: 2026-08-27
+date-modified: 2026-12-23
 title: "KL Divergence: From Mathematical Derivations to LLM Reinforcement Learning"
 description: "Understand the mathematical structure of KL divergence and what it controls in PPO, DPO, GRPO, and On-Policy Distillation."
 order: 1
@@ -29,11 +29,11 @@ other-links:
     icon: file-earmark-code
 ---
 
-Goal: Understand the mathematical structure of KL divergence and what it controls in PPO, DPO, GRPO, and On-Policy Distillation.
+To compare the role of KL divergence in PPO, DPO, GRPO, and on-policy distillation, first identify the two distributions in each objective. Then ask how minimizing the divergence changes the policy.
 
 ## The Bottom Line First: What KL Does in LLM Training
 
-KL divergence measures how different two probability distributions are. For a large language model, the model outputs a probability distribution at every token, so KL naturally measures the difference between two models.
+KL divergence measures the difference between probability distributions. Given the same prefix, two language models each produce a distribution over the next token. The KL divergence between those distributions quantifies how much their predictions differ at that step.
 
 In LLM reinforcement learning and alignment, the most common role of KL can be summarized in one sentence:
 
@@ -114,7 +114,6 @@ D_{\mathrm{KL}}\!\left(P\,\middle\|\,Q\right)
 \left[
 \log\frac{P(x)}{Q(x)}
 \right].
-
 \end{aligned}
 $$
 
@@ -612,7 +611,6 @@ $$
 }{
 \pi_{\mathrm{ref}}(y_t|x,y_{\lt t})
 }.
-
 \end{aligned}
 $$
 
@@ -639,7 +637,6 @@ D_{\mathrm{KL}}\!\left(\pi_{\theta}(\cdot|x)\,\middle\|\,\pi_{\mathrm{ref}}(\cdo
 \pi_{\mathrm{ref}}(y_t|x,y_{\lt t})
 }
 \right].
-
 \end{aligned}
 $$
 
@@ -658,7 +655,6 @@ D_{\mathrm{KL}}\!\left(
 \pi_{\mathrm{ref}}(\cdot|x,y_{\lt t})
 \right)
 \right].
-
 \end{aligned}
 $$
 
@@ -789,7 +785,6 @@ p_\theta(x)
 \log
 \frac{p_\theta(x)}{q(x)}
 \right].
-
 \end{aligned}
 $$
 
@@ -1746,11 +1741,13 @@ It can therefore be understood roughly as:
 
 - RL: tell the student the final score of the complete trajectory.
 
-- OPD: let the student proceed on its own, then have the teacher provide a reference probability distribution at every step the student actually reaches.
+- OPD: The student samples a trajectory. At each step, the teacher supplies a target distribution conditioned on the student’s prefix.
 
 One overly strong claim should be avoided: the teacher does not assign an absolutely correct or incorrect label to each token. It provides a probability distribution indicating which next tokens it prefers under the current prefix.
 
 ## Comparing the Four Methods
+
+For each method, identify who generates the samples and how the reference distribution enters the objective.
 
 | Method | Data source | Where KL or the reference appears | Main role of KL | One-sentence interpretation |
 |:---|:---|:---|:---|:---|

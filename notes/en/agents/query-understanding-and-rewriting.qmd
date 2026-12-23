@@ -1,7 +1,7 @@
 ---
 author: Brench
 date: 2026-09-07
-date-modified: 2026-09-08
+date-modified: 2026-12-23
 title: "Query Understanding and Rewriting: Training, Retrieval, and Agent Architecture Boundaries"
 description: "Intent recognition, clarification, behavior-driven rewriting, distillation, and retrieval evaluation, with evidence-dependent multi-hop training data and a discussion of Agent state management versus AIGC recaptioning."
 order: 1
@@ -15,7 +15,7 @@ tags:
   - Agent Architecture
 ---
 
-Query understanding and rewriting bridge the gap between user language and execution or retrieval interfaces. A rewrite may recover an omitted object or expand retrieval coverage. The former requires reliable use of context; the latter requires control over semantic drift. Without this distinction, behavioral value, conversational memory, and tool parameters can become entangled in the same generated text.
+Query rewriting serves two common purposes. To recover an omitted object, the system must resolve a reference in the conversation. To broaden retrieval, it must keep expansion terms from changing the user’s intent. Conflating the two can mix business feedback, conversation history, and tool parameters in the text sent to a retrieval or execution interface.
 
 ## 1. Architecture and data responsibilities
 
@@ -597,7 +597,7 @@ else:
 print(result_tier)  # primary
 ```
 
-These values are only initial experimental settings. Adjust them using labeled data, Learning to Rank, or A/B tests. Because the score includes a negative risk term, it may be below zero; positive weights summing to 1 do not guarantee a final range of 0–1.
+These values are only initial experimental settings. Adjust them using labeled data, Learning to Rank, or A/B tests. Even when the positive weights sum to 1, subtracting the risk term can push the score below zero, outside the 0–1 range.
 
 ## Appendix B: Calculating retrieval metrics
 

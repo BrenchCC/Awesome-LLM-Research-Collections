@@ -1,7 +1,7 @@
 ---
 author: Brench
 date: 2026-09-18
-date-modified: 2026-09-18
+date-modified: 2026-12-23
 title: "DeepSeek-V4 Hybrid Attention: From Compressed Memory to Million-Token Context"
 description: "A derivation-first reading of DeepSeek-V4's CSA, Lightning Indexer, HCA, and mHC residual paths, grounded in the technical report and a pinned official inference implementation."
 order: 1
@@ -46,7 +46,7 @@ tags:
 
 ## Summary and central argument
 
-DeepSeek-V4 does not apply one sparse-attention scheme to every layer. It coordinates three memory granularities: SWA preserves the latest 128 uncompressed tokens; CSA compresses history by four and lets a low-cost indexer select a small subset; HCA compresses history by 128 and applies dense attention to every summary. Local text, retrievable history, and a global overview therefore coexist.
+DeepSeek-V4 stores context at three levels of detail. SWA preserves the latest 128 uncompressed tokens. CSA compresses history by four and lets a low-cost indexer select a small subset. HCA compresses history by 128 and applies dense attention to every summary. Local text, retrievable history, and a global overview therefore coexist.
 
 The compute boundary is equally important. CSA's indexer still scans $n/4$ compressed keys, but it uses a 128-dimensional, 64-head low-precision path. The expensive core attention reads only the Top-k history plus 128 local KV entries. HCA performs no retrieval, but it sees only $n/128$ summaries. “Million-token attention” is implemented as a hierarchy of working sets with different precision, compression ratios, and access patterns.
 
@@ -169,7 +169,7 @@ $$
 [1,2,1,2,4,2,1,3]
 $$
 
-This channel emphasizes the fifth position. Another channel receives another eight-dimensional distribution. CSA does not compress a whole vector with one shared token-weight vector; each channel extracts different information from the same eight positions.
+This channel gives the fifth position more weight. CSA computes a separate set of eight weights for each channel, so channels can extract different information from the same eight positions.
 
 ![CSA's eight-position overlap compression and Lightning Indexer. Structured redraw.](../../assets/deepseek-v4-hybrid-attention/csa-overlap-indexer-en.svg){fig-alt="The previous block's b branch and current block's a branch form an eight-position receptive field, each channel is normalized independently, and the indexer selects Top-k entries" width="96%"}
 

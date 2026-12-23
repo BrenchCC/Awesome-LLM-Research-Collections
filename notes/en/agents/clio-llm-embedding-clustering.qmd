@@ -1,7 +1,7 @@
 ---
 author: Brench
 date: 2026-08-12
-date-modified: 2026-08-22
+date-modified: 2026-12-23
 title: "From Clio to an Executable Skill: Engineering LLM-Assisted Embedding Clustering"
 description: "An engineering reconstruction of Clio's semantic clustering subsystem, evaluated on 20 Newsgroups to expose the gains, costs, reproducibility limits, and missing privacy controls of LLM-assisted hierarchy building."
 order: 1
@@ -14,11 +14,11 @@ tags:
   - Reproducibility
 ---
 
-Short-text clustering is easy to leave half-finished. The embeddings are computed and k-means returns `cluster_0` and `cluster_1`, but the work that matters to an analyst has barely begun. What should $K$ be? What does each cluster mean? How should topics merge? When should the process stop, and how can a person inspect the result?
+Running k-means on short-text embeddings yields labels such as `cluster_0` and `cluster_1`. The analyst still has to choose $K$, interpret each cluster, decide which topics to merge and when to stop, and make the results easy to review.
 
 The obvious shortcut is to place every text in one LLM context and ask for groups, names, and a taxonomy. That can be the simplest solution for a few dozen items. At a few thousand, context length, cost, order sensitivity, and coverage become one combined failure mode. The model may classify early samples precisely and push later samples into broad parents. If it misses a long-tail topic, there is no explicit assignment table to inspect.
 
-The division of labor I settled on is simple: embeddings provide scalable, cacheable local similarity; the LLM works only on a bounded number of cluster representations to name concepts, resolve boundaries, and merge parents. [*Clio: Privacy-Preserving Insights into Real-World AI Use*](https://arxiv.org/abs/2412.13678) presents a complete system built around that division. My scope is narrower: I turned its clustering subsystem into the [llm-embedding-clustering](https://github.com/BrenchCC/cilo-llm-embedding-clustering) Agent Skill and evaluated it on a labeled 20 Newsgroups sample.
+I use embeddings to compute local similarities at scale and cache the results. The LLM works only on a bounded number of cluster representations to name concepts, resolve boundaries, and merge parents. [*Clio: Privacy-Preserving Insights into Real-World AI Use*](https://arxiv.org/abs/2412.13678) presents a complete system built around that division. I turned its clustering subsystem into the [llm-embedding-clustering](https://github.com/BrenchCC/cilo-llm-embedding-clustering) Agent Skill and evaluated it on a labeled 20 Newsgroups sample.
 
 The result is not a blanket claim that LLM hierarchy building beats k-means. On the same bge-m3 embedding matrix, Hungarian ACC rose from 0.631 to 0.657, while NMI fell from 0.650 to 0.645 and ARI fell from 0.507 to 0.460. The hierarchy made the final 20 clusters easier to align one-to-one with the 20 forums, but it lost some global partition information and pairwise consistency. Both directions matter.
 
@@ -38,7 +38,7 @@ Clio is designed to extract aggregate patterns while preventing individual conve
 
 Two design choices are easy to lose in a short summary.
 
-First, Clio does not cluster arbitrary raw text. It clusters facet summaries. The summarization question determines which information survives into the embedding space. Asking what task the user wants completed produces a task taxonomy; asking for conversation language produces another distribution. A conversation can have several facets, which lets analysts examine intersections among task, language, turn count, or time. The clustering goal is part of the representation, not decorative prompt text.
+First, Clio extracts facet summaries from the raw text and clusters those summaries. The summarization question determines which information survives into the embedding space. Asking what task the user wants completed produces a task taxonomy; asking for conversation language produces another distribution. A conversation can have several facets, which lets analysts examine intersections among task, language, turn count, or time. The clustering goal thus determines the input representation.
 
 Second, the paper does not treat k-means as evidence that real usage consists of discrete natural kinds. The authors describe conversation types as a continuous manifold and use k-means as an efficient neighborhood finder. The base $k$ can reach thousands. Base clusters provide manageable fine-grained units; the LLM turns them into a readable taxonomy.
 
@@ -99,7 +99,7 @@ The agent does not keep every cluster in conversational context. State is stored
 
 This does not remove model randomness, but it creates checkpoints. If a parent name looks wrong, I can inspect its children and assignment at that level instead of reconstructing the entire dialogue. The same embedding matrix is cached, so prompt changes and hierarchy reruns do not repeat the most expensive computation.
 
-The final stage writes `result.xlsx` and a six-section `report.html`. The workbook contains the hierarchy, the source-item-to-leaf mapping, and statistics. The report contains the data profile, algorithm rationale, per-level decisions, final tree, UMAP projection, and case browser. “Interpretability” here does not mean a causal explanation for every k-means assignment. It means that names, parent-child relations, sizes, and representative cases remain inspectable.
+The final stage writes `result.xlsx` and a six-section `report.html`. The workbook contains the hierarchy, the source-item-to-leaf mapping, and statistics. The report contains the data profile, algorithm rationale, per-level decisions, final tree, UMAP projection, and case browser. Reviewers can inspect names, parent-child relationships, sizes, and representative cases. This form of interpretability stops short of explaining the cause of each k-means assignment.
 
 ### 3.4 What Base Clustering Compresses—and What It Loses
 
@@ -220,7 +220,7 @@ The stopping decision deserves a separate audit. This run stopped at 20 parents,
 
 ## 10. Conclusion: Start with Roles, Then Read the Metrics
 
-The useful engineering lesson is not merely that an LLM can participate in clustering. Embeddings and LLMs should own different parts of the problem. Embeddings provide scalable, cacheable local similarity. The LLM reads a bounded set of cluster descriptions, proposes readable parents, and resolves semantic boundaries that are difficult to encode as fixed rules. JSON state turns those roles into a workflow that can pause, be inspected, and rerun.
+In this workflow, embeddings provide scalable, cacheable local similarity. The LLM reads a bounded set of cluster descriptions, proposes readable parents, and resolves semantic boundaries that are difficult to encode as fixed rules. Saving state as JSON lets us pause, inspect, and rerun the workflow.
 
 The 20 Newsgroups run provides a restrained result. The `196 → 60 → 20` hierarchy produces a readable taxonomy and raises Hungarian ACC by 2.6 percentage points, but lower NMI and ARI show that readable parents are not free. The LLM repairs some geometric boundaries and breaks others that were already clean.
 

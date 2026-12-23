@@ -1,7 +1,7 @@
 ---
 author: Brench
 date: 2026-09-14
-date-modified: 2026-09-14
+date-modified: 2026-12-23
 title: "万字长文带你读懂 RSI（自进化，Self-Evolving）"
 description: "从进化对象、版本结构、更新者、更新时机和反馈维度整理 Recursive Self-Improvement（RSI）方法。"
 order: 1
@@ -17,11 +17,11 @@ tags:
 
 # 万字长文带你读懂RSI（自进化，Self\-Evolving）
 
-RSI（Recursive Self\-Improvement）这个概念最近热度很高。与之相近的表述还有自进化、Self\-Evolving、Self\-Improving 等等概念。
+比较递归自我改进（RSI，Recursive Self-Improvement）与自进化（Self-Evolving）、自我改进（Self-Improving）时，可以先看系统在一轮迭代后保留了什么。
 
-目前，这个领域仍在飞速发展，尚未形成统一的技术范式。不同工作选择的改进对象和实现路径差异很大：有的更新模型参数，有的积累上下文或记忆，有的演化 Skill，还有的直接修改工具、控制流程和 Harness 代码。因此，RSI 很难用某一种具体方法或单一技术路线来概括。
+不同方法修改的对象各不相同。有的更新模型参数，有的积累上下文或记忆，有的修订 Skill。另一些方法直接修改工具、控制流程和 Harness 代码。这些路线尚未形成统一的技术范式。
 
-本文参考了 [Awesome RSI 仓库](https://github.com/Prism-Shadow/awesome-rsi)（[网站](https://prism-shadow.github.io/awesome-rsi/)），尝试从分类的视角整理现有 RSI 工作。我们将从多个维度出发，分析不同自进化工作之间的联系和区别。读完本文后，你可以进一步理解 RSI 这个概念，也能建立一套分析 RSI 的坐标系：再遇到新的自进化工作时，可以迅速判断它与已有工作的联系和区别。
+参考 [Awesome RSI 仓库](https://github.com/Prism-Shadow/awesome-rsi)（[网站](https://prism-shadow.github.io/awesome-rsi/)），可以从四个问题入手比较不同系统。Agent 更新了什么？各版本之间构成链、树还是图？谁负责更新？更新发生在什么阶段？
 
 ![codex\-rsi\-taxonomy\-overview\-gpt\-preview\-v1\.png](../../assets/rsi-guide/codex-rsi-taxonomy-overview-gpt-preview-v1.png)
 
@@ -29,7 +29,7 @@ RSI（Recursive Self\-Improvement）这个概念最近热度很高。与之相�
 
 ## 1 RSI 到底是什么
 
-本文把 RSI 定义为：Agent 在与环境交互后，利用任务轨迹与反馈，通过更新机制修改自身状态，并让更新后的状态参与后续任务，以提升未来表现。
+这里采用的 RSI 定义强调更新能延续到后续任务。Agent 与环境交互后，利用任务轨迹和反馈修改自身状态，再用更新后的状态执行新任务，以改善未来表现。
 
 ![codex\-rsi\-loop\-v5\.png](../../assets/rsi-guide/codex-rsi-loop-v5.png)
 

@@ -1,7 +1,7 @@
 ---
 author: Brench
 date: 2026-06-30
-date-modified: 2026-07-01
+date-modified: 2026-12-23
 title: "SAPO: Replacing Hard Ratio Clipping with a Continuous Soft Gate"
 description: "An analysis of SAPO through its surrogate objective, gradient weights, asymmetric temperatures, and Qwen3-VL experiments, with attention to its token-level behavior and sequence-level approximation."
 order: 4
@@ -23,7 +23,7 @@ tags:
 - **Central question**: How can an optimizer suppress high-variance off-policy updates without discarding token-level gradients that still carry useful learning signal?
 :::
 
-SAPO, or Soft Adaptive Policy Optimization, addresses a specific optimization problem in group-based reinforcement learning. After a rollout batch is reused for several updates, the current policy drifts away from the behavior policy, and token-level importance ratios move away from 1. GRPO blocks dangerous updates with hard clipping, while GSPO applies a related constraint at the sequence level. In both cases, a fixed boundary can remove the gradient entirely once the ratio crosses it.
+SAPO, or Soft Adaptive Policy Optimization, addresses policy drift when group-based reinforcement learning reuses rollouts. After a rollout batch is reused for several updates, the current policy drifts away from the behavior policy, and token-level importance ratios move away from 1. GRPO limits large updates in the direction favored by the advantage with hard clipping, while GSPO applies a related constraint at the sequence level. In both cases, a fixed boundary can remove the gradient entirely once the ratio crosses it.
 
 SAPO does not redesign the reward or the advantage estimator. It changes the function applied to the importance ratio in the surrogate objective: hard clipping becomes a sigmoid soft gate centered at $r=1$. The gradient sees a smooth bell-shaped weight that decreases with policy deviation. Positive and negative advantages use different temperatures so that negative updates, which spread across the vocabulary, are attenuated more aggressively.
 
@@ -256,7 +256,7 @@ $$
 \end{cases}
 $$
 
-When $\widehat{A}>0$, gradient ascent increases the sampled token's logit and decreases the logits of unsampled tokens. A negative advantage reverses both directions: the sampled token is suppressed, while many unsampled tokens receive positive logit updates. Language-model vocabularies often contain hundreds of thousands of tokens, but only a small subset are sensible actions in a given state. Negative updates can therefore diffuse probability mass toward many irrelevant tokens.
+When $\widehat{A}>0$, gradient ascent increases the sampled token's logit and decreases the logits of unsampled tokens. With a negative advantage, the sampled token’s logit falls and the logits of many unsampled tokens rise. Language-model vocabularies often contain hundreds of thousands of tokens, but only a small subset are sensible actions in a given state. Negative updates can therefore diffuse probability mass toward many irrelevant tokens.
 
 Increasing $\tau_{\mathrm{neg}}$ narrows the soft trust region for negative samples, causing their weights to decay faster once they move off-policy. The controlled experiments use
 
@@ -364,6 +364,8 @@ The [Qwen3-VL Technical Report](https://arxiv.org/abs/2511.21631) divides post-t
 One evidence boundary matters here. The technical report names SAPO in the "RL Algorithm" paragraph under Reasoning RL, but does not restate the optimizer in the General RL subsection. The SAPO paper does report mixed training across text and multimodal tasks. Still, the report's section placement alone is not enough to claim that every General RL task used an identical SAPO configuration.
 
 # 7. Comparing the Three Group-Based Optimizers
+
+GRPO and SAPO constrain individual tokens through hard clipping and smooth gating, respectively. GSPO applies its constraint to the sequence as a whole.
 
 | Dimension | GRPO | GSPO | SAPO |
 |---|---|---|---|

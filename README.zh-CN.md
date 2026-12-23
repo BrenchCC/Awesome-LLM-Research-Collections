@@ -1531,179 +1531,179 @@
 
 ## 论文解读
 
-- **DeepSeek-V4 混合注意力：从压缩记忆到百万上下文** (创建: 2026-09-18; 更新: 2026-09-18) \
+- **DeepSeek-V4 混合注意力：从压缩记忆到百万上下文** (创建: 2026-09-18; 更新: 2026-12-23) \
   **描述**: 围绕 CSA、Lightning Indexer 与 HCA，推导 DeepSeek-V4 的混合注意力、mHC 残差路径，并结合固定版本官方推理代码解释张量形状与调用链。 \
   [[笔记](notes/zh/llms/deepseek-v4-hybrid-attention.qmd)]
   [[English](notes/en/llms/deepseek-v4-hybrid-attention.qmd)]
 
-- **DINO 系列：架构、训练原理与任务适配** (创建: 2026-09-12; 更新: 2026-09-12) \
+- **DINO 系列：架构、训练原理与任务适配** (创建: 2026-09-12; 更新: 2026-12-23) \
   **描述**: 沿 DINO、DINOv2、DINOv3 解释自蒸馏、局部表征、训练步骤与损失设计，并结合 DINOv2 + SimCLR 项目讨论图像检索和领域适配。 \
   [[笔记](notes/zh/vision/dino-series.qmd)]
   [[English](notes/en/vision/dino-series.qmd)]
 
-- **Self-Evolving Coding Agents：分类体系、反馈闭环与可信演化** (创建: 2026-08-17; 更新: 2026-08-22) \
+- **Self-Evolving Coding Agents：分类体系、反馈闭环与可信演化** (创建: 2026-08-17; 更新: 2026-12-23) \
   **描述**: 基于演化对象、演化时机与软件证据三条主线，梳理自进化编码智能体如何更新框架、记忆、技能工具、模型与协作结构，并讨论可信演化所需的验证、版本化和回滚机制。 \
   [[笔记](notes/zh/agents/self-evolving-coding-agents.qmd)]
   [[English](notes/en/agents/self-evolving-coding-agents.qmd)]
 
-- **SkillRL：如何将一次失败变成可复用的 Skill** (创建: 2026-08-10; 更新: 2026-08-11) \
+- **SkillRL：如何将一次失败变成可复用的 Skill** (创建: 2026-08-10; 更新: 2026-12-23) \
   **描述**: 以 ALFWorld 的 Skipping State Changes 为贯穿案例，拆解 SkillRL 如何从失败轨迹提炼候选技能、组织 SkillBank、训练技能使用策略，并区分论文证据、代码实现与生产准入建议。 \
   [[笔记](notes/zh/reinforcement-learning/skillrl-failure-to-reusable-skill.qmd)]
   [[English](notes/en/reinforcement-learning/skillrl-failure-to-reusable-skill.qmd)]
 
-- **Kimi Linear 与 KDA：从通道级遗忘到硬件高效的线性注意力** (创建: 2026-08-03; 更新: 2026-08-22) \
+- **Kimi Linear 与 KDA：从通道级遗忘到硬件高效的线性注意力** (创建: 2026-08-03; 更新: 2026-12-23) \
   **描述**: 从递推公式、WY/UT 并行算法、3:1 KDA/MLA 混合结构与公开实现出发，复核 Kimi Linear 的效果、效率和边界。 \
   [[笔记](notes/zh/attention/kimi-linear-kda.qmd)]
   [[English](notes/en/attention/kimi-linear-kda.qmd)]
 
-- **Kimi K3：架构、训练与百万 Token Agentic RL 技术解读** (创建: 2026-08-01; 更新: 2026-08-22) \
+- **Kimi K3：架构、训练与百万 Token Agentic RL 技术解读** (创建: 2026-08-01; 更新: 2026-12-23) \
   **描述**: 用直白的方式解释 Kimi K3 的 KDA、Block AttnRes、LatentMoE、1M 上下文与九策略强化学习，并区分论文结论和外部实测。 \
   [[笔记](notes/zh/llms/kimi-k3-open-frontier-intelligence.qmd)]
   [[English](notes/en/llms/kimi-k3-open-frontier-intelligence.qmd)]
 
-- **数据智能体：自治等级、研究现状与开放问题** (创建: 2026-07-29; 更新: 2026-08-15) \
+- **数据智能体：自治等级、研究现状与开放问题** (创建: 2026-07-29; 更新: 2026-12-23) \
   **描述**: 基于 L0–L5 自治分级和数据生命周期视角，梳理数据智能体从响应式助手、程序执行器到受监督编排器的能力边界，并分析责任、治理与评测缺口。 \
   [[笔记](notes/zh/agents/data-agents-levels.qmd)]
   [[English](notes/en/agents/data-agents-levels.qmd)]
 
-- **从 Qwen 到 Qwen3.6：七代模型的架构与训练演进** (创建: 2026-07-28; 更新: 2026-08-22) \
+- **从 Qwen 到 Qwen3.6：七代模型的架构与训练演进** (创建: 2026-07-28; 更新: 2026-12-23) \
   **描述**: 沿七代 Qwen 主线梳理注意力、MoE、数据、后训练、原生多模态与 Agent 环境的演进，并解释 Qwen3-Next 为何是架构桥梁而非独立一代。 \
   [[笔记](notes/zh/llms/from-qwen-to-qwen3-6.qmd)]
   [[English](notes/en/llms/from-qwen-to-qwen3-6.qmd)]
 
-- **SAPO：用连续软门控替代策略比率的硬截断** (创建: 2026-06-30; 更新: 2026-07-01) \
+- **SAPO：用连续软门控替代策略比率的硬截断** (创建: 2026-06-30; 更新: 2026-12-23) \
   **描述**: 从代理目标、梯度权重、非对称温度与 Qwen3-VL 实验出发，分析 SAPO 如何在 token 级保留有效梯度，并在小步更新条件下近似序列级软信任域。 \
   [[笔记](notes/zh/reinforcement-learning/SAPO.qmd)]
   [[English](notes/en/reinforcement-learning/SAPO.qmd)]
 
-- **Entropy Collapse：大模型 RL 训练中的策略熵消耗机制** (创建: 2026-06-18; 更新: 2026-06-19) \
+- **Entropy Collapse：大模型 RL 训练中的策略熵消耗机制** (创建: 2026-06-18; 更新: 2026-12-23) \
   **描述**: 从策略熵、SFT 与 RL 的优化差异、DAPO 的 Clip-Higher，以及协方差正则化角度理解大模型 RL 训练中的 Entropy Collapse。 \
   [[笔记](notes/zh/reinforcement-learning/Entropy_Collapse.qmd)]
   [[English](notes/en/reinforcement-learning/Entropy_Collapse.qmd)]
 
-- **从 Qwen-VL 到 Qwen3-VL：四代模型的架构与训练演进** (创建: 2026-06-15; 更新: 2026-06-15) \
+- **从 Qwen-VL 到 Qwen3-VL：四代模型的架构与训练演进** (创建: 2026-06-15; 更新: 2026-12-23) \
   **描述**: 梳理 Qwen-VL 四代模型在视觉语言对齐、动态分辨率、时空位置编码、视频建模与深层视觉融合上的技术演进。 \
   [[笔记](notes/zh/mllms/From-Qwen-VL-to-Qwen3-VL.qmd)]
   [[English](notes/en/mllms/From-Qwen-VL-to-Qwen3-VL.qmd)]
 
-- **CapRL：用强化学习激发视觉语言模型的描述能力** (创建: 2026-06-15; 更新: 2026-06-15) \
+- **CapRL：用强化学习激发视觉语言模型的描述能力** (创建: 2026-06-15; 更新: 2026-12-23) \
   **描述**: CapRL 用 vision-free LLM 的 MCQ 答题准确率评价 caption，将主观的描述质量评分改造成可验证奖励，并据此训练图像描述模型。 \
   [[笔记](notes/zh/reinforcement-learning/CapRL.qmd)]
   [[English](notes/en/reinforcement-learning/CapRL.qmd)]
 
 ## 技术思考
 
-- **大模型的思考档位：条件训练、预算奖励与推理时控制** (创建: 2026-09-24; 更新: 2026-09-25) \
+- **大模型的思考档位：条件训练、预算奖励与推理时控制** (创建: 2026-09-24; 更新: 2026-12-23) \
   **描述**: 从 gpt-oss、BudgetThinker、s1 与 Qwen3 的公开证据，解释思考档位如何通过条件训练、奖励设计和运行时控制形成。 \
   [[笔记](notes/zh/reinforcement-learning/reasoning-effort-training.qmd)]
   [[English](notes/en/reinforcement-learning/reasoning-effort-training.qmd)]
 
-- **一文快速读懂 Jev：从 System One 决策模型到交互式 Agent** (创建: 2026-09-22; 更新: 2026-09-23) \
+- **一文快速读懂 Jev：从 System One 决策模型到交互式 Agent** (创建: 2026-09-22; 更新: 2026-12-23) \
   **描述**: 从公开接口、概率校准与工程边界出发，解释 Jev 为什么放弃文本生成，以及它如何进入 Agent、视频剪辑和互动叙事的决策回路。 \
   [[笔记](notes/zh/agents/jev-system-one-decision-model.qmd)]
   [[English](notes/en/agents/jev-system-one-decision-model.qmd)]
 
-- **KDA 与 Gated DeltaNet：线性注意力怎样读写有限状态** (创建: 2026-09-20; 更新: 2026-09-20) \
+- **KDA 与 Gated DeltaNet：线性注意力怎样读写有限状态** (创建: 2026-09-20; 更新: 2026-12-23) \
   **描述**: 从 Delta Rule、遗忘门粒度、混合层配置和公开源码出发，对照 Kimi KDA 与 Qwen Gated DeltaNet。 \
   [[笔记](notes/zh/attention/kda-vs-gated-deltanet.qmd)]
   [[English](notes/en/attention/kda-vs-gated-deltanet.qmd)]
 
-- **万字长文带你读懂 RSI（自进化，Self-Evolving）** (创建: 2026-09-14; 更新: 2026-09-14) \
+- **万字长文带你读懂 RSI（自进化，Self-Evolving）** (创建: 2026-09-14; 更新: 2026-12-23) \
   **描述**: 从进化对象、版本结构、更新者、更新时机和反馈维度整理 Recursive Self-Improvement（RSI）方法。 \
   [[笔记](notes/zh/agents/rsi-guide.qmd)]
   [[English](notes/en/agents/rsi-guide.qmd)]
 
-- **Query 识别与改写：训练、检索与 Agent 架构边界** (创建: 2026-09-07; 更新: 2026-09-08) \
+- **Query 识别与改写：训练、检索与 Agent 架构边界** (创建: 2026-09-07; 更新: 2026-12-23) \
   **描述**: 梳理意图识别、澄清、行为驱动改写、蒸馏与检索评测，补充基于证据依赖的多跳训练数据构造，并讨论 Agent 状态管理与 AIGC recaption 的边界。 \
   [[笔记](notes/zh/agents/query-understanding-and-rewriting.qmd)]
   [[English](notes/en/agents/query-understanding-and-rewriting.qmd)]
 
-- **从策略滞后到优势坍缩：LLM 强化学习中的有效更新信号** (创建: 2026-09-01; 更新: 2026-09-01) \
+- **从策略滞后到优势坍缩：LLM 强化学习中的有效更新信号** (创建: 2026-09-01; 更新: 2026-12-23) \
   **描述**: 从 rollout policy、PPO clip 与 GRPO 组内零优势出发，分析 LLM 强化学习中的无效更新，并给出数据、采样、监督和优化层面的处理顺序。 \
   [[笔记](notes/zh/reinforcement-learning/policy-lag-and-advantage-collapse.qmd)]
   [[English](notes/en/reinforcement-learning/policy-lag-and-advantage-collapse.qmd)]
 
-- **没有线上数据，如何为 Agent 构建冷启动评测集** (创建: 2026-08-28; 更新: 2026-08-28) \
+- **没有线上数据，如何为 Agent 构建冷启动评测集** (创建: 2026-08-28; 更新: 2026-12-23) \
   **描述**: 从能力地图、人工金种子、受控变异、状态 Oracle、可重置环境和发布门禁出发，构建上线前可复核的 Agent 冷启动评测集。 \
   [[笔记](notes/zh/agents/cold-start-agent-evaluation-dataset.qmd)]
   [[English](notes/en/agents/cold-start-agent-evaluation-dataset.qmd)]
 
-- **KL 散度：从数学推导到 LLM 强化学习** (创建: 2026-08-27; 更新: 2026-08-27) \
+- **KL 散度：从数学推导到 LLM 强化学习** (创建: 2026-08-27; 更新: 2026-12-23) \
   **描述**: 看懂 KL 散度的数学结构，并理解它在 PPO、DPO、GRPO、On Policy Distillation 中究竟控制了什么。 \
   [[笔记](notes/zh/reinforcement-learning/kl-divergence-llm-rl.qmd)]
   [[English](notes/en/reinforcement-learning/kl-divergence-llm-rl.qmd)]
 
-- **Agentic RL 的轨迹数据契约：从 Harness 到可训练样本** (创建: 2026-08-26; 更新: 2026-08-26) \
+- **Agentic RL 的轨迹数据契约：从 Harness 到可训练样本** (创建: 2026-08-26; 更新: 2026-12-23) \
   **描述**: 从模型调用、上下文重建到 rollout 分组与信用分配，说明 Agentic RL 如何保留可审计的 token 级训练数据。 \
   [[笔记](notes/zh/reinforcement-learning/agentic-rl-trajectory-data-contract.qmd)]
   [[English](notes/en/reinforcement-learning/agentic-rl-trajectory-data-contract.qmd)]
 
-- **OPD 的局部信用分配与全局正确性边界：从『蒸馏强化学习』直觉出发** (创建: 2026-08-25; 更新: 2026-09-01) \
+- **OPD 的局部信用分配与全局正确性边界：从『蒸馏强化学习』直觉出发** (创建: 2026-08-25; 更新: 2026-12-23) \
   **描述**: 从一个『teacher-defined dense reward』的直觉出发，推导 OPD 的 reverse-KL 训练信号，分析错误前缀下的局部一致陷阱，并比较 KAT、BRTS、TrOPD 与 local support matching 的修正边界。 \
   [[笔记](notes/zh/opd/opd-local-credit-global-correctness.qmd)]
   [[English](notes/en/opd/opd-local-credit-global-correctness.qmd)]
 
-- **递归自我改进：从产出物、Harness 到模型—脚手架共进化** (创建: 2026-08-21; 更新: 2026-08-22) \
+- **递归自我改进：从产出物、Harness 到模型—脚手架共进化** (创建: 2026-08-21; 更新: 2026-12-23) \
   **描述**: 用优化对象与闭环程度两个维度重审 2026 年递归自我改进进展，并给出一套可审计的证据准入标准。 \
   [[笔记](notes/zh/agents/recursive-self-improvement.qmd)]
   [[English](notes/en/agents/recursive-self-improvement.qmd)]
 
-- **RL 到底改变了什么：推理模式、蒸馏与可控后训练** (创建: 2026-08-21; 更新: 2026-08-24) \
+- **RL 到底改变了什么：推理模式、蒸馏与可控后训练** (创建: 2026-08-21; 更新: 2026-12-23) \
   **描述**: 以推理模式的存在、选择、迁移与控制为框架，重新审视 SFT、RLVR、蒸馏和二次 RL 的职责边界。 \
   [[笔记](notes/zh/reinforcement-learning/rl-matters.qmd)]
   [[English](notes/en/reinforcement-learning/rl-matters.qmd)]
 
-- **如何科学评测 AI Agent：指标、环境、裁判与回归闭环** (创建: 2026-08-19; 更新: 2026-08-28) \
+- **如何科学评测 AI Agent：指标、环境、裁判与回归闭环** (创建: 2026-08-19; 更新: 2026-12-23) \
   **描述**: 从结果与过程指标、环境与任务设计、LLM-as-a-Judge、失败归因和双层回归出发，构建可复现的 AI Agent 评测闭环。 \
   [[笔记](notes/zh/agents/scientific-agent-evaluation.qmd)]
   [[English](notes/en/agents/scientific-agent-evaluation.qmd)]
 
-- **从 Clio 到可执行 Skill：LLM + Embedding 分层聚类的工程复盘** (创建: 2026-08-12; 更新: 2026-08-22) \
+- **从 Clio 到可执行 Skill：LLM + Embedding 分层聚类的工程复盘** (创建: 2026-08-12; 更新: 2026-12-23) \
   **描述**: 从 Clio 的语义聚类子系统出发，复盘一个可执行 Agent Skill 的实现，并用 20 Newsgroups 实验分析 LLM 分层合并带来的指标收益、代价与隐私边界。 \
   [[笔记](notes/zh/agents/clio-llm-embedding-clustering.qmd)]
   [[English](notes/en/agents/clio-llm-embedding-clustering.qmd)]
 
-- **Benchmark 背后的 Benchmark：Agent 评测中的裁判噪声与可信比较** (创建: 2026-08-10; 更新: 2026-08-22) \
+- **Benchmark 背后的 Benchmark：Agent 评测中的裁判噪声与可信比较** (创建: 2026-08-10; 更新: 2026-12-23) \
   **描述**: 从原文报告的 106 个任务与多裁判实验出发，分析 Agent 噪声、裁判方差、证据契约、连续评分、集成聚合和模型比较，并区分稳定性与正确性。 \
   [[笔记](notes/zh/agents/benchmark-behind-the-benchmark.qmd)]
   [[English](notes/en/agents/benchmark-behind-the-benchmark.qmd)]
 
-- **把 Agent 当作算法使用：Skill、CLI 与 Workflow 的工程化设计** (创建: 2026-08-05; 更新: 2026-08-06) \
+- **把 Agent 当作算法使用：Skill、CLI 与 Workflow 的工程化设计** (创建: 2026-08-05; 更新: 2026-12-23) \
   **描述**: 从职责切分、按需披露、Gate 校验、状态持久化与 Workflow 编排出发，讨论如何约束 Agent 的执行随机性并提升多步任务的可恢复性。 \
   [[笔记](notes/zh/agents/skill-design-sharing.qmd)]
   [[English](notes/en/agents/skill-design-sharing.qmd)]
 
-- **长轨迹、可学习价值与动态验证：Agentic RL 的训练约束正在变化** (创建: 2026-07-06; 更新: 2026-07-06) \
+- **长轨迹、可学习价值与动态验证：Agentic RL 的训练约束正在变化** (创建: 2026-07-06; 更新: 2026-12-23) \
   **描述**: 结合 GLM-5.2、Qwen、GenAC、OPID 与两项相关研究，分析长时域智能体如何重塑轨迹采样、信用分配、奖励验证和稠密监督。 \
   [[笔记](notes/zh/llms/agentic-rl-long-horizon-verification.qmd)]
   [[English](notes/en/llms/agentic-rl-long-horizon-verification.qmd)]
 
-- **在 DPO 中保留一条 SFT 梯度：从相对偏好到 chosen likelihood 锚定** (创建: 2026-07-02; 更新: 2026-08-22) \
+- **在 DPO 中保留一条 SFT 梯度：从相对偏好到 chosen likelihood 锚定** (创建: 2026-07-02; 更新: 2026-12-23) \
   **描述**: 围绕 DPO Trainer with SFT Loss 的代码路径，分析 chosen-response SFT 如何改变 DPO 梯度、数据与显存边界，以及该假设应如何被实验推翻或保留。 \
   [[笔记](notes/zh/training/dpo-with-sft-loss.qmd)]
   [[English](notes/en/training/dpo-with-sft-loss.qmd)]
 
-- **Agent 经验学习：从文本反思、程序技能到策略内化** (创建: 2026-06-30; 更新: 2026-06-30) \
+- **Agent 经验学习：从文本反思、程序技能到策略内化** (创建: 2026-06-30; 更新: 2026-12-23) \
   **描述**: 梳理 LLM Agent 将任务轨迹沉淀为可检索经验、可执行技能和参数化能力的技术路线，并讨论技能库维护、评测方法与工程边界。 \
   [[笔记](notes/zh/agents/agent-experience-learning.qmd)]
   [[English](notes/en/agents/agent-experience-learning.qmd)]
 
-- **从代码拆解 GRPO Loss：各组成项、负值与目标上升** (创建: 2026-06-30; 更新: 2026-07-02) \
+- **从代码拆解 GRPO Loss：各组成项、负值与目标上升** (创建: 2026-06-30; 更新: 2026-12-23) \
   **描述**: 沿着最小 GRPO 实现拆解 importance ratio、clipping、KL penalty 与聚合过程，解释负 loss、目标上升和近零实验现象。 \
   [[笔记](notes/zh/llms/grpo-loss-analysis.qmd)]
   [[English](notes/en/llms/grpo-loss-analysis.qmd)]
 
-- **从 1D-RoPE 到 Qwen 的 MRoPE：旋转位置编码的频率分配** (创建: 2026-06-29; 更新: 2026-06-29) \
+- **从 1D-RoPE 到 Qwen 的 MRoPE：旋转位置编码的频率分配** (创建: 2026-06-29; 更新: 2026-12-23) \
   **描述**: 从一个 6 维向量出发，推导 1D-RoPE 的相对位置性质，并分析 Qwen2.5-VL 分块式 MRoPE 与 Qwen3-VL Interleaved-MRoPE 的差异。 \
   [[笔记](notes/zh/mllms/From-1D-ROPE-to-MROPE.qmd)]
   [[English](notes/en/mllms/From-1D-ROPE-to-MROPE.qmd)]
 
-- **PPO、DPO 与 GRPO：大模型对齐算法的目标函数与训练流程** (创建: 2026-06-16; 更新: 2026-06-16) \
+- **PPO、DPO 与 GRPO：大模型对齐算法的目标函数与训练流程** (创建: 2026-06-16; 更新: 2026-12-23) \
   **描述**: 从目标函数、优势估计和训练循环出发，对比 PPO、DPO 与 GRPO 在大模型对齐中的设计取舍与适用边界。 \
   [[笔记](notes/zh/reinforcement-learning/PPO-DPO-GRPO.qmd)]
   [[English](notes/en/reinforcement-learning/PPO-DPO-GRPO.qmd)]
 
-- **OPD：后训练中的能力整合接口** (创建: 2026-05-28; 更新: 2026-08-25) \
+- **OPD：后训练中的能力整合接口** (创建: 2026-05-28; 更新: 2026-12-23) \
   **描述**: 从 Qwen3、GLM-5、MiMo-V2 与 DeepSeek-V4 的技术路径看 OPD 如何成为后训练中的能力整合接口。 \
   [[笔记](notes/zh/opd/post-training-opd.qmd)]
   [[English](notes/en/opd/post-training-opd.qmd)]

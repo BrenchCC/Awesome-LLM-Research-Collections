@@ -1,7 +1,7 @@
 ---
 author: Brench
 date: 2026-07-02
-date-modified: 2026-08-22
+date-modified: 2026-12-23
 title: "Keeping an SFT Gradient in DPO: From Relative Preference to a Chosen-Likelihood Anchor"
 description: "A code-centered analysis of how chosen-response SFT changes DPO gradients, data and memory constraints, and the experiments needed to retain or reject the hypothesis."
 order: 1
@@ -17,7 +17,7 @@ tags:
 
 ## Abstract
 
-This note studies the implementation in [BrenchCC/DPO_Trainer_with_SFT_Loss](https://github.com/BrenchCC/DPO_Trainer_with_SFT_Loss), which adds a chosen-response SFT loss to standard DPO. The motivating issue is precise: DPO only requires the reference-adjusted margin between chosen and rejected responses to grow. It does not require the absolute log probability of the chosen response to increase. When chosen responses are reliable demonstrations, a response-only NLL term supplies an absolute anchoring gradient.
+[BrenchCC/DPO_Trainer_with_SFT_Loss](https://github.com/BrenchCC/DPO_Trainer_with_SFT_Loss) adds a chosen-response SFT loss to standard DPO. DPO only requires the reference-adjusted margin between chosen and rejected responses to grow. It does not require the absolute log probability of the chosen response to increase. When chosen responses are reliable demonstrations, a response-only NLL term supplies a gradient that directly increases the likelihood of the chosen response.
 
 The motivation is reasonable, but its boundary matters. DPO-Positive, Iterative Reasoning Preference Optimization, Regularized Preference Optimization, and likelihood-displacement experiments all show that a larger preference margin and a higher chosen likelihood are different outcomes. None establishes that SFT improves generation on arbitrary preference data. If chosen means merely “better of two” rather than “safe to imitate,” NLL also copies factual errors, formatting artifacts, and verbosity.
 
@@ -185,7 +185,7 @@ ORPO combines SFT with an odds-ratio preference loss and keeps no reference mode
 
 ### 4.3 χPO shows why SFT is not a complete repair
 
-χPO studies the regularizer and coverage assumptions, including constructions where DPO+SFT can still fail. On TL;DR summarization, it reports better robustness than DPO to training duration and $\beta$.[^chipo] This does not invalidate chosen NLL; it shows that anchoring addresses only part of the failure surface.
+χPO studies the regularizer and coverage assumptions, including constructions where DPO+SFT can still fail. On TL;DR summarization, it reports better robustness than DPO to training duration and $\beta$.[^chipo] This suggests that likelihood anchoring addresses only part of the failure surface.
 
 ![χPO and DPO over training epochs on TLDR summarization.](../../assets/dpo-with-sft-loss/chipo-figure4-overoptimization.png){fig-alt="Win rate and KL divergence curves for χPO and DPO over training epochs"}
 
@@ -308,6 +308,8 @@ A minimum audit includes chosen/rejected token distributions, length differences
 
 ## 7. Metrics: training loss alone cannot validate generation
 
+Training metrics track how the model ranks preference pairs and fits chosen responses. Assessing generation quality also requires examining outputs on held-out prompts.
+
 | Metric | Definition | What it answers | What it does not answer |
 | --- | --- | --- | --- |
 | `dpo_loss` | $-\log\sigma(\beta\Delta)$ | Whether the pair margin is optimized | Whether generation improved |
@@ -363,7 +365,7 @@ Third, SFT cross entropy is averaged over valid tokens, while DPO sums sequence 
 
 Fourth, chosen must deserve imitation. When a pair only says that A is slightly better than B, chosen can still contain errors or style defects. DPO only asks for relative ranking; NLL turns chosen into an absolute token target.
 
-Fifth, the repository does not yet provide real training curves, checkpoints, or generation benchmarks. The paper figures in this note establish questions to test; they are not evidence that the project has reproduced those outcomes.
+Fifth, the repository does not yet include training curves, checkpoints, or generation benchmarks. The published figures identify effects worth testing. Whether this implementation reproduces them remains an open empirical question.
 
 ## 10. Conclusion
 

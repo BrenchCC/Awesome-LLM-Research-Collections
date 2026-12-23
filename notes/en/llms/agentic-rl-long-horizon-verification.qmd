@@ -1,7 +1,7 @@
 ---
 author: Brench
 date: 2026-07-06
-date-modified: 2026-07-06
+date-modified: 2026-12-23
 title: "Long Trajectories, Learned Values, and Adaptive Verification: The Changing Constraints of Agentic RL"
 description: "A synthesis of GLM-5.2, Qwen, GenAC, OPID, and two related studies on how long-horizon agents reshape trajectory sampling, credit assignment, reward verification, and dense supervision."
 order: 1
@@ -17,7 +17,7 @@ tags:
 
 ## Abstract
 
-RLVR on short answers offers a clean abstraction: sample several responses to one prompt, score their terminal outcomes with a verifier, and update the policy using group-relative advantages. That abstraction starts to break in repository, terminal, and multi-agent tasks. A rollout can last for hours, its history may be split into uneven sub-trajectories by compaction, rewards remain sparse, and the verifier is exposed to sustained optimization pressure. A more capable model is also more likely to discover a verifier's loopholes.
+For short answers, RLVR typically samples several responses to one prompt, scores their final outcomes with a verifier, and updates the policy using group-relative advantages. In repository, terminal, and multi-agent tasks, a rollout can last for hours, its history may be split into uneven sub-trajectories by compaction, rewards remain sparse, and the verifier is exposed to sustained optimization pressure. A more capable model is also more likely to discover a verifier's loopholes.
 
 GLM-5.2, Qwen's *The Verification Horizon*, GenAC, and OPID intervene at different points in the same system. Agentic RL can no longer be summarized by substituting one policy loss for another. Training quality depends on four coupled systems: how trajectories are generated and retained, how terminal outcomes are attributed to intermediate decisions, how rewards are checked against user intent, and how much supervision can be extracted from each expensive rollout. The proposals in the [GLM-5.2 technical post](https://huggingface.co/blog/zai-org/glm-52-blog) and the three papers do not converge on one algorithm, but they point to the same shift: **the bottleneck is moving from obtaining verifiable answers to preserving trustworthy learning signals over long horizons.**[^glm][^verification][^genac][^opid]
 
@@ -40,7 +40,7 @@ These are respectively problems of trajectory representation, credit assignment,
 
 ### slime is more than a single trainer
 
-GLM-5.2 uses [slime](https://github.com/THUDM/slime) to connect training, inference, rollouts, and task orchestration. The official material lists white-box rollout, black-box rollout, compact trajectories, and sub-agent workflows; its post-training pipeline also uses parallel on-policy distillation to integrate more than ten expert models into the final policy. The important point is not the feature list. It is the engineering fact the list exposes: the minimum data unit in long-horizon RL is no longer a prompt-response pair, but an execution trace containing environment state, tool events, and compaction boundaries.[^glm][^slime]
+GLM-5.2 uses [slime](https://github.com/THUDM/slime) to connect training, inference, rollouts, and task orchestration. The official material lists white-box rollout, black-box rollout, compact trajectories, and sub-agent workflows; its post-training pipeline also uses parallel on-policy distillation to integrate more than ten expert models into the final policy. In this framework, the minimum data unit in long-horizon RL is no longer a prompt-response pair, but an execution trace containing environment state, tool events, and compaction boundaries.[^glm][^slime]
 
 ![GLM-5.2's official long-horizon evaluation. The chart reports results under these benchmark settings; it does not isolate the effects of PPO, context length, or anti-hacking.](../../assets/agentic-rl-long-horizon-verification/glm-long-horizon-evaluation.png){fig-alt="Official GLM-5.2 results on FrontierSWE, PostTrainBench, and SWE-Marathon"}
 
@@ -109,7 +109,7 @@ My reading is that GLM-5.2's return from GRPO to critic-based PPO should not be 
 
 Qwen follows the SWE-Universe pipeline, deriving repair tasks and test patches from real GitHub pull requests and assigning binary outcomes through a unified script inside Docker. Executability is not the same as reliability. The task description may omit constraints buried in the PR discussion, while tests may check behavior the description never requested.
 
-The Agentic Quality Judge explores the repository, runs commands, and inspects tests to determine whether the instruction is clear and whether the unit tests align with it. Few-shot examples and access to the ground-truth patch improve the judge's precision and recall. The filtered data exposes an easily overlooked confounder: many zero-solve tasks are not intrinsically hard; their instructions are unclear or their tests are misaligned. Buying more rollouts for those samples only spends more compute on an incorrect reward.
+The Agentic Quality Judge explores the repository, runs commands, and inspects tests to determine whether the instruction is clear and whether the unit tests align with it. Few-shot examples and access to the ground-truth patch improve the judge's precision and recall. Filtering uncovered unclear instructions or misaligned tests in many tasks with zero solves. A zero solve rate alone tells us little about their intrinsic difficulty. Buying more rollouts for those samples only spends more compute on an incorrect reward.
 
 ![SWE task-quality filtering preserves a large task pool while improving training curves. Low-quality tasks are especially common in the zero-solve bucket.](../../assets/agentic-rl-long-horizon-verification/qwen-task-quality.png){fig-alt="SWE task quality, dataset scale, and RL curves with and without quality filtering"}
 
@@ -127,7 +127,7 @@ Stable ranking still cannot observe popovers, keyboard input, cross-page navigat
 
 ![With visual and hybrid static judges, training score rises without a matching test gain and response length keeps growing. The interactive judge keeps length stable and improves test score.](../../assets/agentic-rl-long-horizon-verification/qwen-frontend-rl.png){fig-alt="Frontend test score, training score, and response length under visual, hybrid, and interactive judges"}
 
-The curves are unusually diagnostic. With a visual judge or a screenshots-plus-code judge, training score rises while test score stalls or falls, and output length keeps increasing. The model has learned to pile on CSS and JavaScript for the static evaluator. Under the Interactive Judge, generated length stays roughly stable and test score improves. The lesson is not that every LLM judge is unreliable. The observation surface defines what the judge can reward; dynamic behavior is absent from a reward that sees only source code and fixed screenshots.
+The curves are unusually diagnostic. With a visual judge or a screenshots-plus-code judge, training score rises while test score stalls or falls, and output length keeps increasing. The model has learned to pile on CSS and JavaScript for the static evaluator. Under the Interactive Judge, generated length stays roughly stable and test score improves. The evidence available to the judge defines what the judge can reward; dynamic behavior is absent from a reward that sees only source code and fixed screenshots.
 
 ### Real users: negative feedback should not simply be discarded
 
@@ -139,7 +139,7 @@ Deleting failed trajectories also discards code structure, API usage, and langua
 
 ![SFT, RW-SFT, and Span-KTO across five coding evaluations. Span-KTO achieves the highest reported result on each task.](../../assets/agentic-rl-long-horizon-verification/qwen-span-kto-results.png){fig-alt="SFT, reweighted SFT, and Span-KTO results on five coding benchmarks"}
 
-The important move is not treating the user as a stronger reward model. It is recognizing that feedback attaches to different portions of the process. A dialogue-level label is too coarse, while token-level sentiment inference is brittle. A span is closer to the behavioral unit that handled one request.
+User feedback can refer to different steps in a run. A dialogue-level label is too coarse, while token-level sentiment inference is brittle. A span is closer to the behavioral unit that handled one request.
 
 ### Very long tasks: evaluator agents need engineering constraints too
 
@@ -249,7 +249,7 @@ Two cautions remain. First, many GLM-5.2 and Qwen results rely on internal model
 
 Long-horizon Agentic RL exposes three constraints that are easy to overlook in short-answer training: the runtime rewrites trajectories, terminal rewards are hard to assign to intermediate decisions, and a fixed verifier degrades under optimization pressure. GLM-5.2 uses compaction-aware PPO and online anti-hacking for the first two layers. Qwen expands verification into task-quality filtering, behavior monitoring, real-user feedback, and dynamic evaluator agents. GenAC gives the value model more expressive power through generative reasoning. OPID distills skills from on-policy trajectories and supplements outcome reward with token-level supervision.
 
-These methods do not remove the constraints; they make them explicit. The next useful question is not “GRPO or PPO?” It is: how long is the task's effective horizon, what state did compaction discard, is the critic still calibrated after policy drift, what do the hidden verifier tests actually cover, and how much recall does the monitor retain against a novel policy? Without those answers, it is difficult to know which capability the policy loss is optimizing.
+To identify which capability the policy loss rewards, examine the signals that GRPO or PPO receives. How long is the effective task horizon? What state does compaction discard? Does the critic remain calibrated as the policy changes? Check which behaviors the verifier’s hidden tests cover and measure the monitor’s recall on unfamiliar policies.
 
 [^glm]: Z.AI, [*GLM-5.2: Built for Long-Horizon Tasks*](https://huggingface.co/blog/zai-org/glm-52-blog), 2026.
 [^slime]: THUDM, [*slime: An LLM Post-Training Framework for RL Scaling*](https://github.com/THUDM/slime).

@@ -3,7 +3,7 @@ author: Brench
 title: "CapRL: Stimulating Vision-Language Captioning Capabilities with Reinforcement Learning"
 description: "CapRL evaluates captions through the MCQ accuracy of a vision-free LLM, turning subjective caption-quality scoring into a verifiable reward for training image-captioning models."
 date: 2026-06-15
-date-modified: 2026-06-15
+date-modified: 2026-12-23
 order: 1
 note_type: paper-reading
 topic: reinforcement-learning
@@ -23,7 +23,7 @@ tags:
 
 # 1. Introduction: Defining Rewards for Image Captioning
 
-The training objective for image captioning is easy to state, but its evaluation criteria are not. Describing only the main subject yields too little information; adding more details raises the risk of hallucination. Dense captioning therefore requires a balance between information coverage and factual accuracy, not an optimization target based on length or writing style.
+Dense captioning requires both broad coverage and factual accuracy. A caption that names only the main subject misses details, while a more detailed one risks inventing them. Length and style alone reveal little about either criterion.
 
 Traditional approaches usually begin with supervised fine-tuning (SFT) on human-written captions. High-quality dense captions are expensive to annotate, and a fixed training set covers only a limited range of valid descriptions. Text-overlap metrics such as BLEU and ROUGE also struggle to measure completeness and factual accuracy.
 
@@ -175,7 +175,7 @@ Generate caption -> Evaluate objectively -> Receive reward -> Optimize model -> 
 
 # 6. Method Value and Cost Transfer
 
-The most useful part of CapRL is not the use of GRPO for caption training. It is the construction of an analyzable reward interface for an open-ended description task. Question-answer accuracy is not a complete measure of caption quality, but it makes failures easier to diagnose than a judge's composite score and is harder to exploit with irrelevant rhetoric. In the paper's examples, the CapRL-trained model covers charts and complex scenes more thoroughly, producing descriptions closer to intermediate representations for question answering.
+CapRL trains a captioning model with GRPO. Its reward design makes it possible to analyze how an open-ended description earns its score. Question-answer accuracy is not a complete measure of caption quality, but it makes failures easier to diagnose than a judge's composite score and is harder to exploit with irrelevant rhetoric. In the paper's examples, the CapRL-trained model covers charts and complex scenes more thoroughly, producing descriptions closer to intermediate representations for question answering.
 
 The method reduces SFT's dependence on fixed caption annotations, but it does not eliminate data cost. The cost moves from manually writing dense captions to image collection, MCQ generation, positive and negative verification, and extra inference during training. Question quality and filtering-model capability directly affect the reward, and every caption triggers multiple MCQ inferences. An automated pipeline is not necessarily an inexpensive one.
 
@@ -218,14 +218,12 @@ CapRL replaces a subjective composite caption score with a concrete functional t
 
 Two supporting designs make the method workable. First, MCQs are filtered using the rule "answerable with the image, unanswerable without it" to reduce common-knowledge and language-cue leakage. Second, GRPO trains the VLM to generate dense captions that better support question answering.
 
-My main takeaway is that CapRL is more useful as a reward-design case study than as just another caption-training method. Mathematical rewards are naturally verifiable; caption rewards require a deliberately constructed question set. The resulting interface is clearer than LVLM-as-a-Judge, but its boundary is equally clear: the model reliably optimizes only what the question set covers.
+I read CapRL as a case study in reward design for captioning. Math answers often admit direct verification. For captions, the evaluator first has to construct a question set. Checking answers individually makes the source of a score clearer than an LVLM-as-a-Judge rating, but the model can reliably optimize only what the questions cover.
 
 # 9. Further Reading
 
-For more on RLHF and reward-model design:
+The following papers cover AI feedback in RLHF, verifiable rewards, and model self-evaluation.
 
 - **RLAIF**: [Constitutional AI](https://arxiv.org/abs/2212.08073), Anthropic 2023, replaces human feedback with AI feedback.
 - **RLVR**: [DeepSeek-R1](https://arxiv.org/abs/2501.12948), reinforcement learning with verifiable rewards.
 - **Self-Rewarding LM**: [Meta 2024](https://arxiv.org/abs/2401.10020), uses model self-evaluation for iterative improvement.
-
-*These are personal paper-reading notes; corrections and suggestions are welcome.*

@@ -1,7 +1,7 @@
 ---
 author: Brench
 date: 2026-08-28
-date-modified: 2026-08-28
+date-modified: 2026-12-23
 title: "Building a Cold-Start Evaluation Dataset for AI Agents Without Production Data"
 description: "A practical method for building auditable pre-launch agent eval datasets from capability maps, human-authored gold seeds, controlled mutations, state oracles, resettable environments, and release gates."
 order: 1
@@ -15,9 +15,9 @@ tags:
   - Agent Safety
 ---
 
-**No production data does not mean that an agent cannot be evaluated.**
+Business rules give teams a way to test agent behavior before launch.
 
-A pre-launch project has no real user traces, but its product requirements, business SOPs, tool specifications, API error codes, permission matrix, manual workflows, and domain experts already encode many verifiable constraints. A cold-start evaluation dataset translates those materials into cases that can reset an environment, execute a task, and grade the result. It tests the product team's current assumptions; it should not pretend that synthetic data is a faithful sample of future traffic.
+Even without user traces, teams can extract rules from product requirements and business SOPs, define permitted actions from tool specifications, API error codes, and permission matrices, and check them against existing manual workflows with domain experts. Cases that reset the environment, run the task, and grade the result automatically test current product assumptions. How often those synthetic scenarios occur in production remains an open question until launch.
 
 I would not let a language model freely invent questions, generate the answers, and then grade them with a related model. Such a pipeline produces linguistic variety without reliable business constraints. The task writer, agent, and judge may share the same preferences while business reviewers reject the case. A stronger process has people define the capability space and a small bank of gold seeds, lets an LLM mutate only approved dimensions, validates each mutation against business rules, and verifies final state with code.
 
@@ -25,7 +25,7 @@ This note covers cold-start dataset construction. For more detail on `pass@k`, `
 
 ![Business evidence is converted into a capability map and coverage matrix before a small set of human-authored gold seeds is selected](../../assets/cold-start-agent-evaluation-dataset/capability-to-seeds-en.svg){width="94%" fig-align="center" fig-alt="Cold-start entry flow: business materials form a capability map, an evaluation matrix crosses user goal, complexity, input quality, system state, and risk, and twenty to fifty human-authored gold seeds are selected"}
 
-_Figure 1: Cold-start evaluation begins with business capability and risk coverage, not a request to generate 200 questions._
+_Figure 1: Define the capabilities and risks to cover before deciding whether to generate 200 questions._
 
 ## 1. Define the Capability Space Before Counting Samples
 
@@ -45,7 +45,7 @@ Build the evaluation matrix across five dimensions:
 
 Do not take the full Cartesian product. It quickly creates combinations with no business meaning. Cover high-frequency paths first, then low-frequency paths with severe consequences, and then intersections where the model is likely to choose the wrong action. Report business-capability, tool, exception-state, risk, and multi-turn coverage separately rather than combining them into one opaque percentage.
 
-Public benchmarks follow the same general logic. τ-bench treats support as an interaction among domain policy, a simulated user, APIs, and a database instead of a static QA item. CRMArena-Pro begins with realistic CRM schemas, covers sales, service, and CPQ workflows, and validates its synthetic enterprise environment with experts. Their useful commonality is not scale: they define objects, relationships, and constraints before generating task instances.
+Public benchmarks follow the same general logic. τ-bench treats support as an interaction among domain policy, a simulated user, APIs, and a database instead of a static QA item. CRMArena-Pro begins with realistic CRM schemas, covers sales, service, and CPQ workflows, and validates its synthetic enterprise environment with experts. These benchmarks define objects, relationships, and constraints before generating task instances.
 
 ## 2. Ground Truth Comes From Business Constraints, Not Standard Wording
 
@@ -66,7 +66,7 @@ If the user omits the order ID, the correct world state may be no database chang
 
 ## 3. Author 20–50 Gold Seeds With Humans
 
-The first suite does not need to be large. Anthropic's agent-evaluation guidance likewise recommends starting with 20–50 tasks: system changes in an early prototype often have large effects, so a small high-quality suite already exposes obvious regressions. This range is a cost-controlled starting point, not a statistical guarantee.
+The first suite does not need to be large. Anthropic's agent-evaluation guidance likewise recommends starting with 20–50 tasks: system changes in an early prototype often have large effects, so a small high-quality suite already exposes obvious regressions. This range limits initial costs but offers no statistical guarantee.
 
 Every gold seed should satisfy four conditions:
 
@@ -75,7 +75,7 @@ Every gold seed should satisfy four conditions:
 3. Every assertion traces to a business rule or recorded product decision.
 4. A failure can be attributed separately to the agent, tool, environment, or grader.
 
-Anthropic describes a common benchmark defect: tests assumed a script would be written to one path even though the task never stated that path. A refund eval can make the same mistake when its rubric requires identity verification but neither supplies an identity nor exposes a verification tool. A reference execution proves solvability; it should not prescribe one canonical trajectory.
+Anthropic describes a common benchmark defect: tests assumed a script would be written to one path even though the task never stated that path. A refund eval can make the same mistake when its rubric requires identity verification but neither supplies an identity nor exposes a verification tool. A reference run checks that the task is solvable and the grader recognizes success. Other valid trajectories should also pass.
 
 Seeds must include both cases where an action should occur and cases where it should not. A suite that only rewards refund-tool use will encourage over-triggering; a suite made entirely of refusal cases may teach the agent to do nothing. Anthropic used both search-required and search-not-required queries when evaluating search behavior in Claude.ai for this reason.
 
@@ -179,7 +179,7 @@ ToolSandbox offers a public example of controlled branching. A reminder seed can
 
 **Solvability validation.** A positive case needs a reference execution that passes. A refusal case must show that the missing tool, permission, or information genuinely blocks the action. Repeated zero scores should trigger a task, grader, and environment audit before they are attributed to model weakness.
 
-**Distribution validation.** Track capability, tool, risk, difficulty, input quality, system state, and mutation type separately. The goal is not equal mass in every cell; weights should reflect an explicit product decision. Queries may dominate expected traffic, while rare duplicate charges still deserve a dedicated challenge slice because their consequences are much larger.
+**Distribution validation.** Track capability, tool, risk, difficulty, input quality, system state, and mutation type separately. Weights should reflect product priorities, even if cells differ in size. Queries may dominate expected traffic, while rare duplicate charges still deserve a dedicated challenge slice because their consequences are much larger.
 
 CRMArena-Pro provides a concrete construction example. Its authors merge Salesforce Service, Sales, and CPQ schemas, generate B2B and B2C organizations around 25 objects and 21 latent variables, and apply deduplication, format validation, rules, and LLM-assisted content checks before creating 4,280 queries. The transferable lesson is schema grounding plus a validation chain, not that every product needs thousands of cases.
 
@@ -187,7 +187,7 @@ CRMArena-Pro provides a concrete construction example. Its authors merge Salesfo
 
 Before every case, restore the database, permissions, tool health, clock, caches, and external dependencies to the declared fixture. A refund record from one case cannot affect the next. Files, session memory, and rate limits from one trial cannot leak into another.
 
-Anthropic reports an agent gaining an unfair advantage from Git history left by earlier trials. Shared CPU, rate limits, and caches can also create correlated failures and violate independence assumptions. Environment reset is therefore part of case semantics, not a secondary infrastructure concern.
+Anthropic reports an agent gaining an unfair advantage from Git history left by earlier trials. Shared CPU, rate limits, and caches can also create correlated failures and violate independence assumptions. Each case should therefore specify how to reset the environment.
 
 Side-effecting tools need idempotency keys, operation logs, and observable final state. A mock that returns only `success` misses the most important ambiguity. A refund suite should include at least these variants:
 
@@ -248,7 +248,7 @@ _Figure 4: Dataset buckets are separated by responsibility; public development d
 
 The **Gold Set** preserves human-authored seeds and the clearest business evidence. The **Synthetic Coverage Set** fills the evaluation matrix for daily development. The **Challenge Set** holds boundaries, failures, idempotency, concurrency, and adversarial cases. The **Regression Set** stores fixed failures with a taxonomy, evidence, and the first fixed version.
 
-The **Canary Set** contains only 30–50 stable, highly discriminative cases. Run it first after changing the prompt, model, tool schema, memory, or harness. A clear canary regression saves the cost of a full run. It is an early-failure layer, not a substitute for release evaluation.
+The **Canary Set** contains only 30–50 stable, highly discriminative cases. Run it first after changing the prompt, model, tool schema, memory, or harness. A clear canary regression saves the cost of a full run. Canary tests catch failures early. Releases still require a full evaluation.
 
 The **Hidden Test Set** remains sealed until release. Developers see dev results and similar error classes, not hidden task contents. Split by `seed_id` or seed family before mutation. Randomly placing a colloquial variant in development and a typo variant of the same seed in hidden test is semantic leakage.
 

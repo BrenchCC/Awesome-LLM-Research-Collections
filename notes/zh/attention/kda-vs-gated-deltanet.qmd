@@ -1,7 +1,7 @@
 ---
 author: Brench
 date: 2026-09-20
-date-modified: 2026-09-20
+date-modified: 2026-12-23
 title: "KDA 与 Gated DeltaNet：线性注意力怎样读写有限状态"
 description: "从 Delta Rule、遗忘门粒度、混合层配置和公开源码出发，对照 Kimi KDA 与 Qwen Gated DeltaNet。"
 order: 1
@@ -17,9 +17,9 @@ tags:
 
 ## 核心判断
 
-理解 Qwen 的 Gated DeltaNet（GDN）与 Kimi Delta Attention（KDA），不必先从 kernel 展开。两者都把历史压进固定形状的关联记忆矩阵 $S_t$，用当前 key 检查旧记忆的预测，再把 prediction error 写回。真正的分界只有一处：GDN 为每个 head 使用一个标量遗忘门，KDA 把它扩展为每个 key 通道一个衰减系数。
+Qwen 的 Gated DeltaNet（GDN）与 Kimi Delta Attention（KDA）都把历史压进固定形状的关联记忆矩阵 $S_t$，用当前 key 检查旧记忆的预测，再把 prediction error 写回。两者控制遗忘的粒度不同。GDN 为每个 head 使用一个标量遗忘门，KDA 把它扩展为每个 key 通道一个衰减系数。
 
-这个改动提高了有限状态的管理粒度，却没有把有限状态变成无限容量。Qwen3-Next 和 Kimi Linear 因此都没有完全移除 Softmax 注意力，而是采用约 3:1 的混合层：递推层承担大部分长序列传播，完整注意力层周期性恢复逐 token 的内容寻址。更准确的说法不是“全局语义不会丢失”，而是模型保留了一条重新访问显式历史位置的路径。
+通道级门控让模型能更细致地控制遗忘，状态容量仍然有限。Qwen3-Next 和 Kimi Linear 因此都没有完全移除 Softmax 注意力，而是采用约 3:1 的混合层：递推层承担大部分长序列传播，完整注意力层周期性恢复逐 token 的内容寻址。模型因此能重新访问显式的历史位置，但这条路径无法保证保留全部全局语义。
 
 本文只讨论机制、模型配置与公开推理实现。两份对话 JSON 用来确定问题顺序，不作为事实来源。更完整的实验与 kernel 推导见 [Kimi Linear 与 KDA](kimi-linear-kda.qmd)，Qwen 版本演进见 [从 Qwen 到 Qwen3.6](../llms/from-qwen-to-qwen3-6.qmd)。
 
@@ -41,7 +41,7 @@ $$
 S_t=S_{t-1}+\beta_tk_t\left(v_t-\hat v_t\right)^{\top}.
 $$
 
-$\beta_t$ 可以理解为本次在线更新的学习率。更新不是把 $k_tv_t^{\top}$ 盲目叠加到旧状态，而是沿 $k_t$ 指向的地址修正已有映射。不过，Delta Rule 只处理“怎样覆盖”，没有回答“哪些长期未命中的内容应该衰减”。GDN 与 KDA 都在更新前加入遗忘。
+$\beta_t$ 可以理解为本次在线更新的学习率。直接累加会把 $k_tv_t^{\top}$ 加到旧状态上。Delta Rule 则沿 $k_t$ 指向的地址修正已有映射。这条规则决定如何覆盖旧值。长期未访问的内容该如何衰减，还需要单独的机制。GDN 与 KDA 都在更新前加入遗忘。
 
 ![Delta Rule 的预测—纠错过程，以及 GDN 标量衰减与 KDA 通道级衰减的区别。](../../assets/kda-vs-gated-deltanet/state-update-comparison.svg){width="95%" fig-align="center" fig-alt="自制状态更新对照图：Gated DeltaNet 对整个 head 使用同一个 alpha，KDA 对每个 key 通道使用独立 alpha"}
 

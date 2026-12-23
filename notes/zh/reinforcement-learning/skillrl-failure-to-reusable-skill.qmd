@@ -1,7 +1,7 @@
 ---
 author: Brench
 date: 2026-08-10
-date-modified: 2026-08-11
+date-modified: 2026-12-23
 title: "SkillRL：如何将一次失败变成可复用的 Skill"
 description: "以 ALFWorld 的 Skipping State Changes 为贯穿案例，拆解 SkillRL 如何从失败轨迹提炼候选技能、组织 SkillBank、训练技能使用策略，并区分论文证据、代码实现与生产准入建议。"
 order: 5
@@ -18,7 +18,7 @@ tags:
 
 ![SkillRL 论文标题与作者](../../assets/skillrl-failure-to-reusable-skill/paper-title-authors.png)
 
-一次失败何时算作「学到了东西」？保留完整轨迹还不够。下一次任务不会逐 token 重演，原始日志里还混有重复探索、偶然动作和环境噪声。真正可复用的部分通常更短：错误发生在哪一步，错误判断是什么，应该改成什么动作，以及这条修正规则在哪些条件下成立。
+要让一次失败帮助 Agent 完成下一项任务，需要从轨迹中找出判断出错的步骤，说明当时应采取什么动作，以及这条修正规则何时适用。下一项任务很少逐 token 重演原过程，直接复用日志还会带入重复探索、偶然动作和环境噪声。
 
 [SkillRL](https://arxiv.org/abs/2602.08234) 试图把这段压缩过程接入训练。它先从成功和失败轨迹中蒸馏结构化经验，构造分层 SkillBank；再用 cold-start SFT 教模型如何调用技能；最后在 GRPO 期间分析新失败并更新技能库。本文只读这一条方法链，不扩展成 skill learning 综述。主线案例取自论文 Table 6 的 ALFWorld 失败类型 `Skipping State Changes`：agent 看见目标物体后直接放置，却漏掉了清洗、加热或冷却这类状态前置条件。
 
@@ -122,7 +122,7 @@ $\mathcal S_g$ 是跨任务通用技能，$\mathcal S_k$ 是类别 $k$ 的专用
 
 ![SkillRL 的数据构造循环、RL 循环，以及本文建议的生产准入 Gate](../../assets/skillrl-failure-to-reusable-skill/failure-to-skill-loop-zh.svg)
 
-左栏是数据构造：原始 rollout 先压成 trajectory-local memory，再聚合为 SkillBank，最后只蒸馏带正确动作的成功轨迹。中栏是 RL：SFT 模型在技能上下文中采样完整轨迹，以终局奖励更新策略，低成功率类别再触发失败分析。右栏不是论文功能，而是本文建议的生产准入链；后文单独说明。
+左栏是数据构造：原始 rollout 先压成 trajectory-local memory，再聚合为 SkillBank，最后只蒸馏带正确动作的成功轨迹。中栏是 RL：SFT 模型在技能上下文中采样完整轨迹，以终局奖励更新策略，低成功率类别再触发失败分析。右栏是我建议在生产环境中增加的准入流程；后文单独说明。
 
 这三栏不能合并成一个「自动进化」箭头。数据构造解决训练样本如何形成；RL 解决策略如何利用技能；生产 Gate 解决新技能是否有资格影响线上动作。三个问题的验收标准不同。
 
@@ -193,7 +193,7 @@ $$
 }.
 $$
 
-KL 项锚定 cold-start SFT reference。它的目的不是证明每条技能都正确，而是限制 RL 在追求成功率时把已经学到的技能使用方式迅速冲掉。
+KL 项锚定 cold-start SFT reference。它的作用是让策略在优化成功率时尽量保留 SFT 阶段学到的技能使用方式。每条技能是否正确仍需单独验证。
 
 ## 7. 论文算法与 `8e66726` 代码并不相同
 
@@ -280,7 +280,7 @@ $$
 4. 通过离线验证后只进入小流量 canary，监控成功率、步骤数、token、异常动作和回退次数。
 5. 保留明确回滚点；环境版本变化或长期未命中时，把 skill 标记为 stale，而不是让库只增不减。
 
-这套 Gate 是本文建议，不是 SkillRL 已实现功能。它补的是论文当前没有回答的问题：某条新技能何时可以影响真实用户任务，以及出现负迁移时如何定位和撤销。
+我建议在部署时加入这套 Gate，用来决定新技能何时可以参与真实用户任务，并在出现负迁移时定位和撤销相关更新。SkillRL 论文未给出这些机制的实现。
 
 ## 结论
 

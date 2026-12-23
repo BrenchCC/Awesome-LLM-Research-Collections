@@ -1,7 +1,7 @@
 ---
 author: Brench
 date: 2026-08-05
-date-modified: 2026-08-06
+date-modified: 2026-12-23
 title: "Treating Agents as Algorithms: Engineering Skills, CLIs, and Workflows"
 description: "An engineering reflection on constraining execution variability and making multi-step agent tasks recoverable through responsibility boundaries, progressive disclosure, Gate validation, persistent state, and Workflow orchestration."
 order: 1
@@ -16,7 +16,7 @@ tags:
 
 ![An agent entering a deterministic control channel](../../assets/skill-design-sharing/00-agent-control-channel-hero.png)
 
-The problem I wanted to solve was not “how to write a stronger prompt.” It was a more specific engineering question: how can an agent execute reliably across multi-tool, multi-step tasks that may be interrupted, while keeping context consumption and debugging costs within acceptable limits?
+When designing workflows that span several tools, I ran into a practical problem. How could I keep the agent reliable across multiple steps and interruptions while limiting context use and debugging costs?
 
 The resulting design has three parts. A Skill describes the entry point and behavioral boundaries. A CLI takes over deterministic operations. A Workflow preserves process order and runtime state. The agent still interprets natural language, evaluates options, and composes responses, but it no longer maintains API parameters, step dependencies, or cross-session memory directly.
 
@@ -189,6 +189,8 @@ Adding a Workflow does not require changing `SKILL.md` or the core CLI logic. Af
 
 ### 5.2 Workflows and Skills have isomorphic structures
 
+A Skill describes a capability and a Workflow defines a sequence of steps. Both separate the entry point from detailed instructions and use the CLI to start execution.
+
 | Skill | Workflow |
 | --- | --- |
 | `SKILL.md` describes the capability entry point | `WorkFlow.md` describes the process entry point |
@@ -199,6 +201,8 @@ Adding a Workflow does not require changing `SKILL.md` or the core CLI logic. Af
 This structural similarity makes existing assets easier to migrate. A stable `permission-set-skill` can contribute its step documents to another Skill as a Workflow; a mature Workflow can also become a standalone Skill. Migration is not free: tool names, template paths, Gate fields, and authorization boundaries still need review. The business guidance, however, does not have to be rewritten from scratch.
 
 ### 5.3 Three constraints determine whether a Workflow is reliable
+
+To assess reliability, link each failure to a constraint and check how the Workflow enforces it.
 
 | Constraint | Result when it is not modeled explicitly | Mechanism |
 | --- | --- | --- |
@@ -243,7 +247,7 @@ The agent submits fields through `--advance --gate-data '{...}'`. The CLI perfor
 
 ![Gate validation for incomplete input](../../assets/skill-design-sharing/04-gate-validation-en.svg)
 
-A Gate does not make the agent smarter. It gives “complete” a definition that a program can evaluate. The agent may phrase its questions in different ways, but submitted data must satisfy the same schema.
+A Gate defines completion in terms a program can check. The agent may phrase its questions in different ways, but submitted data must satisfy the same schema.
 
 ### 5.6 Persistent state makes recovery independent of session context
 

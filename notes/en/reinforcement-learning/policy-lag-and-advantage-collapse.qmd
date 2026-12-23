@@ -1,7 +1,7 @@
 ---
 author: Brench
 date: 2026-09-01
-date-modified: 2026-09-01
+date-modified: 2026-12-23
 title: "From Policy Lag to Advantage Collapse: Effective Update Signals in LLM Reinforcement Learning"
 description: "An analysis of ineffective LLM RL updates through rollout policies, PPO clipping, homogeneous GRPO rewards, and interventions across data, sampling, supervision, and optimization."
 order: 1
@@ -16,7 +16,7 @@ tags:
   - Advantage Estimation
 ---
 
-PPO and GRPO are usually classified as on-policy algorithms, yet practical LLM reinforcement learning rarely satisfies the ideal of sampling from the current policy and performing exactly one immediate update. Rollouts are expensive, so one batch is commonly split into mini-batches and reused for several optimization passes. In asynchronous systems, rollout workers can also lag behind the trainer. Training must therefore answer two separate questions: how far the current policy has moved from the data-generating policy, and whether the sampled batch still contains reward differences that can drive learning.
+In an ideal on-policy update, PPO or GRPO would sample from the current policy and update it once immediately. In LLM training, rollouts are expensive, so one batch is commonly split into mini-batches and reused for several optimization passes. In asynchronous systems, rollout workers can also lag behind the trainer. Training must therefore answer two separate questions: how far the current policy has moved from the data-generating policy, and whether the sampled batch still contains reward differences that can drive learning.
 
 These failures require different remedies. PPO clipping addresses the first. When every GRPO response for a prompt receives the same reward, the second failure occurs: the advantage is already zero, leaving the ratio, clipping, and even a wider upper clip with nothing to act on.
 
@@ -178,7 +178,7 @@ The training system can converge on the failure in this order:
 5. Monitor ACR, nonzero advantage rate, clip fraction, KL, entropy, response length, pass@1, and pass@$G$. Together they distinguish learning from policy contraction and zero-gradient compute waste.
 6. Only after these paths are healthy should AVSPO, VeriGate, Sign advantages, or critic baselines be compared, with independent tasks checking generalization and reward hacking.
 
-The governing distinction is simple. PPO clipping can constrain only a policy-gradient signal that already exists. When GRPO rewards contain no within-group difference, the first task is to recover feedback that is both **discriminative and directionally trustworthy**. All-correct data usually belong outside the main training frontier. All-wrong data must be separated into verifier errors, exploration failures, and capabilities that have not yet entered policy support. This routing keeps rollout compute focused on what the current model can actually learn next.
+PPO clipping can constrain only a policy-gradient signal that already exists. When GRPO rewards contain no within-group difference, the first task is to recover feedback that is both **discriminative and directionally trustworthy**. All-correct data usually belong outside the main training frontier. All-wrong data must be separated into verifier errors, exploration failures, and capabilities that have not yet entered policy support. This routing keeps rollout compute focused on what the current model can actually learn next.
 
 ## References
 

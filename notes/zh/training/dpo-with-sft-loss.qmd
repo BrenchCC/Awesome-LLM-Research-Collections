@@ -1,7 +1,7 @@
 ---
 author: Brench
 date: 2026-07-02
-date-modified: 2026-08-22
+date-modified: 2026-12-23
 title: "在 DPO 中保留一条 SFT 梯度：从相对偏好到 chosen likelihood 锚定"
 description: "围绕 DPO Trainer with SFT Loss 的代码路径，分析 chosen-response SFT 如何改变 DPO 梯度、数据与显存边界，以及该假设应如何被实验推翻或保留。"
 order: 1
@@ -17,7 +17,7 @@ tags:
 
 ## 摘要
 
-本文分析 [BrenchCC/DPO_Trainer_with_SFT_Loss](https://github.com/BrenchCC/DPO_Trainer_with_SFT_Loss) 在标准 DPO loss 上叠加 chosen-response SFT loss 的实现。核心问题很具体：DPO 只要求 chosen 与 rejected 的 reference-adjusted margin 增大，并不保证 chosen response 的绝对 log probability 上升；如果 preference 数据中的 chosen 确实值得模仿，那么额外的 response-only NLL 可以提供一条绝对锚定梯度。
+[BrenchCC/DPO_Trainer_with_SFT_Loss](https://github.com/BrenchCC/DPO_Trainer_with_SFT_Loss) 在标准 DPO 损失上加入了针对优选回答的 SFT 损失。DPO 优化的是优选回答与被拒回答经参考模型校正后的分差。即使分差扩大，优选回答本身的对数概率也可能下降。如果优选回答值得模仿，只在回答部分计算的负对数似然（NLL）就能提供直接提高该回答概率的梯度。
 
 这条梯度有合理动机，也有清楚的边界。DPO-Positive、Iterative Reasoning Preference Optimization、Regularized Preference Optimization 与 likelihood displacement 的实验都说明「偏好差值变大」和「chosen likelihood 上升」并非同一件事；但这些工作并没有证明在任意数据上加入 SFT 都会改善生成质量。chosen 若只是「两者中相对较好」而非可靠示范，NLL 会把其中的事实错误、格式偏差和冗长风格一并学进去。
 
@@ -185,7 +185,7 @@ ORPO 使用 SFT loss 加 odds-ratio preference loss，不保留 reference model�
 
 ### 4.3 χPO 提醒我们：SFT 正则不是完备修复
 
-χPO 从 regularization 形式与数据覆盖出发，构造了 DPO+SFT 仍可能失败的例子，并在 TL;DR summarization 上报告 χPO 对训练轮数与 $\beta$ 更稳健。[^chipo] 这不是对 chosen NLL 的否定，而是提醒：likelihood 锚定只处理一部分失效机制，不能替代对 preference coverage、函数逼近和过优化的分析。
+χPO 从 regularization 形式与数据覆盖出发，构造了 DPO+SFT 仍可能失败的例子，并在 TL;DR summarization 上报告 χPO 对训练轮数与 $\beta$ 更稳健。[^chipo] 这一结果说明，chosen NLL 提供的似然约束只能处理一部分失效机制，不能替代对 preference coverage、函数逼近和过优化的分析。
 
 ![χPO 与 DPO 在 TLDR summarization 上随 epoch 的 win rate 与 KL。](../../assets/dpo-with-sft-loss/chipo-figure4-overoptimization.png){fig-alt="χPO 与 DPO 的 win rate 和 KL divergence 随训练 epoch 变化"}
 
@@ -310,6 +310,8 @@ LD-DPO 把这种 length sensitivity 单独建模，并展示了 chosen/rejected 
 
 ## 7. 指标：训练 loss 不能单独证明生成变好
 
+训练指标能说明偏好对的排序和优选回答的拟合情况。判断生成质量是否提高，还要看留出集上的实际回答。
+
 | 指标 | 定义 | 能回答的问题 | 不能回答的问题 |
 | --- | --- | --- | --- |
 | `dpo_loss` | $-\log\sigma(\beta\Delta)$ | pair margin 是否继续被优化 | 生成质量是否提升 |
@@ -325,7 +327,7 @@ LD-DPO 把这种 length sensitivity 单独建模，并展示了 chosen/rejected 
 
 *图 16：一个可信结论至少需要 likelihood 诊断与 held-out generation 同向。实现测试通过只覆盖最左侧的一部分。*
 
-Likelihood displacement 的安全对齐实验进一步说明，只加 SFT 虽然能缓解 refusal rate 下跌，但按 CHES 过滤高风险 preference pairs 的效果更强。数据质量在这里不是泛泛的「也很重要」，而是可能比 loss 修补更有决定性。
+Likelihood displacement 的安全对齐实验进一步说明，只加 SFT 虽然能缓解 refusal rate 下跌，但按 CHES 过滤高风险 preference pairs 的效果更强。在这个实验中，改善数据质量可能比调整损失函数更有效。
 
 ![Likelihood displacement 在 SORRY-Bench 上的 refusal rate 与 CHES 过滤结果。](../../assets/dpo-with-sft-loss/likelihood-displacement-figure3.png){fig-alt="DPO DPO加SFT与CHES过滤数据在安全拒答率上的对比"}
 
@@ -365,7 +367,7 @@ $$
 
 第四，chosen 必须值得模仿。若 pair 只表达「A 比 B 稍好」，chosen 仍可能包含事实错误、冗长格式或安全缺陷。DPO 至少只要求相对排序；加上 NLL 后，chosen 同时成为绝对 token target。
 
-第五，当前仓库尚未给出真实训练曲线、checkpoint 与 generation benchmark。本文引用的论文图用于建立实验问题，不是该项目已经取得相同结果的证明。
+第五，当前仓库尚未提供实际训练曲线、checkpoint 和生成评测结果。引用的论文图说明了哪些现象值得验证，项目能否复现这些结果仍待实验确认。
 
 ## 10. 结论
 

@@ -3,7 +3,7 @@ author: Brench
 title: "From Qwen-VL to Qwen3-VL: Four Generations of Architecture and Training"
 description: "A technical review of how four Qwen-VL generations evolved across vision-language alignment, dynamic resolution, spatiotemporal position encoding, video modeling, and deep visual fusion."
 date: 2026-06-15
-date-modified: 2026-06-15
+date-modified: 2026-12-23
 order: 1
 note_type: paper-reading
 topic: mllms
@@ -15,9 +15,11 @@ tags:
   - Video Understanding
 ---
 
-> **TL;DR:** This note traces the architectural and training changes across four Qwen-VL generations. [Qwen-VL](https://arxiv.org/abs/2308.12966) established a three-stage vision-language alignment pipeline. [Qwen2-VL](https://arxiv.org/abs/2409.12191) introduced dynamic resolution, M-RoPE, and native video input. [Qwen2.5-VL](https://arxiv.org/abs/2502.13923) addressed inference cost, physical-time modeling, and post-training data quality. [Qwen3-VL](https://arxiv.org/abs/2511.21631) moved visual injection deeper into the early LLM layers.
+> **TL;DR:** [Qwen-VL](https://arxiv.org/abs/2308.12966) established a three-stage vision-language alignment pipeline. [Qwen2-VL](https://arxiv.org/abs/2409.12191) introduced dynamic resolution, M-RoPE, and native video input. [Qwen2.5-VL](https://arxiv.org/abs/2502.13923) addressed inference cost, physical-time modeling, and post-training data quality. [Qwen3-VL](https://arxiv.org/abs/2511.21631) injected visual features into early LLM layers.
 
-The Qwen-VL models are useful to study as a series because each generation directly addresses constraints introduced or exposed by the previous one. Qwen-VL first connected visual features to a language model. Qwen2-VL and Qwen2.5-VL then addressed dynamic resolution, video input, position encoding, and compute cost. Qwen3-VL shifted the question toward where and at what granularity visual features should participate in LLM computation.
+From Qwen-VL in 2023 to Qwen3-VL, the location of vision-language fusion became an increasingly important design choice. The initial challenge was to connect visual features to a language model. In Qwen2-VL and Qwen2.5-VL, dynamic resolution and video raised questions about spatial and temporal encoding and compute cost. With Qwen3-VL, designers also had to choose which language model layers should read visual features directly.
+
+Each generation addressed a different set of architectural and training constraints.
 
 | Part | Model | Main topics |
 | :-- | :-- | :-- |
@@ -372,6 +374,8 @@ Qwen2.5-VL represents physical time through time-synchronized MRoPE, which can p
 
 ## 5.1. Technical Progression Across Four Generations
 
+The four generations differ in their visual encoders, position encoding, video processing, and training pipelines.
+
 | Dimension | Qwen-VL (2023) | Qwen2-VL (2024) | Qwen2.5-VL (2025) | Qwen3-VL (2025) |
 | :-- | :-- | :-- | :-- | :-- |
 | **Visual encoder** | ViT + fixed resolution | ViT + native dynamic resolution | ViT + window attention | SigLIP-2 + DeepStack |
@@ -425,5 +429,3 @@ Two questions remain especially important: whether deep visual injection introdu
 - [InternVL](https://arxiv.org/abs/2312.14238)
 
 Su Jianlin's blog [Scientific Spaces](https://spaces.ac.cn/) provides additional derivations and discussions of RoPE, NTK-aware extrapolation, and multimodal position encoding.
-
-*This note is based on personal paper reading and may contain omissions.*

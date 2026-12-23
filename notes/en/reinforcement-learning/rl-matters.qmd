@@ -1,7 +1,7 @@
 ---
 author: Brench
 date: 2026-08-21
-date-modified: 2026-08-24
+date-modified: 2026-12-23
 title: "What RL Actually Changes: Reasoning Patterns, Distillation, and Controllable Post-Training"
 description: "A technical reflection on SFT, RLVR, distillation, and second-stage RL through the existence, selection, transfer, and control of reasoning patterns."
 order: 1
@@ -15,7 +15,7 @@ tags:
   - Reasoning
 ---
 
-A recurring dispute about RL asks whether it teaches a model genuinely new reasoning or merely makes answers already latent in the base model easier to sample. The question stays muddy if “capability” is treated as one indivisible scalar. A more useful decomposition separates four things: whether a reasoning pattern exists, how likely it is to be selected, whether it can be executed reliably, and whether we can control when it appears.
+Higher accuracy after RL can reflect a new reasoning pattern or more frequent use of an existing one. To tell the two apart, check whether the pattern was present before training and how its selection probability changed. Then test whether the model can execute it reliably and whether users can elicit it on demand.
 
 Under this view, SFT, RL, and distillation are not interchangeable training options. SFT primarily places patterns inside the target model's reachable set. RL selects, reinforces, and adapts patterns under the current policy distribution. Distillation transfers valuable patterns that have already been discovered. If the transferred policy does not fit the new model or environment, a second RL stage performs on-policy correction.
 
@@ -44,7 +44,7 @@ P_{\theta}(\mathrm{success}\mid x)
 \pi_{\theta}(r\mid x)\,c_{\theta}(r,x)
 $$
 
-This is an analytical abstraction, not an exact decomposition of Transformer internals. Its value is that it separates two quantities that are often conflated:
+This abstraction helps analyze behavior. It leaves the internal mechanisms of the Transformer unspecified. Its value is that it separates two quantities that are often conflated:
 
 - **Pattern selection probability** $\pi_{\theta}$: whether the model enters a solution family.
 - **Conditional execution success** $c_{\theta}$: whether it completes that family reliably after entering it.
@@ -126,7 +126,7 @@ For project decisions, I would choose by objective rather than method name:
 
 So what does RL actually change? In most conventional RLVR projects, it first changes **which patterns are sampled and how those patterns adapt to the current policy**. With enough duration, diversity, and feedback quality, it may also expand reachable patterns or improve their execution. Distillation transports those discoveries. SFT places weak models where further optimization can begin. Behavioral control needs its own rewards and acceptance criteria.
 
-Separating these responsibilities is more useful than debating whether RL “creates intelligence.” The actionable question is whether the current bottleneck is a missing pattern, a pattern that is rarely selected, a pattern that cannot be completed, or a pattern that cannot be controlled on demand.
+Before choosing a training method, locate the failure. The model may lack the required reasoning pattern or rarely select it. If the pattern does occur, distinguish a failure to finish from a failure to respond to user control.
 
 ## References
 

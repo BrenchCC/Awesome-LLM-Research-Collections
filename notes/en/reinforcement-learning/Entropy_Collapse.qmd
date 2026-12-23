@@ -1,7 +1,7 @@
 ---
 author: Brench
 date: 2026-06-18
-date-modified: 2026-06-19
+date-modified: 2026-12-23
 title: "Entropy Collapse: Policy Entropy Consumption in LLM Reinforcement Learning"
 description: "A note on entropy collapse in LLM reinforcement learning, covering policy entropy, the difference between SFT and RL, DAPO's Clip-Higher strategy, and covariance regularization."
 order: 3
@@ -21,7 +21,7 @@ tags:
 - **Key result**: RL consumes policy entropy rapidly at the beginning of training, and most performance gains also arrive in this early stage. If entropy then keeps decreasing monotonically, the model is more likely to settle into an overly deterministic local optimum.
 :::
 
-In LLM reinforcement learning, entropy collapse refers to the rapid early drop of policy entropy followed by a continued drift toward nearly zero entropy. In practice, the model becomes overly confident: given similar states, it repeatedly selects a small set of high-probability tokens, response diversity shrinks, and the policy becomes easier to trap in a local optimum.
+Entropy collapse occurs when policy entropy drops rapidly early in LLM reinforcement learning and stays near zero. In similar states, the model repeatedly chooses from a few high-probability tokens. Responses become less diverse, and the policy is more likely to get stuck in a local optimum.
 
 The pattern usually appears through two signals:
 
@@ -65,7 +65,7 @@ This objective follows empirical risk minimization: the dataset provides target 
 
 RL has a different dependency. The decoding process of the policy LLM $\theta$ can be viewed as a stochastic policy distribution $\pi(a|s)$, which induces a trajectory distribution $q_\pi(\tau)$. Ideally, training would move toward a hypothetical optimal trajectory distribution $P_{\text{opt}}(\tau)$. Unlike SFT, however, RL cannot sample directly from $P_{\text{opt}}(\tau)$. It can only sample from the current policy's $q_\pi(\tau)$, score those samples, and update the policy from the observed rewards.
 
-This is why entropy collapse is more damaging for RL. Once the current policy generates overly deterministic trajectories, the sampling space narrows quickly. A reward model or verifier can still score the sampled trajectories, but it cannot assign gradients to high-reward solutions that were never sampled. RL optimization does not stop completely; it becomes confined to the small region still covered by the low-entropy policy, and performance can easily plateau.
+This is why entropy collapse is more damaging for RL. Once the current policy generates overly deterministic trajectories, the sampling space narrows quickly. A reward model or verifier can still score the sampled trajectories, but it cannot assign gradients to high-reward solutions that were never sampled. RL updates continue but remain confined to the small region still covered by the low-entropy policy, and performance can easily plateau.
 
 # 3. Methods for Mitigating Entropy Collapse
 
@@ -271,6 +271,6 @@ In the reported curves, KL-Cov produces a more stable entropy trajectory than Cl
 
 # 4. Summary
 
-Entropy collapse is not merely a model becoming confident. It means that the exploration budget in RL is spent too early. SFT can tolerate low-entropy behavior because the supervised labels already provide the optimization direction. RL depends on trajectories sampled from the current policy; once policy entropy collapses, training can only optimize inside a narrow set of trajectories.
+Entropy collapse exhausts the exploration budget too early in RL training. SFT can tolerate low-entropy behavior because the supervised labels already provide the optimization direction. RL depends on trajectories sampled from the current policy; once policy entropy collapses, training can only optimize inside a narrow set of trajectories.
 
-DAPO's Clip-Higher strategy and covariance regularization address the same underlying issue: high-probability, high-advantage tokens should not monopolize early updates too quickly. Clip-Higher uses asymmetric clipping to leave room for low-probability high-advantage tokens. Covariance regularization identifies and constrains high-covariance tokens directly. Their shared goal is not to keep entropy high forever, but to make entropy decay more controlled so that performance gains are not exhausted too early.
+DAPO's Clip-Higher strategy and covariance regularization address the same underlying issue: high-probability, high-advantage tokens should not monopolize early updates too quickly. Clip-Higher uses asymmetric clipping to leave room for low-probability high-advantage tokens. Covariance regularization identifies and constrains high-covariance tokens directly. Both aim to slow entropy decay enough to keep performance from plateauing prematurely.

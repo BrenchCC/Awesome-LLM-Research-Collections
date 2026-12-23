@@ -1,7 +1,7 @@
 ---
 author: Brench
 date: 2026-08-25
-date-modified: 2026-09-01
+date-modified: 2026-12-23
 title: "OPD 的局部信用分配与全局正确性边界：从『蒸馏强化学习』直觉出发"
 description: "从一个『teacher-defined dense reward』的直觉出发，推导 OPD 的 reverse-KL 训练信号，分析错误前缀下的局部一致陷阱，并比较 KAT、BRTS、TrOPD 与 local support matching 的修正边界。"
 order: 1
@@ -15,9 +15,9 @@ tags:
   - Verifier
 ---
 
-我最初对 OPD 的理解很直接：它本质上像一种「蒸馏强化学习」。Student 先生成轨迹，teacher 对每个 token 给出密集反馈，再把 teacher 与 student 的 log-probability ratio 当成隐式 reward。与只有最终分数的 RL 相比，这种训练把 credit assignment 从整条序列拆到了 token；与 SFT 相比，它似乎还能告诉 student 哪一步走偏了。
+我起初把 OPD 理解为一种蒸馏式强化学习。Student 先生成轨迹，teacher 对每个 token 给出密集反馈，再把 teacher 与 student 的 log-probability ratio 当成隐式 reward。与只有最终分数的 RL 相比，这种训练把 credit assignment 从整条序列拆到了 token；与 SFT 相比，它似乎还能告诉 student 哪一步走偏了。
 
-这个直觉抓住了 OPD 最有价值的工程特征，但也混进了两处容易误导实现的假设。标准 OPD 不是 student 和 teacher 各自 rollout 一条轨迹后逐 token 对齐；只有 student rollout，teacher 在同一条 student prefix 上做 teacher-forcing。teacher 也不是 PPO/RLHF 里用于限制策略漂移的 reference model，而是 student 要逼近的 target policy。
+实现标准 OPD 时要区分两个角色。只有 student 采样轨迹，teacher 通过 teacher forcing 在相同的 student 前缀上评分，因而无需对齐两条独立生成的轨迹。teacher 给出 student 要逼近的目标策略。作为对照，PPO/RLHF 中的参考模型用来限制策略漂移。
 
 更重要的修正出现在我继续追问「错误分支之后怎么办」时。Teacher 给出的条件概率只能回答：**既然已经处于当前 prefix，下一 token 哪些更合理？** 它没有直接回答：**当前 prefix 所代表的推理状态在全局上是否正确？** 这条边界解释了 OPD 为什么能准确抓住部分 forking token，也解释了错误轨迹后半段为什么可能重新出现低 KL。
 
@@ -56,7 +56,7 @@ $R$ 决定任务方向，$\pi_{\mathrm{ref}}$ 主要约束策略不要偏离初�
 
 也就是说，teacher 不需要替这道题重新「做一遍」。它被放到 student 已经走到的位置，然后回答「从这里继续，我会怎样分配下一 token 的概率」。
 
-这一步也给出一个很实用的实现自检：同一位置的两组 logits 必须对应完全相同的 prompt、student prefix、attention mask 与 token 边界。只要 teacher 读取的是自己生成的前缀，或者两边因为 chat template、特殊 token、截断位置不同而错开，计算出来的 KL 就不再表示「同一状态下的策略差异」。它可能仍然产生一个数，甚至 loss 也能下降，但监督对象已经悄悄改变。对 OPD 而言，prefix 对齐不是数据清洗细节，而是目标函数成立的前提。
+这一步也给出一个很实用的实现自检：同一位置的两组 logits 必须对应完全相同的 prompt、student prefix、attention mask 与 token 边界。只要 teacher 读取的是自己生成的前缀，或者两边因为 chat template、特殊 token、截断位置不同而错开，计算出来的 KL 就不再表示「同一状态下的策略差异」。它可能仍然产生一个数，甚至 loss 也能下降，但监督对象已经悄悄改变。对 OPD 而言，前缀对齐是目标函数成立的前提。
 
 ![标准 OPD 只有 student rollout；teacher 在相同 student prefix 上提供 next-token distribution。图由本文依据 Thinking Machines OPD recipe 整理。](../../assets/opd-local-credit-global-correctness/opd-reverse-kl-training-flow.svg){#fig-opd-reverse-kl-training-flow-zh fig-align="center" width="92%"}
 
@@ -175,7 +175,7 @@ Outcome RL 的状态也来自 student，但一条长轨迹往往先得到 sequen
 
 可以把这个过程理解成一次条件化后的「反事实续写」。假设题目要求解一个方程，student 本应得到 $x=3$，却在移项时写成 $x=-3$。分叉处 teacher 可能把负号视为低概率动作；可一旦 prefix 已明确声明 $x=-3$，后续写出「因此 $x^2=9$」在这个局部上下文里完全成立。Teacher-forcing 要求 teacher 尊重已经给定的文本条件，它不会自动删除负号并从正确分支重算。于是训练信号最强的位置可能只集中在分叉附近，后面的每一步即使服务于错误结论，也不必持续产生高 KL。
 
-这不是 teacher「没看懂题」，而是两个问题被混在了一起：语言模型条件分布评估的是给定历史后的合理续写，轨迹判定器评估的是这段历史是否仍满足原问题的约束。前者可以在错误世界里保持一致，后者需要回看题目、检查不变量，甚至执行外部计算。OPD 的局部信用分配在这里仍然有价值——它至少可能把强纠偏集中到真正改变分支的动作上——但不能据此推断后缀中的低 KL 已经为整条路径背书。
+判断 teacher 的反馈时，要区分两个问题。语言模型条件分布评估的是给定历史后的合理续写，轨迹判定器评估的是这段历史是否仍满足原问题的约束。前者可以在错误世界里保持一致，后者需要回看题目、检查不变量，甚至执行外部计算。OPD 的局部信用分配在这里仍然有价值——它至少可能把强纠偏集中到真正改变分支的动作上——但不能据此推断后缀中的低 KL 已经为整条路径背书。
 
 Thinking Machines 的可视化正好呈现了这种模式：把推理引向错误分支的 forking token 受到明显惩罚，最终答案虽然错误，却因为对完整错误前缀而言高度可预测，没有得到同样强的惩罚。
 
@@ -312,7 +312,7 @@ $$
 
 可信 token 继续使用 sampled-token RKL；outlier token 不再盲目沿用同一信号，而是使用 teacher top-$K$ 上的 FKL 近似。论文也比较了 clipping 与 masking，但完整 TrOPD 选择保留 outlier 中仍可能有用的 teacher support，而不是全部丢弃。
 
-它还增加 teacher-prefix guidance：轨迹前半段由 teacher prefix 提供，student 从该 prefix 继续生成，并在 teacher 段使用 FKL。最大 teacher-prefix 长度随训练按 cosine schedule 逐步退火到 0，所以训练末期恢复为完全 on-policy generation。这不是把 standard OPD 偷换成永久 off-policy SFT，而是用逐渐撤除的支架把 student 引回 teacher 能可靠监督的区域。
+它还增加 teacher-prefix guidance：轨迹前半段由 teacher prefix 提供，student 从该 prefix 继续生成，并在 teacher 段使用 FKL。最大 teacher-prefix 长度随训练按 cosine schedule 逐步退火到 0，所以训练末期恢复为完全 on-policy generation。这种引导会逐步撤除，让训练回到 on-policy，并把 student 引回 teacher 能可靠监督的区域。
 
 ### 6.4 Teacher top-$K$ local support matching：别让一个 sampled token 代表整个分布
 
@@ -396,7 +396,7 @@ Teacher 与 verifier 的冲突尤其值得保留为显式事件。Teacher 高概
 
 这不是说每个 OPD 系统都必须配一个 verifier。Teacher 与 student 足够接近、任务又主要关心行为模仿时，纯 OPD 可能已经够用。边界只在于：不要从「teacher 在错误 prefix 下也能给出合理续写」推出「teacher 已经验证了这个 prefix」。当二者被区分开，KAT 的截断、BRTS 的 teacher-context support、TrOPD 的 trust region 与 local support matching 的 estimator 修正就能各自回到正确位置。
 
-我接下来最想验证的不是再叠一个 loss，而是画出同一批 rollout 的 KL、state verifier 与最终 outcome 三条时间序列。若 forking token 附近三者一致、agreement suffix 中只有 KL 保持低位，这个 mental model 才算得到一条可以复核的实验链。
+我接下来想画出同一批 rollout 的 KL、state verifier 与最终 outcome 三条时间序列。若 forking token 附近三者一致、agreement suffix 中只有 KL 保持低位，就有了可以复核的实验依据来检验这一解释。
 
 ## 参考文献
 

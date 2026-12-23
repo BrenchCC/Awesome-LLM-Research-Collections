@@ -1,7 +1,7 @@
 ---
 author: Brench
 date: 2026-09-12
-date-modified: 2026-09-12
+date-modified: 2026-12-23
 title: "The DINO Series: Architecture, Training, and Task Adaptation"
 description: "A practical account of DINO, DINOv2, and DINOv3: self-distillation, local features, training steps, and losses, with a DINOv2 + SimCLR retrieval case study."
 order: 1
@@ -18,7 +18,7 @@ tags:
 
 ## 1. What the DINO series learns
 
-The DINO series maps images to transferable visual features. During training, different views of the same image provide the learning signal. At inference, a backbone can support a classifier, image retrieval, or a larger segmentation or depth-estimation system. **Self-supervision describes the source of the pretraining signal; it does not mean every downstream task needs no labels.**
+DINO learns transferable visual features through self-supervised pretraining on different views of the same image. Its backbone can supply features for classification and image retrieval as well as segmentation and depth estimation. Whether a downstream task requires labels depends on how it is trained and evaluated.
 
 The progression is straightforward. DINO matches image-level predictions across views. DINOv2 trains both image and patch representations while scaling data and training. DINOv3 scales further and addresses the degradation of local features during prolonged training. Understanding each generation requires looking at architecture, objectives, and data together, rather than comparing parameter counts alone.[^dino][^dinov2][^dinov3]
 
@@ -664,7 +664,7 @@ Cross-entropy is the computation, not the full learning problem. DINO's class ax
 
 ### 10.4 Does masking make iBOT equivalent to MAE?
 
-iBOT targets teacher-generated latent distributions; typical MAE reconstructs pixels. Their targets, teacher involvement, and computation paths differ. Masked inputs do not make their objectives interchangeable.
+Both iBOT and MAE mask parts of the input. iBOT predicts a latent distribution from a teacher, while a typical MAE reconstructs pixels. Their reliance on a teacher and their computation paths differ, so swapping targets would change the training procedure.
 
 ### 10.5 Is CLS better or worse than patches?
 

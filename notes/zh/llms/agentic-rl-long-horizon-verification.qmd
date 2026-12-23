@@ -1,7 +1,7 @@
 ---
 author: Brench
 date: 2026-07-06
-date-modified: 2026-07-06
+date-modified: 2026-12-23
 title: "长轨迹、可学习价值与动态验证：Agentic RL 的训练约束正在变化"
 description: "结合 GLM-5.2、Qwen、GenAC、OPID 与两项相关研究，分析长时域智能体如何重塑轨迹采样、信用分配、奖励验证和稠密监督。"
 order: 1
@@ -17,7 +17,7 @@ tags:
 
 ## 摘要
 
-短答案上的 RLVR 把问题压缩得很干净：同一个 prompt 采样若干回答，终局 verifier 给分，再用组内相对优势更新策略。进入代码仓库、终端和多智能体任务后，这套抽象开始松动。一次 rollout 可能持续数小时，历史会被 compaction 切成长度不一的子轨迹，奖励依旧稀疏，验证器却暴露在持续的优化压力下。模型能力越强，找到 verifier 漏洞的概率反而越高。
+在短答案任务中，RLVR 通常针对同一个 prompt 采样若干回答，终局 verifier 给分，再用组内相对优势更新策略。在代码仓库、终端和多智能体任务中，一次 rollout 可能持续数小时，历史会被 compaction 切成长度不一的子轨迹，奖励依旧稀疏，策略却在持续针对验证器的评分标准优化。模型能力越强，找到 verifier 漏洞的概率反而越高。
 
 GLM-5.2、Qwen 的 *The Verification Horizon*、GenAC 和 OPID 从不同位置处理了同一个问题：Agentic RL 已经不是换一个 policy loss 就能概括的训练范式。真正决定训练质量的是四个耦合系统：如何生成并保存轨迹，如何把终局结果归因到中间决策，如何确认奖励仍代表用户意图，以及如何从昂贵 rollout 中提取比单个标量更多的监督。[GLM-5.2 的技术博客](https://huggingface.co/blog/zai-org/glm-52-blog)和三篇论文给出的方案并不统一，但它们共同指向一条变化：**训练瓶颈正从「获得可验证答案」转向「维持可信的长时域学习信号」。**[^glm][^verification][^genac][^opid]
 
@@ -40,7 +40,7 @@ GLM-5.2、Qwen 的 *The Verification Horizon*、GenAC 和 OPID 从不同位置�
 
 ### slime 处理的不是单一 trainer
 
-GLM-5.2 使用 [slime](https://github.com/THUDM/slime) 连接训练、推理、rollout 和任务组织。官方材料列出的运行形态包括 white-box rollout、black-box rollout、compact trajectory 与 sub-agent workflow；后训练还用并行 on-policy distillation 将十多个专家模型整合到最终策略中。这里更值得关注的不是框架功能列表，而是它确认了一个工程事实：长时域 RL 的最小数据单元已经从「prompt-response 对」变成带环境状态、工具事件和压缩边界的执行轨迹。[^glm][^slime]
+GLM-5.2 使用 [slime](https://github.com/THUDM/slime) 连接训练、推理、rollout 和任务组织。官方材料列出的运行形态包括 white-box rollout、black-box rollout、compact trajectory 与 sub-agent workflow；后训练还用并行 on-policy distillation 将十多个专家模型整合到最终策略中。在这套框架中，长时域 RL 的最小数据单元已经从「prompt-response 对」变成带环境状态、工具事件和压缩边界的执行轨迹。[^glm][^slime]
 
 ![GLM-5.2 官方长时域任务评测。该图只能说明模型在这些评测设置下的报告结果，不能单独归因于 PPO、上下文长度或 anti-hack。](../../assets/agentic-rl-long-horizon-verification/glm-long-horizon-evaluation.png){fig-alt="GLM-5.2 在 FrontierSWE、PostTrainBench 和 SWE-Marathon 上的官方长时域评测结果"}
 
@@ -109,7 +109,7 @@ GLM-5.2 的 anti-hack 模块先用规则做高召回筛查，再由 LLM 判断�
 
 Qwen 沿用 SWE-Universe 流水线，从真实 GitHub pull request 中构造修复任务和测试补丁，在 Docker 环境中通过统一脚本给出二值结果。可执行并不代表可信。任务说明可能遗漏 PR 讨论中的隐含约束，测试也可能验证说明未要求的行为。
 
-Agentic Quality Judge 会主动读取仓库、执行命令并检查测试，分别判断 instruction 是否清楚、unit test 是否与 instruction 对齐。加入 few-shot 示例或 ground-truth patch 后，裁判的准确率与召回率更高。清洗结果揭示了一个容易被忽略的问题：大量零解决率任务不是「太难」，而是说明含糊或测试错位。继续为这些样本购买 rollout，只会扩大错误奖励的预算。
+Agentic Quality Judge 会主动读取仓库、执行命令并检查测试，分别判断 instruction 是否清楚、unit test 是否与 instruction 对齐。加入 few-shot 示例或 ground-truth patch 后，裁判的准确率与召回率更高。清洗发现，许多解决率为零的任务存在说明含糊或测试错位的问题，单凭零解决率很难判断任务难度。继续为这些样本购买 rollout，只会扩大错误奖励的预算。
 
 ![SWE 任务质量过滤保留了较大数据规模，并改善了训练曲线。零解决率样本中低质量任务占比尤其高。](../../assets/agentic-rl-long-horizon-verification/qwen-task-quality.png){fig-alt="SWE 任务质量、数据规模和使用质量过滤前后的强化学习曲线"}
 
@@ -127,7 +127,7 @@ Agentic Quality Judge 会主动读取仓库、执行命令并检查测试，分�
 
 ![静态视觉和混合裁判的训练分数上升时，测试分数没有同步改善，输出长度持续增加；交互式裁判保持长度稳定并提高测试分数。](../../assets/agentic-rl-long-horizon-verification/qwen-frontend-rl.png){fig-alt="视觉、混合和交互式裁判下的前端测试分数、训练分数与响应长度曲线"}
 
-曲线里的信号很明确：visual judge 和 screenshots-plus-code judge 的训练分数上升，但测试分数停滞或下降，输出长度持续增加。模型学到的是给静态裁判堆 CSS 和 JavaScript。Interactive Judge 的生成长度基本稳定，测试分数随训练提高。这里不是「LLM judge 一定不可靠」，而是观察面决定了它能奖励什么；只有源码和截图时，动态行为根本不在奖励函数的可观测范围内。
+曲线里的信号很明确：visual judge 和 screenshots-plus-code judge 的训练分数上升，但测试分数停滞或下降，输出长度持续增加。模型学到的是给静态裁判堆 CSS 和 JavaScript。Interactive Judge 的生成长度基本稳定，测试分数随训练提高。LLM 裁判能奖励哪些行为，取决于它能观察到什么；只有源码和截图时，动态行为根本不在奖励函数的可观测范围内。
 
 ### 真实用户：负反馈不能简单删掉
 
@@ -139,7 +139,7 @@ Agentic Quality Judge 会主动读取仓库、执行命令并检查测试，分�
 
 ![SFT、RW-SFT 与 Span-KTO 在五项代码能力评测上的对比。Span-KTO 在论文报告的所有任务上取得最高结果。](../../assets/agentic-rl-long-horizon-verification/qwen-span-kto-results.png){fig-alt="SFT、重加权 SFT 和 Span-KTO 在五项代码评测上的结果"}
 
-这部分最有价值的不是把用户当成一个更强 reward model，而是承认反馈发生在过程中的不同位置。对话级标签太粗，token 级情绪推断又容易过拟合；span 恰好对应一次需求处理的行为单元。
+用户反馈可能针对执行过程中的不同步骤。对话级标签太粗，token 级情绪推断又容易过拟合；span 恰好对应一次需求处理的行为单元。
 
 ### 超长任务：evaluator agent 也需要自己的工程约束
 
@@ -249,7 +249,7 @@ SpecBench 的 held-out tests 仍是有限代理，小 gap 不能证明软件完�
 
 长时域 Agentic RL 暴露了短答案训练中不明显的三类约束：轨迹会被系统运行时改写，终局奖励难以分配到中间决策，固定 verifier 会在优化压力下逐渐失真。GLM-5.2 用 compaction-aware PPO 和在线 anti-hack 处理前两层；Qwen 把 verifier 扩成任务质量、行为监控、真实用户反馈与动态 evaluator 的组合；GenAC 尝试让 value model 通过生成式推理获得更强表达；OPID 则从 on-policy 轨迹中提炼技能，把 outcome reward 补成 token-level supervision。
 
-这些方案没有消除训练约束，只是把约束显式化了。接下来更有信息量的问题不是「GRPO 还是 PPO」，而是：当前任务的有效 horizon 有多长，compaction 丢掉了哪些状态，critic 在策略变化后是否仍然校准，verifier 的隐藏测试覆盖了什么，以及监控器面对未知策略时还能保持多少召回率。回答这些问题，才知道 policy loss 正在优化哪一种能力。
+判断 policy loss 在优化哪种能力，需要先弄清 GRPO 或 PPO 所用的训练信号。任务的有效时程有多长？压缩上下文时丢失了哪些状态？策略变化后，critic 的估计是否仍然校准？还要检查 verifier 的隐藏测试覆盖哪些行为，并测量监控器面对新策略时的召回率。
 
 [^glm]: Z.AI, [*GLM-5.2: Built for Long-Horizon Tasks*](https://huggingface.co/blog/zai-org/glm-52-blog), 2026.
 [^slime]: THUDM, [*slime: An LLM Post-Training Framework for RL Scaling*](https://github.com/THUDM/slime).

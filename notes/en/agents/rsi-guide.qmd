@@ -1,7 +1,7 @@
 ---
 author: Brench
 date: 2026-09-14
-date-modified: 2026-09-14
+date-modified: 2026-12-23
 title: "A Comprehensive Guide to RSI (Self-Evolution, Self-Evolving Agents)"
 description: "A taxonomy of Recursive Self-Improvement (RSI) across improvement targets, evolution structures, update roles, timing, and feedback."
 order: 1
@@ -17,11 +17,11 @@ tags:
 
 # A Comprehensive Guide to RSI (Self-Evolution, Self-Evolving Agents)
 
-RSI (Recursive Self-Improvement) has recently attracted considerable attention. Closely related terms include self-evolution, Self-Evolving, and Self-Improving.
+To compare recursive self-improvement (RSI) with approaches described as self-evolving or self-improving, start with what the system retains after one iteration.
 
-The field is still developing rapidly and has yet to converge on a single technical paradigm. Existing work differs widely in both what it improves and how: some methods update model parameters, some accumulate context or memory, some evolve Skills, and others directly modify tools, control flows, or Harness code. RSI is therefore difficult to describe through any single method or technical path.
+Some methods update model parameters, accumulate context or memory, or revise Skills. Others modify tools, control flow, and Harness code directly. These approaches have yet to converge on a single technical framework.
 
-Drawing on the [Awesome RSI repository](https://github.com/Prism-Shadow/awesome-rsi) ([website](https://prism-shadow.github.io/awesome-rsi/)), this article organizes existing RSI work from a taxonomic perspective. We compare the connections and differences among self-evolving systems across several dimensions. By the end, you should have a clearer understanding of RSI and a framework for analyzing it: when you encounter a new self-evolving system, you will be able to quickly identify how it relates to and differs from existing work.
+Drawing on the [Awesome RSI repository](https://github.com/Prism-Shadow/awesome-rsi) ([website](https://prism-shadow.github.io/awesome-rsi/)), we can compare systems by asking four questions. What does the agent update? Do successive versions form a chain, a tree, or a graph? Who performs the update? When does it happen?
 
 ![An RSI taxonomy](../../assets/rsi-guide/codex-rsi-taxonomy-overview-gpt-en.png)
 
@@ -29,7 +29,7 @@ Drawing on the [Awesome RSI repository](https://github.com/Prism-Shadow/awesome-
 
 ## 1 What Exactly Is RSI?
 
-This article defines RSI as follows: after interacting with an environment, an Agent uses task trajectories and feedback to modify its own state through an update mechanism, and the updated state then participates in later tasks to improve future performance.
+The working definition of RSI here emphasizes persistence across tasks. After interacting with an environment, an agent uses task trajectories and feedback to update its state. It carries that state into later tasks with the aim of improving future performance.
 
 ![The basic RSI loop](../../assets/rsi-guide/codex-rsi-loop-en.png)
 

@@ -1,7 +1,7 @@
 ---
 author: Brench
 date: 2026-09-24
-date-modified: 2026-09-25
+date-modified: 2026-12-23
 title: "How Reasoning Effort Is Trained: Conditioning, Budget Rewards, and Inference Control"
 description: "Use public evidence from gpt-oss, BudgetThinker, s1, and Qwen3 to explain how conditional training, reward design, and runtime controls produce reasoning effort settings."
 order: 1
@@ -15,9 +15,9 @@ tags:
   - Test-Time Scaling
 ---
 
-A model can implement `low / medium / high` reasoning effort through a conditional policy with shared weights. After receiving an effort or budget signal, it changes its solution strategy, verification behavior, and stopping decisions. Training determines whether that condition is useful; the inference service determines how the budget is enforced. Understanding the mechanism requires examining the input protocol, training objective, and decoding process together.
+A single set of weights can support `low / medium / high` reasoning effort. A learned conditional policy uses the effort or budget signal to adjust how the model solves a problem, verifies its answer, and decides when to stop. To assess whether a setting works, trace how the input protocol conveys it, how training rewards a response to it, and how the inference service enforces the budget during decoding.
 
-This note separates published facts, mathematical abstractions, and a teaching design. gpt-oss supplies evidence about the effort interface and its behavior; BudgetThinker exposes a training method for budget control; s1 demonstrates inference interventions; Qwen3 describes the fusion of reasoning and direct responses. Together they explain a design space, without reconstructing the training recipe of a closed product.
+Public sources document different parts of the process. gpt-oss supplies evidence about the effort interface and its behavior. BudgetThinker exposes a training method for budget control. s1 demonstrates inference interventions. Qwen3 describes the fusion of reasoning and direct responses. The mathematical abstractions and worked examples illustrate these choices. The sources leave the training recipe of any particular closed product undetermined.
 
 ## 1. What reasoning effort controls
 
@@ -262,6 +262,8 @@ Adaptive stopping can be represented by $p_\theta(\mathrm{stop}\mid h_t,e,B)$, t
 
 ### 6.3 Separating control effects from training gains
 
+Switching effort levels on the same model tests controllability. Attributing gains to training also requires isolating the effects of training stage, progress cues, and forced truncation.
+
 | Evaluation question | Controls or strata | Metrics |
 |---|---|---|
 | Does the model use the effort condition? | Same checkpoint and problems across effort levels, stratified by difficulty | pass@1, median and P90 reasoning length, paired length differences |
@@ -273,6 +275,8 @@ Adaptive stopping can be represented by $p_\theta(\mathrm{stop}\mid h_t,e,B)$, t
 Evaluate unseen problems and intermediate budgets first, followed by very tight and generous budgets. Reporting only training settings misses generalization. Plot actual consumption, rather than treating the requested budget as computation already spent. A short high-effort answer to an easy problem is reasonable. High-effort regressions on individual problems also belong in the evaluation.
 
 ## 7. Checking common explanations
+
+Claims about effort settings involve three kinds of evidence. An interface exposes controls, experiments reveal behavior, and product routing requires separate verification.
 
 | Common claim | More precise interpretation |
 |---|---|

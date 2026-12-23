@@ -1,7 +1,7 @@
 ---
 author: Brench
 date: 2026-08-01
-date-modified: 2026-08-22
+date-modified: 2026-12-23
 title: "Kimi K3：架构、训练与百万 Token Agentic RL 技术解读"
 description: "用直白的方式解释 Kimi K3 的 KDA、Block AttnRes、LatentMoE、1M 上下文与九策略强化学习，并区分论文结论和外部实测。"
 order: 1
@@ -21,7 +21,7 @@ tags:
 
 ## 摘要与核心判断
 
-Kimi K3 最醒目的数字是 2.8T 总参数、104.2B 激活参数和 1M token 上下文。论文的重点在四条信息通路。KDA 把很长的历史压进一个持续更新的记忆状态；Gated MLA 定期直接检索历史 token；Block AttnRes 让当前层选择前面哪些层的信息；Stable LatentMoE 先压缩特征，再交给 896 个专家处理。MoonViT-V2 还让图片、视频和文本从预训练开始就进入同一个模型。目标很明确：模型要能训练、能部署，也要能处理更长的输入和更复杂的工具调用轨迹。
+Kimi K3 有 2.8T 总参数，每次激活 104.2B，支持 1M token 上下文。模型通过四条路径传递信息。KDA 把很长的历史压进一个持续更新的记忆状态。Gated MLA 定期直接检索历史 token。Block AttnRes 让当前层选择前面哪些层的信息。Stable LatentMoE 先压缩特征，再交给 896 个专家处理。MoonViT-V2 还让图片、视频和文本从预训练开始就进入同一个模型。这些设计旨在保证模型能训练和部署，让模型能处理更长的输入和更复杂的工具调用轨迹。
 
 先把全文反复出现的术语说清楚：
 
@@ -69,7 +69,7 @@ K3 有 93 层，隐藏维度仍是 7168。其中 69 层使用 KDA，24 层使用
 
 Figure 2 最容易误读的地方，是把四条信息通路画在了同一张图里。黑线表示当前模块内的顺序计算与普通残差路径；右侧酒红色长线表示跨深度保留的 embedding 和前面块输出。圆圈中的 $w$ 是当前模块学习的伪查询，红色 $\alpha$ 是它对这些深度来源算出的 Softmax 权重。图左下 KDA 内部的 $\alpha$ 则是沿 token 序列更新状态时的逐通道保留率，虽然符号相同，含义和归一化方式完全不同。
 
-右侧的 `3×` 和 `1×` 也不是把整个 93 层网络只画成四层，而是在描述一个重复单元：连续三次执行“KDA + Stable LatentMoE”，再执行一次“Gated MLA + Stable LatentMoE”。69 层 KDA 与 24 层 Gated MLA 可以精确还原为：
+右侧的 `3×` 和 `1×` 表示 93 层网络中的一个重复单元。连续三次执行“KDA + Stable LatentMoE”，再执行一次“Gated MLA + Stable LatentMoE”。69 层 KDA 与 24 层 Gated MLA 可以精确还原为：
 
 $$
 23\times
@@ -300,7 +300,7 @@ $$
 h_l=\sum_{i=0}^{l-1}\alpha_{i\to l}v_i.
 $$
 
-这不是沿 token 序列做注意力，而是沿网络深度做注意力。查询向量由每一层自己学习，不直接依赖当前 token；键和值来自同一个 token 在不同层的表示，因此不同 token 得到的深度权重仍可能不同。完整版本 Full AttnRes 要保存所有前层输出。训练时还要做激活重计算和流水线并行，保存与传输这些状态的成本会随层数增加。
+AttnRes 在同一个 token 的不同网络层之间计算注意力。查询向量由每一层自己学习，不直接依赖当前 token；键和值来自同一个 token 在不同层的表示，因此不同 token 得到的深度权重仍可能不同。完整版本 Full AttnRes 要保存所有前层输出。训练时还要做激活重计算和流水线并行，保存与传输这些状态的成本会随层数增加。
 
 ![Attention Residuals 原论文 Figure 1：标准残差、Full AttnRes 与 Block AttnRes。](../../assets/kimi-k3-open-frontier-intelligence/attention-residuals-figure-1.png){fig-alt="Attention Residuals Figure 1，比较标准残差、对所有前层做注意力的 Full AttnRes 和按块汇总的 Block AttnRes"}
 

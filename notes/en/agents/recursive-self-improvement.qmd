@@ -1,7 +1,7 @@
 ---
 author: Brench
 date: 2026-08-21
-date-modified: 2026-08-22
+date-modified: 2026-12-23
 title: "Recursive Self-Improvement: From Artifacts and Harnesses to Model–Scaffold Co-evolution"
 description: "A two-axis review of 2026 recursive self-improvement work, with an auditable standard for admitting self-generated updates."
 order: 1
@@ -14,7 +14,7 @@ tags:
   - model-harness-coevolution
 ---
 
-The terms *self-evolving*, *self-improving*, and *recursive self-improvement* are often used for very different systems. A response can improve after reflection; a deployed agent can write a new skill; a model can train on its own samples; or an AI system can participate in developing a successor. Each involves self-directed change, but the technical burden and evidentiary standard are not remotely the same.
+Revising a response after reflection and saving a skill after deployment both go by the name of self-improvement. The same label can describe training on a model’s own samples or using AI to develop a successor. To distinguish *self-evolving*, *self-improving*, and *recursive self-improvement*, examine what changes and what evidence supports the improvement.
 
 This note uses a stricter test. Artifacts, harnesses, and models can all enter self-improvement loops. The loop approaches RSI in the strong sense only when updates persist, transfer beyond the search tasks, and improve the system's ability to make later improvements. A higher benchmark score, by itself, does not establish that claim.
 
@@ -147,7 +147,7 @@ RHI decomposes the system into Agent Design and Agent Workflow, with Contract an
 
 ## Ai2's counter-evidence: evolution may lose under equal budgets
 
-[Rethinking the Evaluation of Harness Evolution for Agents](https://arxiv.org/abs/2607.12227) compares harness evolution with equal-budget parallel sampling, sequential refinement, and harness scaling, and separates search tasks from held-out evaluation tasks. On Terminal‑Bench 2.1, Harness Evolution scores 67.4, below the initial harness at 68.2; Parallel Sampling reaches 72.3. The conclusion is not that harnesses should remain fixed. It is that current automatic evolution methods do not consistently beat simple test-time scaling and show limited transfer.
+[Rethinking the Evaluation of Harness Evolution for Agents](https://arxiv.org/abs/2607.12227) compares harness evolution with equal-budget parallel sampling, sequential refinement, and harness scaling, and separates search tasks from held-out evaluation tasks. On Terminal‑Bench 2.1, Harness Evolution scores 67.4, below the initial harness at 68.2; Parallel Sampling reaches 72.3. The paper finds that current automatic evolution methods do not consistently beat simple test-time scaling and show limited transfer.
 
 ![Budget-matched Terminal‑Bench 2.1 results. Source: Ai2 paper v1.](../../assets/recursive-self-improvement/harness-evolution-budget-baselines.png){width="42%" fig-align="center"}
 
@@ -173,7 +173,7 @@ Weco AI's AIDE² uses a bilevel loop. An outer AIDEhuman proposes source changes
 
 # Model updates and model–harness co-evolution
 
-Model updates are slower, more expensive, and harder to roll back than harness edits. The more credible current route does not permit arbitrary weight rewriting. A controlled harness produces trajectories, verifiers select experience, and SFT, preference learning, or RL updates the model.
+Model updates are slower, more expensive, and harder to roll back than harness edits. In the better-supported approach, a controlled harness produces trajectories, verifiers select experience, and SFT, preference learning, or RL updates the model.
 
 ## SIA: a Feedback-Agent chooses which lever to move
 
@@ -229,7 +229,7 @@ When deciding whether a system approaches strict RSI, I look first at how failed
 
 The final test concerns improvement in the rate of improvement. Let $J_k$ be held-out utility at round $k$ under a fixed budget. Showing only $J_{k+1} \gt J_k$ establishes ordinary improvement. Stronger RSI evidence would show, across task families and repeated rounds, that the cost of obtaining the same gain falls or the gain per unit budget rises, without widening safety or quality regressions.
 
-My reading of the public evidence in 2026 is that artifact optimization is already useful, persistent harness updates have become runnable systems, and HSI's editable Evolver plus HELIX's verified data production move one level closer to recursion. Multi-round model–harness co-evolution, cross-generation transfer, and independent replication remain scarce. The most valuable near-term infrastructure is therefore not a louder RSI label. It is the machinery that makes every self-change attributable, reproducible, rejectable, and reversible. Without it, a faster loop merely accumulates mistakes faster.
+My reading of the public evidence in 2026 is that artifact optimization is already useful, persistent harness updates have become runnable systems, and HSI's editable Evolver plus HELIX's verified data production move one level closer to recursion. Multi-round model–harness co-evolution, cross-generation transfer, and independent replication remain scarce. I would prioritize infrastructure that lets teams trace and reproduce each change, reject faulty updates, and roll back deployed changes. Without it, a faster loop merely accumulates mistakes faster.
 
 # Primary sources
 

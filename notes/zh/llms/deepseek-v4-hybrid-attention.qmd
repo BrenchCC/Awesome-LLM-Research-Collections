@@ -1,7 +1,7 @@
 ---
 author: Brench
 date: 2026-09-18
-date-modified: 2026-09-18
+date-modified: 2026-12-23
 title: "DeepSeek-V4 混合注意力：从压缩记忆到百万上下文"
 description: "围绕 CSA、Lightning Indexer 与 HCA，推导 DeepSeek-V4 的混合注意力、mHC 残差路径，并结合固定版本官方推理代码解释张量形状与调用链。"
 order: 1
@@ -46,7 +46,7 @@ tags:
 
 ## 摘要与核心判断
 
-DeepSeek-V4 处理长上下文的关键，不是把同一种稀疏注意力复制到所有层，而是让三种记忆粒度协作：SWA 保存最近 128 个未压缩 token；CSA 把历史压到四分之一，再由低成本 Indexer 选择少量条目；HCA 把历史压到一百二十八分之一，对全部摘要执行稠密注意力。局部原文、可检索历史与全局摘要因此同时存在。
+DeepSeek-V4 用三种粒度保存上下文。SWA 保存最近 128 个未压缩 token。CSA 把历史压到四分之一，再由低成本 Indexer 选择少量条目。HCA 把历史压到一百二十八分之一，对全部摘要执行稠密注意力。局部原文、可检索历史与全局摘要因此同时存在。
 
 这套设计有一个清楚的计算边界。CSA 的 Indexer 仍要扫描 $n/4$ 个压缩键，但它使用 128 维、64 个头的低精度路径；昂贵的核心 Attention 只读取 Top-k 历史与 128 个局部 KV。HCA 不做检索，却只面对 $n/128$ 个摘要。所谓“百万 token 注意力”，实际依靠的是不同精度、不同压缩率和不同访问方式的分层工作集。
 
@@ -169,7 +169,7 @@ $$
 [1,2,1,2,4,2,1,3]
 $$
 
-这个 channel 更偏向第五个位置；另一个 channel 会得到另一组八维权重。CSA 不是用一套 token 权重压缩整个向量，而是让每个 channel 从八个位置中提取不同信息。
+这个通道给第五个位置的权重更高。CSA 为每个通道分别计算一组八维权重，因此各通道可以从相同的八个位置提取不同信息。
 
 ![CSA 的八位置重叠压缩与 Lightning Indexer。结构化重绘。](../../assets/deepseek-v4-hybrid-attention/csa-overlap-indexer-zh.svg){fig-alt="前一块 b 分支和当前块 a 分支形成八位置感受野，每个 channel 独立归一化后生成压缩条目，再由 Indexer 选 Top-k" width="96%"}
 

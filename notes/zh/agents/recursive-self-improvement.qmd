@@ -1,7 +1,7 @@
 ---
 author: Brench
 date: 2026-08-21
-date-modified: 2026-08-22
+date-modified: 2026-12-23
 title: "递归自我改进：从产出物、Harness 到模型—脚手架共进化"
 description: "用优化对象与闭环程度两个维度重审 2026 年递归自我改进进展，并给出一套可审计的证据准入标准。"
 order: 1
@@ -14,7 +14,7 @@ tags:
   - model-harness-coevolution
 ---
 
-「self-evolving」「self-improving」和「recursive self-improvement」经常被混用。一次回答经过反思后变好，部署后的 Agent 自动写入一条 skill，模型用自己生成的数据继续训练，甚至 AI 系统参与下一代模型研发，这些过程都含有「自己改自己」的成分，却对应完全不同的技术难度和证据强度。
+反思后修改一次回答、部署后写入一条 skill，都常被称为自我改进。模型用自己生成的数据继续训练，或由 AI 系统参与下一代模型研发，也会用到类似说法。区分 self-evolving、self-improving 和 recursive self-improvement，需要看系统改动了什么，以及用什么证据验证改动。
 
 本文采用一个更严格的判断：Artifact、Harness 和 Model 都可以进入自我改进循环；只有更新能够持久化、跨任务泛化，并进一步提升系统的「改进能力本身」，才接近递归自我改进的严格含义。一次 benchmark 上涨不能单独完成这项证明。
 
@@ -147,7 +147,7 @@ RHI 将结构拆成 Agent Design 与 Agent Workflow，后者又含 contract 和 
 
 ## Ai2 的反证：预算对等后，进化未必占优
 
-[Rethinking the Evaluation of Harness Evolution for Agents](https://arxiv.org/abs/2607.12227)要求把 harness evolution 与同预算的 parallel sampling、sequential refinement 和 harness scaling 比较，并把搜索任务与 held-out 评测任务分开。在 Terminal‑Bench 2.1 的实验中，Harness Evolution 得分 67.4，低于初始 harness 的 68.2；Parallel Sampling 为 72.3。论文的结论不是「Harness 不值得改」，而是当前自动进化方法没有稳定胜过简单 test-time scaling，迁移也有限。
+[Rethinking the Evaluation of Harness Evolution for Agents](https://arxiv.org/abs/2607.12227)要求把 harness evolution 与同预算的 parallel sampling、sequential refinement 和 harness scaling 比较，并把搜索任务与 held-out 评测任务分开。在 Terminal‑Bench 2.1 的实验中，Harness Evolution 得分 67.4，低于初始 harness 的 68.2；Parallel Sampling 为 72.3。论文发现，当前自动进化方法没有稳定胜过简单 test-time scaling，迁移也有限。
 
 ![Terminal‑Bench 2.1 的预算对等结果。来源：Ai2 论文 v1。](../../assets/recursive-self-improvement/harness-evolution-budget-baselines.png){width="42%" fig-align="center"}
 
@@ -173,7 +173,7 @@ Weco AI 的 AIDE² 用一个双层循环回应上述问题。外层 AIDEhuman �
 
 # Model 与模型—Harness 共进化
 
-模型参数更新比 Harness 更新更慢、更贵，也更难回滚。当前较可信的路线不是让模型直接任意改写权重，而是由受控 Harness 产生轨迹、验证器筛选经验，再通过 SFT、preference learning 或 RL 更新模型。
+模型参数更新比 Harness 更新更慢、更贵，也更难回滚。目前证据较充分的做法是由受控 Harness 产生轨迹、验证器筛选经验，再通过 SFT、preference learning 或 RL 更新模型。
 
 ## SIA：由 Feedback-Agent 选择更新哪个旋钮
 
@@ -229,7 +229,7 @@ Weco AI 的 AIDE² 用一个双层循环回应上述问题。外层 AIDEhuman �
 
 最终还要测「改进速度的改进」。设第 $k$ 轮在固定预算下的 held-out 效用为 $J_k$，只证明 $J_{k+1} \gt J_k$ 仍是普通改进；更强的 RSI 证据需要显示，在多个任务族和多轮重复中，达到同等增益所需的成本下降，或单位预算增益持续上升，同时没有扩大安全与质量回归。
 
-我对 2026 年公开证据的判断是：Artifact 自优化已经实用；Harness 持久更新开始出现可运行系统；改进 Evolver 的 HSI 和生产验证数据的 HELIX 向递归性迈近了一层。模型—Harness 多轮共进化、跨代泛化和独立复现仍然稀缺。现在最值得建设的不是更响亮的 RSI 标签，而是能让每次自修改被定位、复现、拒绝和回滚的基础设施。没有这层，循环越快，错误也只会积累得越快。
+我对 2026 年公开证据的判断是：Artifact 自优化已经实用；Harness 持久更新开始出现可运行系统；改进 Evolver 的 HSI 和生产验证数据的 HELIX 向递归性迈近了一层。模型—Harness 多轮共进化、跨代泛化和独立复现仍然稀缺。我会优先建设能追溯和复现每次修改、拒绝有问题的更新并回滚已生效改动的基础设施。缺少这些机制，循环越快，错误也只会积累得越快。
 
 # 主要来源
 

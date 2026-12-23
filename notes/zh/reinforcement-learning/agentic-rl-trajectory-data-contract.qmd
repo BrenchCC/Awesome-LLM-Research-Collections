@@ -1,7 +1,7 @@
 ---
 author: Brench
 date: 2026-08-26
-date-modified: 2026-08-26
+date-modified: 2026-12-23
 title: "Agentic RL 的轨迹数据契约：从 Harness 到可训练样本"
 description: "从模型调用、上下文重建到 rollout 分组与信用分配，说明 Agentic RL 如何保留可审计的 token 级训练数据。"
 order: 1
@@ -15,9 +15,9 @@ tags:
   - Credit Assignment
 ---
 
-Agentic RL 最容易被简化成「让 Agent 跑任务，再根据结果做 RL」。这个描述遗漏了训练中最脆弱的一层：训练器更新的不是对话记录，也不是终局 reward，而是特定策略在特定 token 前缀下采样出的动作。只要 harness 在下一轮改变了上下文，或采样服务与训练器对 token 化的理解不一致，表面上完整的轨迹就不能直接构成可靠样本。
+Agentic RL 训练器根据采样动作更新策略。要复现每个动作的采样条件，除了对话记录和终局奖励，还需要知道当时使用的策略和确切的 token 前缀。如果 harness 在下一轮改变了上下文，或采样服务与训练器对 token 化的理解不一致，表面上完整的轨迹就不能直接构成可靠样本。
 
-本文沿一条数据链展开：harness 维护状态，协议适配器组织请求，推理服务生成真实 token；完成的调用被聚合为 rollout，随后才经历评分、奖励变换、信用分配和样本打包。重点不是规定唯一的训练框架，而是标出每个系统都应明确保存的边界。
+本文沿一条数据链展开：harness 维护状态，协议适配器组织请求，推理服务生成真实 token；完成的调用被聚合为 rollout，随后才经历评分、奖励变换、信用分配和样本打包。沿这条路径可以确定不同训练框架都需要记录的边界。
 
 ![双语版 Agentic RL 轨迹数据契约：上半部分是一次调用从 harness state 到下一状态的路径，下半部分是完整 rollout 从分组、原始评分到训练样本的路径。](../../assets/agentic-rl-trajectory-data-contract/trajectory-data-contract.svg){width="95%" fig-align="center" fig-alt="双语版 Agentic RL 轨迹数据契约：推理运行时链与训练数据链由精确的 token 级模型调用相连。"}
 
@@ -48,7 +48,7 @@ $$
 
 ## 2. 多轮 rollout 通常不满足 token 前缀关系
 
-把 session 以 append-only 方式存盘，不意味着每一轮输入都在上一轮输入后直接追加。摘要压缩、分支恢复、工具输出截断、动态 system prompt 和协议转换都会改写下一轮的有效上下文。
+即使会话日志只追加新记录，下一轮模型实际读到的上下文仍可能改变。摘要压缩、分支恢复和工具输出截断会改变历史内容，动态系统提示词和协议转换也会改变模型输入。
 
 Pi 的 compaction 文档给出一个具体实现：旧消息被总结，后续调用使用 summary 与保留消息重建上下文。它说明 compaction 如何改变模型可见的历史，但不代表所有 harness 都采用同一策略。[^pi]
 
