@@ -391,6 +391,13 @@ def convert_qmd_body(
             source_path = source_path,
             source_key_by_path = source_key_by_path
         )
+        # 资料浏览器只在站点运行。 / The archive viewer runs on Pages.
+        if target.startswith("#evidence/"):
+            page = note.relative_path.with_suffix(".html").as_posix()
+            target = (
+                "https://brenchcc.github.io/Awesome-LLM-Research-Collections/"
+                f"notes/{note.language}/{page}{target}"
+            )
         return f"[{label}]({target})"
 
     body = link_pattern.sub(replace_link, body)
@@ -561,7 +568,7 @@ def note_page_key(note):
     Parameters:
         note: Note metadata record.
     """
-    relative = note.relative_path.with_suffix("").as_posix()
+    relative = note.relative_path.parent.as_posix()
     return f"notes/{note.language}/page/{relative}"
 
 

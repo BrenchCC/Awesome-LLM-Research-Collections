@@ -223,9 +223,11 @@ def scan_notes(config):
         return notes
 
     for path in sorted(config.notes_dir.rglob("*.qmd")):
-        if path.name == "index.qmd":
+        if path == config.index_path:
             continue
         relative_path = path.relative_to(config.notes_dir)
+        if len(relative_path.parts) != 3 or path.name != "index.qmd":
+            raise ValueError(f"Expected <topic>/<slug>/index.qmd: {path}")
         metadata = parse_front_matter(path)
         notes.append(
             Note(

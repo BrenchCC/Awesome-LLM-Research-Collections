@@ -79,7 +79,7 @@ def records():
     for a, b in zip(pairs["en"], pairs["zh"]):
         refs, body = zip(*(sections(n.source_path) for n in (a, b)))
         yield {
-            "id": "note:" + a.relative_path.stem,
+            "id": "note:" + a.relative_path.parent.name,
             "type": "note",
             "title": [a.title, b.title],
             "description": [a.description, b.description],

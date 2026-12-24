@@ -2,3 +2,79 @@
 @import url("assets/css/components.css");
 @import url("assets/css/search.css");
 @import url("assets/css/motion.css");
+
+/* In-note evidence browser / 笔记资料库 */
+.evidence {
+  scroll-margin-top: 6rem;
+  margin-block: 1rem;
+  --rule: #d7e2e4;
+  --ink: #145e60;
+}
+.evidence:not(:empty) {
+  border: 1px solid var(--rule);
+  border-radius: .85rem;
+  padding: .8rem;
+  background: #f6f9f9;
+}
+.evidence-controls, .evidence-summary {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  flex-wrap: wrap;
+  font-size: .85rem;
+}
+.evidence-controls > * {
+  flex: 1 1 7rem;
+  min-width: 0;
+  border: 1px solid var(--rule);
+  background: white;
+  border-radius: .45rem;
+  padding: .45rem;
+}
+.evidence-controls input { flex-basis: 100%; }
+.evidence-summary { padding-block: .45rem; }
+.evidence-summary > :first-child { flex: 1; overflow-wrap: anywhere; color: var(--ink); }
+.evidence-layout {
+  display: grid;
+  grid-template-columns: 32% minmax(0,1fr);
+  border: 1px solid var(--rule);
+  background: white;
+  border-radius: .6rem;
+  overflow: hidden;
+}
+.evidence-list, .evidence-reader {
+  height: clamp(24rem, 62vh, 46rem);
+  overflow: auto;
+  font-size: .88rem;
+  overflow-wrap: anywhere;
+}
+.evidence-list { border-right: 1px solid var(--rule); }
+.evidence-list a {
+  display: block;
+  padding: .65rem;
+  border-bottom: 1px solid var(--rule);
+  color: #243a45;
+  text-decoration: none;
+}
+.evidence-list small { display: block; color: var(--ink); }
+.evidence-list a:hover, .evidence-list a[aria-current] {
+  background: #e0f3ef;
+  box-shadow: inset 3px 0 var(--ink);
+}
+.evidence-reader { padding: 0 .85rem .85rem; }
+.evidence-reader .evidence-summary {
+  position: sticky;
+  top: 0;
+  background: white;
+  border-bottom: 1px solid var(--rule);
+}
+.evidence-reader h4 { margin-block: 1rem .6rem; font-size: 1.05rem; }
+.evidence-reader pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: .7rem; }
+.evidence-reader table { font-size: .8rem; min-width: 100%; }
+.evidence-reader :is(td,th) { min-width: 5rem; border: 1px solid var(--rule); padding: .35rem; }
+@media (max-width: 680px) {
+  .evidence-layout { display: block; }
+  .evidence-reader .evidence-summary small { flex-basis: 100%; }
+  .evidence-list { height: 8rem; border-bottom: 1px solid var(--rule); }
+  .evidence-reader { height: 48vh; }
+}

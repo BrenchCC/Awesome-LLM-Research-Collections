@@ -9,7 +9,7 @@ Use the matching project skill in your client's skills directory. The links belo
 | Requested result | Editable source and skill |
 | --- | --- |
 | Add, correct or classify papers | Both README catalogs, `repo-readme-paper-curator`. See [entries](docs/curation/papers.md) and [classification](docs/curation/taxonomy.md). |
-| Write, translate or revise a research note | Paired `notes/{en,zh}/<topic>/<slug>.qmd`, `repo-notes-site-curator`. See [notes](docs/curation/notes.md). |
+| Write, translate or migrate notes, revise prose or curate evidence archives | Paired `notes/{en,zh}/<topic>/<slug>/index.qmd`, `repo-notes-site-curator`. See [notes](docs/curation/notes.md). |
 | Convert or correct a TeX lecture | `repo-tex-lecture-note-curator` for fidelity, then the same note rules. [Downloads](docs/curation/downloads.md) require an explicit request. |
 | Add or update a blog recommendation | `data/blog_shares.json`, `repo-blog-share-curator`. See [blog records](docs/curation/blogs.md). |
 | Recommend an existing note on XHS | `repo-note-xhs-recommender`. Return [Chinese copy](docs/curation/xhs.md) only. No edits, images, build or publication. |

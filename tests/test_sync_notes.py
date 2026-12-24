@@ -21,8 +21,8 @@ def build_note(title, created, modified):
     """
     return Note(
         language = "en",
-        source_path = Path(f"notes/en/agents/{title}.qmd"),
-        relative_path = Path(f"agents/{title}.qmd"),
+        source_path = Path(f"notes/en/agents/{title}/index.qmd"),
+        relative_path = Path(f"agents/{title}/index.qmd"),
         title = title,
         date = created,
         date_modified = modified,
@@ -84,6 +84,8 @@ class NoteDateTests(unittest.TestCase):
         card = render_note_card(note, config)
         readme_entry = render_readme_note(note, paired_note, config)
 
+        self.assertIn('href="agents/sample/index.html"', card)
+        self.assertIn("notes/en/agents/sample/index.qmd", readme_entry)
         self.assertIn("Created 2026-07-29", card)
         self.assertIn("Updated 2026-08-15", card)
         self.assertIn(

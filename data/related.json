@@ -1,7 +1,9 @@
 {
   "blog:qwen3-8-max": [
     "2bbe872f5f3019771694",
-    []
+    [
+      "note:qwen3dot8-rsi-oh-my-cli"
+    ]
   ],
   "blog:when-ai-builds-itself": [
     "b866c2ce01150b64defd",
@@ -21,7 +23,8 @@
       "note:rl-matters",
       "paper:2308.12966",
       "paper:2609.25270",
-      "paper:2502.13923"
+      "paper:2502.13923",
+      "paper:2601.06487"
     ]
   ],
   "note:Entropy_Collapse": [
@@ -101,7 +104,7 @@
     ]
   ],
   "note:agentic-rl-trajectory-data-contract": [
-    "fca480641ad8711a3df4",
+    "ce03bbf041e5cf111d7a",
     [
       "note:agentic-rl-long-horizon-verification",
       "paper:2609.02786",
@@ -306,6 +309,17 @@
       "paper:2506.11066"
     ]
   ],
+  "note:qwen3dot8-rsi-oh-my-cli": [
+    "b7469f923a7cb02a406c",
+    [
+      "blog:qwen3-8-max",
+      "note:rsi-guide",
+      "note:recursive-self-improvement",
+      "note:skill-design-sharing",
+      "note:self-evolving-coding-agents",
+      "note:cold-start-agent-evaluation-dataset"
+    ]
+  ],
   "note:reasoning-effort-training": [
     "a1c523138f4aabdc2b48",
     [
@@ -325,7 +339,7 @@
       "paper:2610.18813",
       "note:self-evolving-coding-agents",
       "paper:2609.11873",
-      "paper:2609.02786"
+      "note:qwen3dot8-rsi-oh-my-cli"
     ]
   ],
   "note:rl-matters": [
@@ -345,9 +359,9 @@
       "note:self-evolving-coding-agents",
       "note:recursive-self-improvement",
       "paper:2608.03392",
+      "note:qwen3dot8-rsi-oh-my-cli",
       "paper:2610.18813",
-      "note:agent-experience-learning",
-      "paper:2611.18856"
+      "note:agent-experience-learning"
     ]
   ],
   "note:scientific-agent-evaluation": [
@@ -437,8 +451,8 @@
       "paper:2308.12966",
       "paper:2511.21631",
       "paper:2409.12191",
-      "paper:2502.13923",
-      "paper:2611.26107"
+      "paper:2611.26107",
+      "paper:2502.13923"
     ]
   ],
   "paper:2305.18290": [
@@ -1205,8 +1219,8 @@
       "paper:2610.34073",
       "paper:2508.01832",
       "paper:2610.01415",
-      "paper:2607.10350",
       "paper:2608.20202",
+      "paper:2607.10350",
       "paper:2608.07169"
     ]
   ],
@@ -2273,8 +2287,8 @@
     [
       "paper:2606.09821",
       "paper:2612.27713",
-      "paper:2405.16436",
       "paper:2603.04918",
+      "paper:2405.16436",
       "paper:1707.06347",
       "paper:2609.15987"
     ]
@@ -2682,7 +2696,7 @@
       "note:reasoning-effort-training",
       "paper:2604.10072",
       "note:PPO-DPO-GRPO",
-      "paper:2507.19457"
+      "paper:2507.18071"
     ]
   ],
   "paper:2611.14320": [

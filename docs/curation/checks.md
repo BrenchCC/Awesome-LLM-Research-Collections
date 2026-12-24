@@ -23,6 +23,7 @@ python scripts/sync_blog_shares.py
 python scripts/check_note_attachments.py
 python scripts/build_search.py
 node tests/search.mjs
+node tests/evidence.mjs
 quarto render --no-execute
 ```
 

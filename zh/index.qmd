@@ -18,7 +18,7 @@ toc: false
   <nav class="chips" id="popular" aria-label="搜索"></nav>
   <div class="stat-strip">
     <div><strong>248</strong><span>论文</span></div>
-    <div><strong>35</strong><span>笔记</span></div>
+    <div><strong>36</strong><span>笔记</span></div>
     <div><strong>2</strong><span>博客分享</span></div>
     <div><strong>2026.12</strong><span>最新论文</span></div>
   </div>
@@ -45,7 +45,7 @@ toc: false
   <h2>笔记</h2>
   <p>围绕论文阅读和工程实践沉淀的技术笔记与研究分享。</p>
   <div class="collection-metrics">
-    <span><strong>35</strong>笔记</span>
+    <span><strong>36</strong>笔记</span>
     <span><strong>8</strong>主题</span>
   </div>
   <span class="collection-action">进入索引</span>

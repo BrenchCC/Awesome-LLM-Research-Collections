@@ -152,6 +152,11 @@ class LocalConversionTests(unittest.TestCase):
         self.assertGreater(statistics["paper_counts"]["zh"], 0)
         self.assertGreater(statistics["note_counts"]["zh"], 0)
         self.assertGreater(statistics["blog_count"], 0)
+        for language in ("en", "zh"):
+            slug = "agents/qwen3dot8-rsi-oh-my-cli"
+            page = specs[f"notes/{language}/page/{slug}"]
+            self.assertIn(f"notes/{language}/{slug}/index.html#evidence/README.md", page.body)
+            self.assertNotIn("](#evidence/", page.body)
         self.assertEqual(specs["home"].title, HOME_TITLE)
         self.assertGreater(len(specs), 1)
 
@@ -204,7 +209,7 @@ class LocalConversionTests(unittest.TestCase):
             note = Note(
                 language = "en",
                 source_path = source_path,
-                relative_path = Path("topic/source.qmd"),
+                relative_path = Path("topic/source/index.qmd"),
                 title = "Source",
                 date = "2026-08-13",
                 date_modified = "2026-08-15",
@@ -281,7 +286,7 @@ class LocalConversionTests(unittest.TestCase):
             note = Note(
                 language = "zh",
                 source_path = source_path,
-                relative_path = Path("topic/source.qmd"),
+                relative_path = Path("topic/source/index.qmd"),
                 title = "Source",
                 date = "2026-08-13",
                 date_modified = "2026-08-15",
@@ -338,7 +343,7 @@ class LocalConversionTests(unittest.TestCase):
             note = Note(
                 language = "en",
                 source_path = source_path,
-                relative_path = Path("topic/source.qmd"),
+                relative_path = Path("topic/source/index.qmd"),
                 title = "Source",
                 date = "2026-08-13",
                 date_modified = "2026-08-15",
@@ -418,7 +423,7 @@ class LocalConversionTests(unittest.TestCase):
             note = Note(
                 language = "en",
                 source_path = source_path,
-                relative_path = Path("topic/source.qmd"),
+                relative_path = Path("topic/source/index.qmd"),
                 title = "Source",
                 date = "2026-08-27",
                 date_modified = "2026-08-27",
@@ -556,7 +561,7 @@ class LocalConversionTests(unittest.TestCase):
                     Note(
                         language = language,
                         source_path = source_path,
-                        relative_path = Path("topic/source.qmd"),
+                        relative_path = Path("topic/source/index.qmd"),
                         title = "Source",
                         date = "2026-08-27",
                         date_modified = "2026-08-27",

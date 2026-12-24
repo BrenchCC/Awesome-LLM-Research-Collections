@@ -9,9 +9,9 @@ toc: false
   <p class="eyebrow">研究笔记</p>
   <p class="category-summary">围绕 LLM 研究与工程实践整理的双语论文解读和技术思考。</p>
   <div class="stat-strip compact-strip">
-    <div><strong>35</strong><span>笔记</span></div>
+    <div><strong>36</strong><span>笔记</span></div>
     <div><strong>8</strong><span>主题</span></div>
-    <div><strong>2026-09-24</strong><span>最近创建</span></div>
+    <div><strong>2026-12-25</strong><span>最近创建</span></div>
   </div>
   <nav class="section-nav" aria-label="浏览">
     <a href="#论文解读">论文解读</a>
@@ -25,8 +25,8 @@ toc: false
     <h2>论文解读</h2>
   </div>
   <div class="category-grid">
-<a class="category-card" href="llms/deepseek-v4-hybrid-attention.html">
-  <span class="category-count">创建 2026-09-18 · 更新 2026-12-23</span>
+<a class="category-card" href="llms/deepseek-v4-hybrid-attention/index.html">
+  <span class="category-count">创建 2026-09-18 · 更新 2026-12-25</span>
   <h3>DeepSeek-V4 混合注意力：从压缩记忆到百万上下文</h3>
   <p>围绕 CSA、Lightning Indexer 与 HCA，推导 DeepSeek-V4 的混合注意力、mHC 残差路径，并结合固定版本官方推理代码解释张量形状与调用链。</p>
   <div class="note-tags">
@@ -42,8 +42,8 @@ toc: false
     <span>论文解读</span>
   </div>
 </a>
-<a class="category-card" href="vision/dino-series.html">
-  <span class="category-count">创建 2026-09-12 · 更新 2026-12-23</span>
+<a class="category-card" href="vision/dino-series/index.html">
+  <span class="category-count">创建 2026-09-12 · 更新 2026-12-25</span>
   <h3>DINO 系列：架构、训练原理与任务适配</h3>
   <p>沿 DINO、DINOv2、DINOv3 解释自蒸馏、局部表征、训练步骤与损失设计，并结合 DINOv2 + SimCLR 项目讨论图像检索和领域适配。</p>
   <div class="note-tags">
@@ -58,8 +58,8 @@ toc: false
     <span>论文解读</span>
   </div>
 </a>
-<a class="category-card" href="agents/self-evolving-coding-agents.html">
-  <span class="category-count">创建 2026-08-17 · 更新 2026-12-23</span>
+<a class="category-card" href="agents/self-evolving-coding-agents/index.html">
+  <span class="category-count">创建 2026-08-17 · 更新 2026-12-25</span>
   <h3>Self-Evolving Coding Agents：分类体系、反馈闭环与可信演化</h3>
   <p>基于演化对象、演化时机与软件证据三条主线，梳理自进化编码智能体如何更新框架、记忆、技能工具、模型与协作结构，并讨论可信演化所需的验证、版本化和回滚机制。</p>
   <div class="note-tags">
@@ -75,8 +75,8 @@ toc: false
     <span>论文解读</span>
   </div>
 </a>
-<a class="category-card" href="reinforcement-learning/skillrl-failure-to-reusable-skill.html">
-  <span class="category-count">创建 2026-08-10 · 更新 2026-12-23</span>
+<a class="category-card" href="reinforcement-learning/skillrl-failure-to-reusable-skill/index.html">
+  <span class="category-count">创建 2026-08-10 · 更新 2026-12-25</span>
   <h3>SkillRL：如何将一次失败变成可复用的 Skill</h3>
   <p>以 ALFWorld 的 Skipping State Changes 为贯穿案例，拆解 SkillRL 如何从失败轨迹提炼候选技能、组织 SkillBank、训练技能使用策略，并区分论文证据、代码实现与生产准入建议。</p>
   <div class="note-tags">
@@ -92,8 +92,8 @@ toc: false
     <span>论文解读</span>
   </div>
 </a>
-<a class="category-card" href="attention/kimi-linear-kda.html">
-  <span class="category-count">创建 2026-08-03 · 更新 2026-12-23</span>
+<a class="category-card" href="attention/kimi-linear-kda/index.html">
+  <span class="category-count">创建 2026-08-03 · 更新 2026-12-25</span>
   <h3>Kimi Linear 与 KDA：从通道级遗忘到硬件高效的线性注意力</h3>
   <p>从递推公式、WY/UT 并行算法、3:1 KDA/MLA 混合结构与公开实现出发，复核 Kimi Linear 的效果、效率和边界。</p>
   <div class="note-tags">
@@ -108,8 +108,8 @@ toc: false
     <span>论文解读</span>
   </div>
 </a>
-<a class="category-card" href="llms/kimi-k3-open-frontier-intelligence.html">
-  <span class="category-count">创建 2026-08-01 · 更新 2026-12-23</span>
+<a class="category-card" href="llms/kimi-k3-open-frontier-intelligence/index.html">
+  <span class="category-count">创建 2026-08-01 · 更新 2026-12-25</span>
   <h3>Kimi K3：架构、训练与百万 Token Agentic RL 技术解读</h3>
   <p>用直白的方式解释 Kimi K3 的 KDA、Block AttnRes、LatentMoE、1M 上下文与九策略强化学习，并区分论文结论和外部实测。</p>
   <div class="note-tags">
@@ -124,8 +124,8 @@ toc: false
     <span>论文解读</span>
   </div>
 </a>
-<a class="category-card" href="agents/data-agents-levels.html">
-  <span class="category-count">创建 2026-07-29 · 更新 2026-12-23</span>
+<a class="category-card" href="agents/data-agents-levels/index.html">
+  <span class="category-count">创建 2026-07-29 · 更新 2026-12-25</span>
   <h3>数据智能体：自治等级、研究现状与开放问题</h3>
   <p>基于 L0–L5 自治分级和数据生命周期视角，梳理数据智能体从响应式助手、程序执行器到受监督编排器的能力边界，并分析责任、治理与评测缺口。</p>
   <div class="note-tags">
@@ -140,8 +140,8 @@ toc: false
     <span>论文解读</span>
   </div>
 </a>
-<a class="category-card" href="llms/from-qwen-to-qwen3-6.html">
-  <span class="category-count">创建 2026-07-28 · 更新 2026-12-23</span>
+<a class="category-card" href="llms/from-qwen-to-qwen3-6/index.html">
+  <span class="category-count">创建 2026-07-28 · 更新 2026-12-25</span>
   <h3>从 Qwen 到 Qwen3.6：七代模型的架构与训练演进</h3>
   <p>沿七代 Qwen 主线梳理注意力、MoE、数据、后训练、原生多模态与 Agent 环境的演进，并解释 Qwen3-Next 为何是架构桥梁而非独立一代。</p>
   <div class="note-tags">
@@ -156,8 +156,8 @@ toc: false
     <span>论文解读</span>
   </div>
 </a>
-<a class="category-card" href="reinforcement-learning/SAPO.html">
-  <span class="category-count">创建 2026-06-30 · 更新 2026-12-23</span>
+<a class="category-card" href="reinforcement-learning/SAPO/index.html">
+  <span class="category-count">创建 2026-06-30 · 更新 2026-12-25</span>
   <h3>SAPO：用连续软门控替代策略比率的硬截断</h3>
   <p>从代理目标、梯度权重、非对称温度与 Qwen3-VL 实验出发，分析 SAPO 如何在 token 级保留有效梯度，并在小步更新条件下近似序列级软信任域。</p>
   <div class="note-tags">
@@ -173,8 +173,8 @@ toc: false
     <span>论文解读</span>
   </div>
 </a>
-<a class="category-card" href="reinforcement-learning/Entropy_Collapse.html">
-  <span class="category-count">创建 2026-06-18 · 更新 2026-12-23</span>
+<a class="category-card" href="reinforcement-learning/Entropy_Collapse/index.html">
+  <span class="category-count">创建 2026-06-18 · 更新 2026-12-25</span>
   <h3>Entropy Collapse：大模型 RL 训练中的策略熵消耗机制</h3>
   <p>从策略熵、SFT 与 RL 的优化差异、DAPO 的 Clip-Higher，以及协方差正则化角度理解大模型 RL 训练中的 Entropy Collapse。</p>
   <div class="note-tags">
@@ -189,8 +189,8 @@ toc: false
     <span>论文解读</span>
   </div>
 </a>
-<a class="category-card" href="mllms/From-Qwen-VL-to-Qwen3-VL.html">
-  <span class="category-count">创建 2026-06-15 · 更新 2026-12-23</span>
+<a class="category-card" href="mllms/From-Qwen-VL-to-Qwen3-VL/index.html">
+  <span class="category-count">创建 2026-06-15 · 更新 2026-12-25</span>
   <h3>从 Qwen-VL 到 Qwen3-VL：四代模型的架构与训练演进</h3>
   <p>梳理 Qwen-VL 四代模型在视觉语言对齐、动态分辨率、时空位置编码、视频建模与深层视觉融合上的技术演进。</p>
   <div class="note-tags">
@@ -205,8 +205,8 @@ toc: false
     <span>论文解读</span>
   </div>
 </a>
-<a class="category-card" href="reinforcement-learning/CapRL.html">
-  <span class="category-count">创建 2026-06-15 · 更新 2026-12-23</span>
+<a class="category-card" href="reinforcement-learning/CapRL/index.html">
+  <span class="category-count">创建 2026-06-15 · 更新 2026-12-25</span>
   <h3>CapRL：用强化学习激发视觉语言模型的描述能力</h3>
   <p>CapRL 用 vision-free LLM 的 MCQ 答题准确率评价 caption，将主观的描述质量评分改造成可验证奖励，并据此训练图像描述模型。</p>
   <div class="note-tags">
@@ -230,8 +230,23 @@ toc: false
     <h2>技术思考</h2>
   </div>
   <div class="category-grid">
-<a class="category-card" href="reinforcement-learning/reasoning-effort-training.html">
-  <span class="category-count">创建 2026-09-24 · 更新 2026-12-23</span>
+<a class="category-card" href="agents/qwen3dot8-rsi-oh-my-cli/index.html">
+  <span class="category-count">创建 2026-12-25 · 更新 2026-12-25</span>
+  <h3>Qwen3.8-Max 如何持续开发 oh-my-cli？从 16 天的开发记录看 Agent 自我改进</h3>
+  <p>沿着任务、提交、测试与协调器指令，复盘错误关闭、调度变化与重复交付，辨别哪些改进有公开证据。</p>
+  <div class="note-tags">
+    <span class="note-tag">RSI</span>
+    <span class="note-tag">Agent Harness</span>
+    <span class="note-tag">Coding Agents</span>
+    <span class="note-tag">Qwen3.8-Max</span>
+  </div>
+  <div class="category-foot">
+    <span>AGENTS</span>
+    <span>技术思考</span>
+  </div>
+</a>
+<a class="category-card" href="reinforcement-learning/reasoning-effort-training/index.html">
+  <span class="category-count">创建 2026-09-24 · 更新 2026-12-25</span>
   <h3>大模型的思考档位：条件训练、预算奖励与推理时控制</h3>
   <p>从 gpt-oss、BudgetThinker、s1 与 Qwen3 的公开证据，解释思考档位如何通过条件训练、奖励设计和运行时控制形成。</p>
   <div class="note-tags">
@@ -246,8 +261,8 @@ toc: false
     <span>技术思考</span>
   </div>
 </a>
-<a class="category-card" href="agents/jev-system-one-decision-model.html">
-  <span class="category-count">创建 2026-09-22 · 更新 2026-12-23</span>
+<a class="category-card" href="agents/jev-system-one-decision-model/index.html">
+  <span class="category-count">创建 2026-09-22 · 更新 2026-12-25</span>
   <h3>一文快速读懂 Jev：从 System One 决策模型到交互式 Agent</h3>
   <p>从公开接口、概率校准与工程边界出发，解释 Jev 为什么放弃文本生成，以及它如何进入 Agent、视频剪辑和互动叙事的决策回路。</p>
   <div class="note-tags">
@@ -262,8 +277,8 @@ toc: false
     <span>技术思考</span>
   </div>
 </a>
-<a class="category-card" href="attention/kda-vs-gated-deltanet.html">
-  <span class="category-count">创建 2026-09-20 · 更新 2026-12-23</span>
+<a class="category-card" href="attention/kda-vs-gated-deltanet/index.html">
+  <span class="category-count">创建 2026-09-20 · 更新 2026-12-25</span>
   <h3>KDA 与 Gated DeltaNet：线性注意力怎样读写有限状态</h3>
   <p>从 Delta Rule、遗忘门粒度、混合层配置和公开源码出发，对照 Kimi KDA 与 Qwen Gated DeltaNet。</p>
   <div class="note-tags">
@@ -278,8 +293,8 @@ toc: false
     <span>技术思考</span>
   </div>
 </a>
-<a class="category-card" href="agents/rsi-guide.html">
-  <span class="category-count">创建 2026-09-14 · 更新 2026-12-23</span>
+<a class="category-card" href="agents/rsi-guide/index.html">
+  <span class="category-count">创建 2026-09-14 · 更新 2026-12-25</span>
   <h3>万字长文带你读懂 RSI（自进化，Self-Evolving）</h3>
   <p>从进化对象、版本结构、更新者、更新时机和反馈维度整理 Recursive Self-Improvement（RSI）方法。</p>
   <div class="note-tags">
@@ -294,8 +309,8 @@ toc: false
     <span>技术思考</span>
   </div>
 </a>
-<a class="category-card" href="agents/query-understanding-and-rewriting.html">
-  <span class="category-count">创建 2026-09-07 · 更新 2026-12-23</span>
+<a class="category-card" href="agents/query-understanding-and-rewriting/index.html">
+  <span class="category-count">创建 2026-09-07 · 更新 2026-12-25</span>
   <h3>Query 识别与改写：训练、检索与 Agent 架构边界</h3>
   <p>梳理意图识别、澄清、行为驱动改写、蒸馏与检索评测，补充基于证据依赖的多跳训练数据构造，并讨论 Agent 状态管理与 AIGC recaption 的边界。</p>
   <div class="note-tags">
@@ -310,8 +325,8 @@ toc: false
     <span>技术思考</span>
   </div>
 </a>
-<a class="category-card" href="reinforcement-learning/policy-lag-and-advantage-collapse.html">
-  <span class="category-count">创建 2026-09-01 · 更新 2026-12-23</span>
+<a class="category-card" href="reinforcement-learning/policy-lag-and-advantage-collapse/index.html">
+  <span class="category-count">创建 2026-09-01 · 更新 2026-12-25</span>
   <h3>从策略滞后到优势坍缩：LLM 强化学习中的有效更新信号</h3>
   <p>从 rollout policy、PPO clip 与 GRPO 组内零优势出发，分析 LLM 强化学习中的无效更新，并给出数据、采样、监督和优化层面的处理顺序。</p>
   <div class="note-tags">
@@ -327,8 +342,8 @@ toc: false
     <span>技术思考</span>
   </div>
 </a>
-<a class="category-card" href="agents/cold-start-agent-evaluation-dataset.html">
-  <span class="category-count">创建 2026-08-28 · 更新 2026-12-23</span>
+<a class="category-card" href="agents/cold-start-agent-evaluation-dataset/index.html">
+  <span class="category-count">创建 2026-08-28 · 更新 2026-12-25</span>
   <h3>没有线上数据，如何为 Agent 构建冷启动评测集</h3>
   <p>从能力地图、人工金种子、受控变异、状态 Oracle、可重置环境和发布门禁出发，构建上线前可复核的 Agent 冷启动评测集。</p>
   <div class="note-tags">
@@ -343,8 +358,8 @@ toc: false
     <span>技术思考</span>
   </div>
 </a>
-<a class="category-card" href="reinforcement-learning/kl-divergence-llm-rl.html">
-  <span class="category-count">创建 2026-08-27 · 更新 2026-12-23</span>
+<a class="category-card" href="reinforcement-learning/kl-divergence-llm-rl/index.html">
+  <span class="category-count">创建 2026-08-27 · 更新 2026-12-25</span>
   <h3>KL 散度：从数学推导到 LLM 强化学习</h3>
   <p>看懂 KL 散度的数学结构，并理解它在 PPO、DPO、GRPO、On Policy Distillation 中究竟控制了什么。</p>
   <div class="note-tags">
@@ -361,8 +376,8 @@ toc: false
     <span>技术思考</span>
   </div>
 </a>
-<a class="category-card" href="reinforcement-learning/agentic-rl-trajectory-data-contract.html">
-  <span class="category-count">创建 2026-08-26 · 更新 2026-12-23</span>
+<a class="category-card" href="reinforcement-learning/agentic-rl-trajectory-data-contract/index.html">
+  <span class="category-count">创建 2026-08-26 · 更新 2026-12-25</span>
   <h3>Agentic RL 的轨迹数据契约：从 Harness 到可训练样本</h3>
   <p>从模型调用、上下文重建到 rollout 分组与信用分配，说明 Agentic RL 如何保留可审计的 token 级训练数据。</p>
   <div class="note-tags">
@@ -377,8 +392,8 @@ toc: false
     <span>技术思考</span>
   </div>
 </a>
-<a class="category-card" href="opd/opd-local-credit-global-correctness.html">
-  <span class="category-count">创建 2026-08-25 · 更新 2026-12-23</span>
+<a class="category-card" href="opd/opd-local-credit-global-correctness/index.html">
+  <span class="category-count">创建 2026-08-25 · 更新 2026-12-25</span>
   <h3>OPD 的局部信用分配与全局正确性边界：从『蒸馏强化学习』直觉出发</h3>
   <p>从一个『teacher-defined dense reward』的直觉出发，推导 OPD 的 reverse-KL 训练信号，分析错误前缀下的局部一致陷阱，并比较 KAT、BRTS、TrOPD 与 local support matching 的修正边界。</p>
   <div class="note-tags">
@@ -393,8 +408,8 @@ toc: false
     <span>技术思考</span>
   </div>
 </a>
-<a class="category-card" href="agents/recursive-self-improvement.html">
-  <span class="category-count">创建 2026-08-21 · 更新 2026-12-23</span>
+<a class="category-card" href="agents/recursive-self-improvement/index.html">
+  <span class="category-count">创建 2026-08-21 · 更新 2026-12-25</span>
   <h3>递归自我改进：从产出物、Harness 到模型—脚手架共进化</h3>
   <p>用优化对象与闭环程度两个维度重审 2026 年递归自我改进进展，并给出一套可审计的证据准入标准。</p>
   <div class="note-tags">
@@ -408,8 +423,8 @@ toc: false
     <span>技术思考</span>
   </div>
 </a>
-<a class="category-card" href="reinforcement-learning/rl-matters.html">
-  <span class="category-count">创建 2026-08-21 · 更新 2026-12-23</span>
+<a class="category-card" href="reinforcement-learning/rl-matters/index.html">
+  <span class="category-count">创建 2026-08-21 · 更新 2026-12-25</span>
   <h3>RL 到底改变了什么：推理模式、蒸馏与可控后训练</h3>
   <p>以推理模式的存在、选择、迁移与控制为框架，重新审视 SFT、RLVR、蒸馏和二次 RL 的职责边界。</p>
   <div class="note-tags">
@@ -424,8 +439,8 @@ toc: false
     <span>技术思考</span>
   </div>
 </a>
-<a class="category-card" href="agents/scientific-agent-evaluation.html">
-  <span class="category-count">创建 2026-08-19 · 更新 2026-12-23</span>
+<a class="category-card" href="agents/scientific-agent-evaluation/index.html">
+  <span class="category-count">创建 2026-08-19 · 更新 2026-12-25</span>
   <h3>如何科学评测 AI Agent：指标、环境、裁判与回归闭环</h3>
   <p>从结果与过程指标、环境与任务设计、LLM-as-a-Judge、失败归因和双层回归出发，构建可复现的 AI Agent 评测闭环。</p>
   <div class="note-tags">
@@ -440,8 +455,8 @@ toc: false
     <span>技术思考</span>
   </div>
 </a>
-<a class="category-card" href="agents/clio-llm-embedding-clustering.html">
-  <span class="category-count">创建 2026-08-12 · 更新 2026-12-23</span>
+<a class="category-card" href="agents/clio-llm-embedding-clustering/index.html">
+  <span class="category-count">创建 2026-08-12 · 更新 2026-12-25</span>
   <h3>从 Clio 到可执行 Skill：LLM + Embedding 分层聚类的工程复盘</h3>
   <p>从 Clio 的语义聚类子系统出发，复盘一个可执行 Agent Skill 的实现，并用 20 Newsgroups 实验分析 LLM 分层合并带来的指标收益、代价与隐私边界。</p>
   <div class="note-tags">
@@ -455,8 +470,8 @@ toc: false
     <span>技术思考</span>
   </div>
 </a>
-<a class="category-card" href="agents/benchmark-behind-the-benchmark.html">
-  <span class="category-count">创建 2026-08-10 · 更新 2026-12-23</span>
+<a class="category-card" href="agents/benchmark-behind-the-benchmark/index.html">
+  <span class="category-count">创建 2026-08-10 · 更新 2026-12-25</span>
   <h3>Benchmark 背后的 Benchmark：Agent 评测中的裁判噪声与可信比较</h3>
   <p>从原文报告的 106 个任务与多裁判实验出发，分析 Agent 噪声、裁判方差、证据契约、连续评分、集成聚合和模型比较，并区分稳定性与正确性。</p>
   <div class="note-tags">
@@ -470,8 +485,8 @@ toc: false
     <span>技术思考</span>
   </div>
 </a>
-<a class="category-card" href="agents/skill-design-sharing.html">
-  <span class="category-count">创建 2026-08-05 · 更新 2026-12-23</span>
+<a class="category-card" href="agents/skill-design-sharing/index.html">
+  <span class="category-count">创建 2026-08-05 · 更新 2026-12-25</span>
   <h3>把 Agent 当作算法使用：Skill、CLI 与 Workflow 的工程化设计</h3>
   <p>从职责切分、按需披露、Gate 校验、状态持久化与 Workflow 编排出发，讨论如何约束 Agent 的执行随机性并提升多步任务的可恢复性。</p>
   <div class="note-tags">
@@ -485,8 +500,8 @@ toc: false
     <span>技术思考</span>
   </div>
 </a>
-<a class="category-card" href="llms/agentic-rl-long-horizon-verification.html">
-  <span class="category-count">创建 2026-07-06 · 更新 2026-12-23</span>
+<a class="category-card" href="llms/agentic-rl-long-horizon-verification/index.html">
+  <span class="category-count">创建 2026-07-06 · 更新 2026-12-25</span>
   <h3>长轨迹、可学习价值与动态验证：Agentic RL 的训练约束正在变化</h3>
   <p>结合 GLM-5.2、Qwen、GenAC、OPID 与两项相关研究，分析长时域智能体如何重塑轨迹采样、信用分配、奖励验证和稠密监督。</p>
   <div class="note-tags">
@@ -501,8 +516,8 @@ toc: false
     <span>技术思考</span>
   </div>
 </a>
-<a class="category-card" href="training/dpo-with-sft-loss.html">
-  <span class="category-count">创建 2026-07-02 · 更新 2026-12-23</span>
+<a class="category-card" href="training/dpo-with-sft-loss/index.html">
+  <span class="category-count">创建 2026-07-02 · 更新 2026-12-25</span>
   <h3>在 DPO 中保留一条 SFT 梯度：从相对偏好到 chosen likelihood 锚定</h3>
   <p>围绕 DPO Trainer with SFT Loss 的代码路径，分析 chosen-response SFT 如何改变 DPO 梯度、数据与显存边界，以及该假设应如何被实验推翻或保留。</p>
   <div class="note-tags">
@@ -517,8 +532,8 @@ toc: false
     <span>技术思考</span>
   </div>
 </a>
-<a class="category-card" href="agents/agent-experience-learning.html">
-  <span class="category-count">创建 2026-06-30 · 更新 2026-12-23</span>
+<a class="category-card" href="agents/agent-experience-learning/index.html">
+  <span class="category-count">创建 2026-06-30 · 更新 2026-12-25</span>
   <h3>Agent 经验学习：从文本反思、程序技能到策略内化</h3>
   <p>梳理 LLM Agent 将任务轨迹沉淀为可检索经验、可执行技能和参数化能力的技术路线，并讨论技能库维护、评测方法与工程边界。</p>
   <div class="note-tags">
@@ -532,8 +547,8 @@ toc: false
     <span>技术思考</span>
   </div>
 </a>
-<a class="category-card" href="llms/grpo-loss-analysis.html">
-  <span class="category-count">创建 2026-06-30 · 更新 2026-12-23</span>
+<a class="category-card" href="llms/grpo-loss-analysis/index.html">
+  <span class="category-count">创建 2026-06-30 · 更新 2026-12-25</span>
   <h3>从代码拆解 GRPO Loss：各组成项、负值与目标上升</h3>
   <p>沿着最小 GRPO 实现拆解 importance ratio、clipping、KL penalty 与聚合过程，解释负 loss、目标上升和近零实验现象。</p>
   <div class="note-tags">
@@ -547,8 +562,8 @@ toc: false
     <span>技术思考</span>
   </div>
 </a>
-<a class="category-card" href="mllms/From-1D-ROPE-to-MROPE.html">
-  <span class="category-count">创建 2026-06-29 · 更新 2026-12-23</span>
+<a class="category-card" href="mllms/From-1D-ROPE-to-MROPE/index.html">
+  <span class="category-count">创建 2026-06-29 · 更新 2026-12-25</span>
   <h3>从 1D-RoPE 到 Qwen 的 MRoPE：旋转位置编码的频率分配</h3>
   <p>从一个 6 维向量出发，推导 1D-RoPE 的相对位置性质，并分析 Qwen2.5-VL 分块式 MRoPE 与 Qwen3-VL Interleaved-MRoPE 的差异。</p>
   <div class="note-tags">
@@ -562,8 +577,8 @@ toc: false
     <span>技术思考</span>
   </div>
 </a>
-<a class="category-card" href="reinforcement-learning/PPO-DPO-GRPO.html">
-  <span class="category-count">创建 2026-06-16 · 更新 2026-12-23</span>
+<a class="category-card" href="reinforcement-learning/PPO-DPO-GRPO/index.html">
+  <span class="category-count">创建 2026-06-16 · 更新 2026-12-25</span>
   <h3>PPO、DPO 与 GRPO：大模型对齐算法的目标函数与训练流程</h3>
   <p>从目标函数、优势估计和训练循环出发，对比 PPO、DPO 与 GRPO 在大模型对齐中的设计取舍与适用边界。</p>
   <div class="note-tags">
@@ -578,8 +593,8 @@ toc: false
     <span>技术思考</span>
   </div>
 </a>
-<a class="category-card" href="opd/post-training-opd.html">
-  <span class="category-count">创建 2026-05-28 · 更新 2026-12-23</span>
+<a class="category-card" href="opd/post-training-opd/index.html">
+  <span class="category-count">创建 2026-05-28 · 更新 2026-12-25</span>
   <h3>OPD：后训练中的能力整合接口</h3>
   <p>从 Qwen3、GLM-5、MiMo-V2 与 DeepSeek-V4 的技术路径看 OPD 如何成为后训练中的能力整合接口。</p>
   <div class="note-tags">

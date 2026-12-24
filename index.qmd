@@ -18,7 +18,7 @@ toc: false
   <nav class="chips" id="popular" aria-label="Search"></nav>
   <div class="stat-strip">
     <div><strong>248</strong><span>Papers</span></div>
-    <div><strong>35</strong><span>Notes</span></div>
+    <div><strong>36</strong><span>Notes</span></div>
     <div><strong>2</strong><span>Blog shares</span></div>
     <div><strong>2026.12</strong><span>Latest paper</span></div>
   </div>
@@ -45,7 +45,7 @@ toc: false
   <h2>Notes</h2>
   <p>Paper readings and technical reflections shared as reusable research notes.</p>
   <div class="collection-metrics">
-    <span><strong>35</strong>Notes</span>
+    <span><strong>36</strong>Notes</span>
     <span><strong>8</strong>Topics</span>
   </div>
   <span class="collection-action">Open index</span>

@@ -26,6 +26,7 @@ on:
       - "topics/**"
       - "tests/test_discovery.py"
       - "tests/search.mjs"
+      - "tests/evidence.mjs"
       - "scripts/check_note_attachments.py"
       - "scripts/sync_notes.py"
       - "scripts/sync_blog_shares.py"
@@ -78,6 +79,7 @@ jobs:
           python scripts/build_search.py
           python -m unittest discover -s tests -p 'test_discovery.py'
           node tests/search.mjs
+          node tests/evidence.mjs
 
       - name: Render site
         run: quarto render --no-execute

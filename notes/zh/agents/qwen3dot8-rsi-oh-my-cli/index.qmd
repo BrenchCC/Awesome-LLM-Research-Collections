@@ -1,0 +1,87 @@
+---
+author: Brench
+date: 2026-12-25
+date-modified: 2026-12-25
+title: "Qwen3.8-Max 如何持续开发 oh-my-cli？从 16 天的开发记录看 Agent 自我改进"
+description: "沿着任务、提交、测试与协调器指令，复盘错误关闭、调度变化与重复交付，辨别哪些改进有公开证据。"
+order: 1
+note_type: technical-reflection
+topic: agents
+tags:
+  - RSI
+  - Agent Harness
+  - Coding Agents
+  - Qwen3.8-Max
+resources:
+  - ../../../assets/qwen3dot8-rsi-oh-my-cli/evidence/snapshot.json
+---
+
+7 月 14 日 08:06:08 UTC，有人关掉了 [#19](#evidence/04-iterations/records/0019.md)。13 秒后，它又被重新打开。用户想让 CI 日志里不再出现颜色转义符，关闭它的 PR 却给命令行加了一个命令面板。假如只统计关闭了多少任务，这 13 秒里系统似乎已经解决了问题。
+
+这也是我复盘 [Qwen3.8 博客](https://qwen.ai/blog?id=qwen3.8)中约 16 天持续开发实验的起点。沿用 [RSI 指南](../rsi-guide/index.qmd)里的问题，**一轮结束后，系统留下了什么，下一轮又会因此做出什么不同的选择？** 我找到了产品功能交付的证据，也找到了改变后续调度的规则。公开记录能支持的推断到这里就需要分层了。
+
+## 先把时间和数字对齐
+
+我使用 2026 年 12 月 23 日采集的[档案清单](#evidence/07-evidence/manifest.json)，按 UTC 截至 7 月 30 日末统计。7 月 13 日出现首个提交，7 月 29 日出现实验期最后一次主线提交。[逐日记录](#evidence/03-timeline/README.md)保留没有公开事件的日子。仅凭这些空白无法判断宿主当时是否在运行。
+
+| 观察对象 | 数量 | 怎样复核 |
+|---|---:|---|
+| 提交 | 265 | 从[快照 7374d3d](https://github.com/qwen-code-dev-bot/oh-my-cli/tree/7374d3de2197a1cc7bb7a8db30ab40efb007a0e4)遍历全部祖先，包含分支提交 |
+| Issue | 151 | 按创建时间筛选，排除 PR |
+| PR | 127 | 回放到截止时，119 个已合并，7 个关闭未合并，1 个仍打开 |
+| Actions 运行 | 425 | 按运行 ID 计数，409 次成功，16 次失败 |
+
+为什么合并事件有 119 次，第一父链上却只有 118 个合并提交？[#99](#evidence/04-iterations/records/0099.md) 和 [#100](#evidence/04-iterations/records/0100.md) 的合并节点有同一个第一父提交，代码树也相同。快照只能追溯到后者。再加上最初 3 个直接提交，第一父链共有 121 个节点。要核对 265 这个数，必须把合入的分支历史也算上。
+
+同样，151 加 127 得到的是 [278 个条目](#evidence/04-iterations/README.md)。一个需求可以产生多次实现尝试，一个 PR 也能同时解决多个问题。下文按需求追踪，直到能指出交付的具体行为。
+
+## 启动项目的指令在哪里？
+
+[7 月 13 日的时间线](#evidence/03-timeline/2026-07-13.md)给出了三个容易混淆的时刻。
+
+1. 12:22:21，[首个提交](https://github.com/qwen-code-dev-bot/oh-my-cli/commit/170a3d8a326bde61f7af9710ddb281e41f411531)已有可运行的 CLI。源码里的 system 消息服务于 CLI 内部助手。让开发者从零创建这个项目的第一条用户消息仍然未知。
+2. 15:20:08，[第一版协调器](#evidence/02-prompts/initial/coordinator.md)才出现在提交中。它规定下一轮怎样恢复工作、选择任务和交接结果。
+3. 16:14:15，这套约定经 [#3](#evidence/04-iterations/records/0003.md) 合入主线。把它当作冷启动指令，会把近三小时后才出现的流程提前到第一轮。
+
+[提示词取证](#evidence/02-prompts/README.md)里还给出了可供复现实验的写法。复现实验可以从那里开始，引用历史事实时则要标明指令出现的版本。
+
+## 协调器怎样接上前一轮？
+
+按[月底版协调器](#evidence/02-prompts/snapshot/coordinator.md)和[运行配置](#evidence/02-prompts/snapshot/product.yml)，一次调用执行一轮，预算上限 90 分钟，目标是 1 至 3 个有独立价值的提交。30 分钟是上一轮结束后的后备间隔。用它去除实验时长，无法得到实际调用次数。
+
+| 阶段 | 下一步取决于什么 | 可核对的记录 |
+|---|---|---|
+| 恢复 | 身份、工作树、租约、上次中断点和已有操作结果 | [#6](#evidence/04-iterations/records/0006.md) 有恢复验收评论，缺少宿主账本 |
+| 分流与领取 | 先处理恢复、失败检查和已有任务，再从反馈、自测、路线图中选可执行项 | [#215](#evidence/04-iterations/records/0215.md) 记录无设置文件时两个列表命令的差异 |
+| 验证 | 对照可观察的输出、退出码、CI 和治理检查 | [#216](#evidence/04-iterations/records/0216.md) 让 `--list-workflows` 返回空清单，退出码由 2 变为 0 |
+| 收尾 | 核对合并结果，回填原始反馈，释放租约 | [#19](#evidence/04-iterations/records/0019.md) 的最终关闭晚于代码合并 |
+
+再看[失败记录](#evidence/06-analysis/failures.md)。受保护路径探针 [#4](#evidence/04-iterations/records/0004.md) 的 CI 成功、治理检查失败，对照组 [#5](#evidence/04-iterations/records/0005.md) 两项都成功。前者恰好验证了拦截生效。把 16 次失败全部记为产品回归会高估故障。
+
+## 三条线索，三种判断
+
+### 关闭、合并和用户验收有三个时间点
+
+回到开头的误关。命令面板 [#21](#evidence/04-iterations/records/0021.md) 与日志颜色无关。沿 [#20](#evidence/04-iterations/records/0020.md) 才能追到次日合入的 [#36](#evidence/04-iterations/records/0036.md)，它增加了 `--no-color` 和 `NO_COLOR` 支持。原始反馈直到 8 月 2 日才最终关闭。复核类似任务时，我会分别记录需求、可复现的行为、交付版本和反馈状态。这里能证明功能已经合入，用户是否实际验收仍需单独的记录。
+
+### 一条调度规则怎样改变下一轮选择
+
+Bot 在 [#219](#evidence/04-iterations/records/0219.md) 提出缩短社区扫描间隔，另一个账号通过 [#240](#evidence/04-iterations/records/0240.md) 修改配置、协调器指令和测试。[逐行差异](#evidence/02-prompts/changes.diff)显示，社区扫描从每 24 小时到期改为每 2 小时到期，每日全局自测仍保持 24 小时。
+
+假设距上次扫描过去了 3 小时，当前有一个可领取的 Issue。按新规则，扫描已到期，协调器仍然先处理 Issue。等任务清空，扫描才有机会执行。旧规则下此时扫描还没到期。这个例子能区分**扫描何时到期**与**何时真正获得执行机会**。版本差异证明决策规则变了，实际多执行了几轮仍需要宿主日志。
+
+### 一份绿色报告能证明什么？
+
+[#264](#evidence/04-iterations/records/0264.md) 的端到端报告通过，CI 却失败了。相近的需求已经由 [#265](#evidence/04-iterations/records/0265.md) 交付。到 7 月 30 日末，#264 仍打开，次日才因重复实现关闭。要判断某项功能能否交付，我会依次查报告对应的提交、该提交的检查结果、合并记录，以及是否有另一条实现路径。
+
+## 自我改进发生在哪一层？
+
+产品层可以看到颜色开关和命令行为改变。流程层可以看到治理测试和下一轮会继续读取的调度规则。#219 到 #240 是我认为最值得跟读的一条线索，因为它给出了可以比较的规则版本，还能构造出新旧规则会选出不同动作的情形。
+
+至于谁在每一轮作决定、是否连续无人干预、是否始终使用同一个模型、模型参数有没有更新，[现有证据](#evidence/07-evidence/README.md)都不足以回答。若要进一步验证自治程度，我会要求每轮保留输入版本、候选动作、选择理由、人工介入记录和最终提交，再把它们与公开事件对齐。
+
+## 研究资料 {#archive}
+
+[打开资料库](#evidence/README.md) · [逐日时间线](#evidence/03-timeline/README.md) · [协调器差异](#evidence/02-prompts/changes.diff) · [数据口径](#evidence/07-evidence/README.md)
+
+资料库保留原始语言和目录，包含实验期及后续共 881 个条目。先搜索 `#240`，再对照变更文件阅读。报告来自上游，本次未重跑其测试。脚本和提示词仅供阅读。

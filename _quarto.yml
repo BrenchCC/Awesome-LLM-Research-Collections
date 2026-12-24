@@ -13,9 +13,9 @@ project:
     - papers/en/*.qmd
     - papers/zh/*.qmd
     - notes/en/*.qmd
-    - notes/en/*/*.qmd
+    - notes/en/*/*/index.qmd
     - notes/zh/*.qmd
-    - notes/zh/*/*.qmd
+    - notes/zh/*/*/index.qmd
     - blogs/en/*.qmd
     - blogs/zh/*.qmd
     - zh/index.qmd

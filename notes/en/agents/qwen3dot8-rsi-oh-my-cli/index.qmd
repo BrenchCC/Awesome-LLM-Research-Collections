@@ -1,0 +1,87 @@
+---
+author: Brench
+date: 2026-12-25
+date-modified: 2026-12-25
+title: "How Qwen3.8-Max developed oh-my-cli over 16 days"
+description: "Trace a mistaken closure, a scheduling change and duplicate implementations through issues, commits, checks and coordinator instructions to assess the evidence for agent self-improvement."
+order: 1
+note_type: technical-reflection
+topic: agents
+tags:
+  - RSI
+  - Agent Harness
+  - Coding Agents
+  - Qwen3.8-Max
+resources:
+  - ../../../assets/qwen3dot8-rsi-oh-my-cli/evidence/snapshot.json
+---
+
+At 08:06:08 UTC on July 14, someone closed [#19](#evidence/04-iterations/records/0019.md). Thirteen seconds later it reopened. The user wanted CI logs without color escapes. The pull request credited with fixing it added a command palette. For thirteen seconds, a dashboard counting closed issues would have scored this as a success.
+
+That discrepancy is where I started reviewing the roughly 16 days of development described in the [Qwen3.8 blog](https://qwen.ai/blog?id=qwen3.8). I borrowed a question from the [RSI guide](../rsi-guide/index.qmd). **What survives the end of one round, and how does it change the next decision?** The repository documents both shipped features and changes to the rules governing future work. Each supports a different claim about improvement.
+
+## Aligning the dates and counts
+
+I used the [archive manifest](#evidence/07-evidence/manifest.json) collected on December 23, 2026, with a cutoff at the end of July 30 UTC. The first commit appeared on July 13 and the last mainline commit of the experiment on July 29. The [daily log](#evidence/03-timeline/README.md) retains days without public events. Those gaps tell us little about whether the host was running.
+
+| Unit | Count | How to check |
+|---|---:|---|
+| Commits | 265 | Traverse all ancestors of [snapshot 7374d3d](https://github.com/qwen-code-dev-bot/oh-my-cli/tree/7374d3de2197a1cc7bb7a8db30ab40efb007a0e4), including branch commits |
+| Issues | 151 | Filter by creation time and exclude PRs |
+| PRs | 127 | Replay events to the cutoff. 119 merged, 7 closed without merging and 1 remained open |
+| Actions runs | 425 | Count distinct run IDs. 409 succeeded and 16 failed |
+
+Why are there 119 merge events but only 118 merges on the first-parent chain? The merge commits for [#99](#evidence/04-iterations/records/0099.md) and [#100](#evidence/04-iterations/records/0100.md) share a first parent and an identical tree. Only the latter is reachable from the snapshot. Three initial direct commits bring the first-parent count to 121. Reaching 265 requires traversing the merged branches too.
+
+Likewise, 151 plus 127 gives [278 records](#evidence/04-iterations/README.md). One request can trigger several attempts and one PR can deliver several requests. I follow each request until I can identify the behavior that shipped.
+
+## Where is the instruction that started the project?
+
+The [July 13 timeline](#evidence/03-timeline/2026-07-13.md) separates three moments that are easy to conflate.
+
+1. At 12:22:21 the [first commit](https://github.com/qwen-code-dev-bot/oh-my-cli/commit/170a3d8a326bde61f7af9710ddb281e41f411531) already contained a working CLI. Its system message addressed the assistant inside that CLI. The first user message asking the developer to create the project remains unknown.
+2. At 15:20:08 the [first coordinator instructions](#evidence/02-prompts/initial/coordinator.md) appeared in a commit. They describe how to resume work, select a task and hand off results.
+3. At 16:14:15 [#3](#evidence/04-iterations/records/0003.md) merged those instructions. Treating them as the launch prompt moves a process introduced almost three hours later into the first round.
+
+The [prompt investigation](#evidence/02-prompts/README.md) also suggests instructions for replication. They are useful for a new experiment. A historical claim needs the version in which the instruction actually appeared.
+
+## How does the coordinator resume work?
+
+Under the [late-July instructions](#evidence/02-prompts/snapshot/coordinator.md) and [runtime configuration](#evidence/02-prompts/snapshot/product.yml), one invocation runs one round, capped at 90 minutes and targeting one to three independently useful commits. The 30-minute fallback interval starts after the previous round finishes. Dividing elapsed time by that interval cannot recover invocation counts.
+
+| Stage | What determines the next action | Observable record |
+|---|---|---|
+| Recover | Identity, working tree, lease, interruption point and existing operation results | [#6](#evidence/04-iterations/records/0006.md) reports recovery checks but lacks the host ledger |
+| Triage and claim | Address recovery, failing checks and existing work before selecting actionable feedback, self-tests or roadmap tasks | [#215](#evidence/04-iterations/records/0215.md) shows two list commands behaving differently without a settings file |
+| Verify | Check output, exit codes, CI and governance | [#216](#evidence/04-iterations/records/0216.md) makes `--list-workflows` return an empty list and changes exit status 2 to 0 |
+| Close out | Verify the merge, update the original request and release the lease | [#19](#evidence/04-iterations/records/0019.md) closed well after the code merged |
+
+Consider the [failed runs](#evidence/06-analysis/failures.md). The protected-path probe [#4](#evidence/04-iterations/records/0004.md) passed CI and failed governance. The control [#5](#evidence/04-iterations/records/0005.md) passed both. The first outcome demonstrated that the guard worked. Counting all 16 failures as regressions would overstate product defects.
+
+## Three cases and what each establishes
+
+### Closure, merge and user acceptance have separate timelines
+
+The command palette in [#21](#evidence/04-iterations/records/0021.md) had nothing to do with log colors. Following [#20](#evidence/04-iterations/records/0020.md) leads to [#36](#evidence/04-iterations/records/0036.md), which merged the next day with support for `--no-color` and `NO_COLOR`. The original request finally closed on August 2. I would record the request, reproducible behavior, shipped version and feedback status separately. The merge documents delivery. User acceptance would require its own evidence.
+
+### How a scheduling rule changes the next decision
+
+A bot proposed shorter community discovery intervals in [#219](#evidence/04-iterations/records/0219.md). A different account changed the configuration, instructions and tests in [#240](#evidence/04-iterations/records/0240.md). The [line-by-line diff](#evidence/02-prompts/changes.diff) moves community discovery from every 24 hours to every two. Global product self-testing keeps its daily cadence.
+
+Suppose three hours have elapsed since the last scan and an issue is ready to claim. Under the new rules the scan is due, but the issue still takes priority. Once the queue clears the scan can run. Under the earlier rules it would still be too early. This separates **when work becomes due** from **when it gets a turn**. The diff establishes a change in decision rules. Measuring extra scans would require host logs.
+
+### What does a passing report establish?
+
+[#264](#evidence/04-iterations/records/0264.md) passed its end-to-end check but failed CI. [#265](#evidence/04-iterations/records/0265.md) had already delivered overlapping functionality. At the July 30 cutoff #264 remained open. It closed as a duplicate the next day. To assess delivery I would trace the report to its commit, check the results for that revision, inspect the merge and look for competing implementations.
+
+## Which layer improved?
+
+The product acquired a color switch and more consistent command behavior. The development process gained governance checks and revised scheduling rules that subsequent rounds would read. I find #219 through #240 the most informative example because we can compare versions and construct a situation where the rules select different actions.
+
+The [available evidence](#evidence/07-evidence/README.md) cannot identify who made every decision, establish uninterrupted autonomy, confirm the same model ran throughout or demonstrate parameter updates. To assess autonomy further, I would log the input revision, candidate actions, selection rationale, human interventions and resulting commit for every round, then align them with public events.
+
+## Research archive {#archive}
+
+[Open archive](#evidence/README.md) · [Daily timeline](#evidence/03-timeline/README.md) · [Coordinator diff](#evidence/02-prompts/changes.diff) · [Counting methods](#evidence/07-evidence/README.md)
+
+The archive preserves the original languages and paths. Its 881 issue and PR records include follow-up work. Try searching for `#240`, then compare the diff. Test reports come from upstream and were not rerun here. Scripts and prompts are provided for inspection only.

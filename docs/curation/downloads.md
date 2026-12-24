@@ -6,14 +6,14 @@ Use `notes/assets/<slug>/` for shared downloads. Include each approved file in b
 
 ```yaml
 resources:
-  - ../../assets/<slug>/<file>.pdf
-  - ../../assets/<slug>/<file>.tex
+  - ../../../assets/<slug>/<file>.pdf
+  - ../../../assets/<slug>/<file>.tex
 other-links:
   - text: Download Original PDF
-    href: ../../assets/<slug>/<file>.pdf
+    href: ../../../assets/<slug>/<file>.pdf
     icon: file-earmark-pdf
   - text: Download Original TeX
-    href: ../../assets/<slug>/<file>.tex
+    href: ../../../assets/<slug>/<file>.tex
     icon: file-earmark-code
 ```
 

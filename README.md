@@ -1532,182 +1532,187 @@
 
 ## Paper Readings
 
-- **DeepSeek-V4 Hybrid Attention: From Compressed Memory to Million-Token Context** (Created: 2026-09-18; Updated: 2026-12-23) \
+- **DeepSeek-V4 Hybrid Attention: From Compressed Memory to Million-Token Context** (Created: 2026-09-18; Updated: 2026-12-25) \
   **Description**: A derivation-first reading of DeepSeek-V4's CSA, Lightning Indexer, HCA, and mHC residual paths, grounded in the technical report and a pinned official inference implementation. \
-  [[Note](notes/en/llms/deepseek-v4-hybrid-attention.qmd)]
-  [[中文](notes/zh/llms/deepseek-v4-hybrid-attention.qmd)]
+  [[Note](notes/en/llms/deepseek-v4-hybrid-attention/index.qmd)]
+  [[中文](notes/zh/llms/deepseek-v4-hybrid-attention/index.qmd)]
 
-- **The DINO Series: Architecture, Training, and Task Adaptation** (Created: 2026-09-12; Updated: 2026-12-23) \
+- **The DINO Series: Architecture, Training, and Task Adaptation** (Created: 2026-09-12; Updated: 2026-12-25) \
   **Description**: A practical account of DINO, DINOv2, and DINOv3: self-distillation, local features, training steps, and losses, with a DINOv2 + SimCLR retrieval case study. \
-  [[Note](notes/en/vision/dino-series.qmd)]
-  [[中文](notes/zh/vision/dino-series.qmd)]
+  [[Note](notes/en/vision/dino-series/index.qmd)]
+  [[中文](notes/zh/vision/dino-series/index.qmd)]
 
-- **Self-Evolving Coding Agents: Taxonomy, Feedback Loops, and Trustworthy Evolution** (Created: 2026-08-17; Updated: 2026-12-23) \
+- **Self-Evolving Coding Agents: Taxonomy, Feedback Loops, and Trustworthy Evolution** (Created: 2026-08-17; Updated: 2026-12-25) \
   **Description**: A structured reading of how coding agents evolve their frameworks, memory, skills and tools, models, and collaboration structures, organized by evolution object, timing, and software evidence, with an extension on validation, versioning, and rollback for trustworthy evolution. \
-  [[Note](notes/en/agents/self-evolving-coding-agents.qmd)]
-  [[中文](notes/zh/agents/self-evolving-coding-agents.qmd)]
+  [[Note](notes/en/agents/self-evolving-coding-agents/index.qmd)]
+  [[中文](notes/zh/agents/self-evolving-coding-agents/index.qmd)]
 
-- **SkillRL: How a Failure Becomes a Reusable Skill** (Created: 2026-08-10; Updated: 2026-12-23) \
+- **SkillRL: How a Failure Becomes a Reusable Skill** (Created: 2026-08-10; Updated: 2026-12-25) \
   **Description**: A reading of SkillRL through ALFWorld's Skipping State Changes failure, tracing candidate-skill extraction, SkillBank organization, skill-aware policy training, and the boundary between paper evidence, repository behavior, and production admission controls. \
-  [[Note](notes/en/reinforcement-learning/skillrl-failure-to-reusable-skill.qmd)]
-  [[中文](notes/zh/reinforcement-learning/skillrl-failure-to-reusable-skill.qmd)]
+  [[Note](notes/en/reinforcement-learning/skillrl-failure-to-reusable-skill/index.qmd)]
+  [[中文](notes/zh/reinforcement-learning/skillrl-failure-to-reusable-skill/index.qmd)]
 
-- **Kimi Linear and KDA: From Channel-Wise Forgetting to Hardware-Efficient Linear Attention** (Created: 2026-08-03; Updated: 2026-12-23) \
+- **Kimi Linear and KDA: From Channel-Wise Forgetting to Hardware-Efficient Linear Attention** (Created: 2026-08-03; Updated: 2026-12-25) \
   **Description**: A technical reading of Kimi Linear through its recurrence, WY/UT parallel algorithm, 3:1 KDA/MLA hybrid, experiments, and public implementations. \
-  [[Note](notes/en/attention/kimi-linear-kda.qmd)]
-  [[中文](notes/zh/attention/kimi-linear-kda.qmd)]
+  [[Note](notes/en/attention/kimi-linear-kda/index.qmd)]
+  [[中文](notes/zh/attention/kimi-linear-kda/index.qmd)]
 
-- **Kimi K3: Architecture, Training, and Million-Token Agentic RL** (Created: 2026-08-01; Updated: 2026-12-23) \
+- **Kimi K3: Architecture, Training, and Million-Token Agentic RL** (Created: 2026-08-01; Updated: 2026-12-25) \
   **Description**: A plain-language explanation of Kimi K3's KDA, Block AttnRes, LatentMoE, 1M context, and nine-policy RL, with clear boundaries between paper claims and external tests. \
-  [[Note](notes/en/llms/kimi-k3-open-frontier-intelligence.qmd)]
-  [[中文](notes/zh/llms/kimi-k3-open-frontier-intelligence.qmd)]
+  [[Note](notes/en/llms/kimi-k3-open-frontier-intelligence/index.qmd)]
+  [[中文](notes/zh/llms/kimi-k3-open-frontier-intelligence/index.qmd)]
 
-- **Data Agents: Levels, State of the Art, and Open Problems** (Created: 2026-07-29; Updated: 2026-12-23) \
+- **Data Agents: Levels, State of the Art, and Open Problems** (Created: 2026-07-29; Updated: 2026-12-25) \
   **Description**: A lifecycle-based reading of the L0–L5 autonomy framework, tracing data agents from responsive assistants and procedural executors to supervised orchestrators while examining gaps in responsibility, governance, and evaluation. \
-  [[Note](notes/en/agents/data-agents-levels.qmd)]
-  [[中文](notes/zh/agents/data-agents-levels.qmd)]
+  [[Note](notes/en/agents/data-agents-levels/index.qmd)]
+  [[中文](notes/zh/agents/data-agents-levels/index.qmd)]
 
-- **From Qwen to Qwen3.6: The Architecture and Training Evolution of Seven Generations** (Created: 2026-07-28; Updated: 2026-12-23) \
+- **From Qwen to Qwen3.6: The Architecture and Training Evolution of Seven Generations** (Created: 2026-07-28; Updated: 2026-12-25) \
   **Description**: A seven-generation account of how Qwen evolved across attention, MoE, data, post-training, native multimodality, and agent environments—and why Qwen3-Next is an architectural bridge rather than a separate generation. \
-  [[Note](notes/en/llms/from-qwen-to-qwen3-6.qmd)]
-  [[中文](notes/zh/llms/from-qwen-to-qwen3-6.qmd)]
+  [[Note](notes/en/llms/from-qwen-to-qwen3-6/index.qmd)]
+  [[中文](notes/zh/llms/from-qwen-to-qwen3-6/index.qmd)]
 
-- **SAPO: Replacing Hard Ratio Clipping with a Continuous Soft Gate** (Created: 2026-06-30; Updated: 2026-12-23) \
+- **SAPO: Replacing Hard Ratio Clipping with a Continuous Soft Gate** (Created: 2026-06-30; Updated: 2026-12-25) \
   **Description**: An analysis of SAPO through its surrogate objective, gradient weights, asymmetric temperatures, and Qwen3-VL experiments, with attention to its token-level behavior and sequence-level approximation. \
-  [[Note](notes/en/reinforcement-learning/SAPO.qmd)]
-  [[中文](notes/zh/reinforcement-learning/SAPO.qmd)]
+  [[Note](notes/en/reinforcement-learning/SAPO/index.qmd)]
+  [[中文](notes/zh/reinforcement-learning/SAPO/index.qmd)]
 
-- **Entropy Collapse: Policy Entropy Consumption in LLM Reinforcement Learning** (Created: 2026-06-18; Updated: 2026-12-23) \
+- **Entropy Collapse: Policy Entropy Consumption in LLM Reinforcement Learning** (Created: 2026-06-18; Updated: 2026-12-25) \
   **Description**: A note on entropy collapse in LLM reinforcement learning, covering policy entropy, the difference between SFT and RL, DAPO's Clip-Higher strategy, and covariance regularization. \
-  [[Note](notes/en/reinforcement-learning/Entropy_Collapse.qmd)]
-  [[中文](notes/zh/reinforcement-learning/Entropy_Collapse.qmd)]
+  [[Note](notes/en/reinforcement-learning/Entropy_Collapse/index.qmd)]
+  [[中文](notes/zh/reinforcement-learning/Entropy_Collapse/index.qmd)]
 
-- **From Qwen-VL to Qwen3-VL: Four Generations of Architecture and Training** (Created: 2026-06-15; Updated: 2026-12-23) \
+- **From Qwen-VL to Qwen3-VL: Four Generations of Architecture and Training** (Created: 2026-06-15; Updated: 2026-12-25) \
   **Description**: A technical review of how four Qwen-VL generations evolved across vision-language alignment, dynamic resolution, spatiotemporal position encoding, video modeling, and deep visual fusion. \
-  [[Note](notes/en/mllms/From-Qwen-VL-to-Qwen3-VL.qmd)]
-  [[中文](notes/zh/mllms/From-Qwen-VL-to-Qwen3-VL.qmd)]
+  [[Note](notes/en/mllms/From-Qwen-VL-to-Qwen3-VL/index.qmd)]
+  [[中文](notes/zh/mllms/From-Qwen-VL-to-Qwen3-VL/index.qmd)]
 
-- **CapRL: Stimulating Vision-Language Captioning Capabilities with Reinforcement Learning** (Created: 2026-06-15; Updated: 2026-12-23) \
+- **CapRL: Stimulating Vision-Language Captioning Capabilities with Reinforcement Learning** (Created: 2026-06-15; Updated: 2026-12-25) \
   **Description**: CapRL evaluates captions through the MCQ accuracy of a vision-free LLM, turning subjective caption-quality scoring into a verifiable reward for training image-captioning models. \
-  [[Note](notes/en/reinforcement-learning/CapRL.qmd)]
-  [[中文](notes/zh/reinforcement-learning/CapRL.qmd)]
+  [[Note](notes/en/reinforcement-learning/CapRL/index.qmd)]
+  [[中文](notes/zh/reinforcement-learning/CapRL/index.qmd)]
 
 ## Technical Reflections
 
-- **How Reasoning Effort Is Trained: Conditioning, Budget Rewards, and Inference Control** (Created: 2026-09-24; Updated: 2026-12-23) \
+- **How Qwen3.8-Max developed oh-my-cli over 16 days** (Created: 2026-12-25; Updated: 2026-12-25) \
+  **Description**: Trace a mistaken closure, a scheduling change and duplicate implementations through issues, commits, checks and coordinator instructions to assess the evidence for agent self-improvement. \
+  [[Note](notes/en/agents/qwen3dot8-rsi-oh-my-cli/index.qmd)]
+  [[中文](notes/zh/agents/qwen3dot8-rsi-oh-my-cli/index.qmd)]
+
+- **How Reasoning Effort Is Trained: Conditioning, Budget Rewards, and Inference Control** (Created: 2026-09-24; Updated: 2026-12-25) \
   **Description**: Use public evidence from gpt-oss, BudgetThinker, s1, and Qwen3 to explain how conditional training, reward design, and runtime controls produce reasoning effort settings. \
-  [[Note](notes/en/reinforcement-learning/reasoning-effort-training.qmd)]
-  [[中文](notes/zh/reinforcement-learning/reasoning-effort-training.qmd)]
+  [[Note](notes/en/reinforcement-learning/reasoning-effort-training/index.qmd)]
+  [[中文](notes/zh/reinforcement-learning/reasoning-effort-training/index.qmd)]
 
-- **Jev in One Reading: From a System One Decision Model to Interactive Agents** (Created: 2026-09-22; Updated: 2026-12-23) \
+- **Jev in One Reading: From a System One Decision Model to Interactive Agents** (Created: 2026-09-22; Updated: 2026-12-25) \
   **Description**: A source-bounded explanation of why Jev gives up text generation, how its probabilistic interface works, and where it fits in agents, video editing, and interactive narratives. \
-  [[Note](notes/en/agents/jev-system-one-decision-model.qmd)]
-  [[中文](notes/zh/agents/jev-system-one-decision-model.qmd)]
+  [[Note](notes/en/agents/jev-system-one-decision-model/index.qmd)]
+  [[中文](notes/zh/agents/jev-system-one-decision-model/index.qmd)]
 
-- **KDA and Gated DeltaNet: How Linear Attention Reads and Writes Finite State** (Created: 2026-09-20; Updated: 2026-12-23) \
+- **KDA and Gated DeltaNet: How Linear Attention Reads and Writes Finite State** (Created: 2026-09-20; Updated: 2026-12-25) \
   **Description**: A concise comparison of Kimi KDA and Qwen Gated DeltaNet through the delta rule, decay granularity, hybrid stacks, and public code. \
-  [[Note](notes/en/attention/kda-vs-gated-deltanet.qmd)]
-  [[中文](notes/zh/attention/kda-vs-gated-deltanet.qmd)]
+  [[Note](notes/en/attention/kda-vs-gated-deltanet/index.qmd)]
+  [[中文](notes/zh/attention/kda-vs-gated-deltanet/index.qmd)]
 
-- **A Comprehensive Guide to RSI (Self-Evolution, Self-Evolving Agents)** (Created: 2026-09-14; Updated: 2026-12-23) \
+- **A Comprehensive Guide to RSI (Self-Evolution, Self-Evolving Agents)** (Created: 2026-09-14; Updated: 2026-12-25) \
   **Description**: A taxonomy of Recursive Self-Improvement (RSI) across improvement targets, evolution structures, update roles, timing, and feedback. \
-  [[Note](notes/en/agents/rsi-guide.qmd)]
-  [[中文](notes/zh/agents/rsi-guide.qmd)]
+  [[Note](notes/en/agents/rsi-guide/index.qmd)]
+  [[中文](notes/zh/agents/rsi-guide/index.qmd)]
 
-- **Query Understanding and Rewriting: Training, Retrieval, and Agent Architecture Boundaries** (Created: 2026-09-07; Updated: 2026-12-23) \
+- **Query Understanding and Rewriting: Training, Retrieval, and Agent Architecture Boundaries** (Created: 2026-09-07; Updated: 2026-12-25) \
   **Description**: Intent recognition, clarification, behavior-driven rewriting, distillation, and retrieval evaluation, with evidence-dependent multi-hop training data and a discussion of Agent state management versus AIGC recaptioning. \
-  [[Note](notes/en/agents/query-understanding-and-rewriting.qmd)]
-  [[中文](notes/zh/agents/query-understanding-and-rewriting.qmd)]
+  [[Note](notes/en/agents/query-understanding-and-rewriting/index.qmd)]
+  [[中文](notes/zh/agents/query-understanding-and-rewriting/index.qmd)]
 
-- **From Policy Lag to Advantage Collapse: Effective Update Signals in LLM Reinforcement Learning** (Created: 2026-09-01; Updated: 2026-12-23) \
+- **From Policy Lag to Advantage Collapse: Effective Update Signals in LLM Reinforcement Learning** (Created: 2026-09-01; Updated: 2026-12-25) \
   **Description**: An analysis of ineffective LLM RL updates through rollout policies, PPO clipping, homogeneous GRPO rewards, and interventions across data, sampling, supervision, and optimization. \
-  [[Note](notes/en/reinforcement-learning/policy-lag-and-advantage-collapse.qmd)]
-  [[中文](notes/zh/reinforcement-learning/policy-lag-and-advantage-collapse.qmd)]
+  [[Note](notes/en/reinforcement-learning/policy-lag-and-advantage-collapse/index.qmd)]
+  [[中文](notes/zh/reinforcement-learning/policy-lag-and-advantage-collapse/index.qmd)]
 
-- **Building a Cold-Start Evaluation Dataset for AI Agents Without Production Data** (Created: 2026-08-28; Updated: 2026-12-23) \
+- **Building a Cold-Start Evaluation Dataset for AI Agents Without Production Data** (Created: 2026-08-28; Updated: 2026-12-25) \
   **Description**: A practical method for building auditable pre-launch agent eval datasets from capability maps, human-authored gold seeds, controlled mutations, state oracles, resettable environments, and release gates. \
-  [[Note](notes/en/agents/cold-start-agent-evaluation-dataset.qmd)]
-  [[中文](notes/zh/agents/cold-start-agent-evaluation-dataset.qmd)]
+  [[Note](notes/en/agents/cold-start-agent-evaluation-dataset/index.qmd)]
+  [[中文](notes/zh/agents/cold-start-agent-evaluation-dataset/index.qmd)]
 
-- **KL Divergence: From Mathematical Derivations to LLM Reinforcement Learning** (Created: 2026-08-27; Updated: 2026-12-23) \
+- **KL Divergence: From Mathematical Derivations to LLM Reinforcement Learning** (Created: 2026-08-27; Updated: 2026-12-25) \
   **Description**: Understand the mathematical structure of KL divergence and what it controls in PPO, DPO, GRPO, and On-Policy Distillation. \
-  [[Note](notes/en/reinforcement-learning/kl-divergence-llm-rl.qmd)]
-  [[中文](notes/zh/reinforcement-learning/kl-divergence-llm-rl.qmd)]
+  [[Note](notes/en/reinforcement-learning/kl-divergence-llm-rl/index.qmd)]
+  [[中文](notes/zh/reinforcement-learning/kl-divergence-llm-rl/index.qmd)]
 
-- **Agentic RL Trajectory Data Contracts: From Harness State to Trainable Samples** (Created: 2026-08-26; Updated: 2026-12-23) \
+- **Agentic RL Trajectory Data Contracts: From Harness State to Trainable Samples** (Created: 2026-08-26; Updated: 2026-12-25) \
   **Description**: A practical account of how Agentic RL preserves auditable token-level training data from model calls, context reconstruction, rollout grouping, and credit assignment. \
-  [[Note](notes/en/reinforcement-learning/agentic-rl-trajectory-data-contract.qmd)]
-  [[中文](notes/zh/reinforcement-learning/agentic-rl-trajectory-data-contract.qmd)]
+  [[Note](notes/en/reinforcement-learning/agentic-rl-trajectory-data-contract/index.qmd)]
+  [[中文](notes/zh/reinforcement-learning/agentic-rl-trajectory-data-contract/index.qmd)]
 
-- **Local Credit Assignment and the Boundary of Global Correctness in OPD: Starting from a Distilled-RL Intuition** (Created: 2026-08-25; Updated: 2026-12-23) \
+- **Local Credit Assignment and the Boundary of Global Correctness in OPD: Starting from a Distilled-RL Intuition** (Created: 2026-08-25; Updated: 2026-12-25) \
   **Description**: Starting from a teacher-defined dense reward intuition, this note derives OPD's reverse-KL signal, examines local agreement after a corrupted prefix, and separates the roles of KAT, BRTS, TrOPD, local support matching, and verifiers. \
-  [[Note](notes/en/opd/opd-local-credit-global-correctness.qmd)]
-  [[中文](notes/zh/opd/opd-local-credit-global-correctness.qmd)]
+  [[Note](notes/en/opd/opd-local-credit-global-correctness/index.qmd)]
+  [[中文](notes/zh/opd/opd-local-credit-global-correctness/index.qmd)]
 
-- **Recursive Self-Improvement: From Artifacts and Harnesses to Model–Scaffold Co-evolution** (Created: 2026-08-21; Updated: 2026-12-23) \
+- **Recursive Self-Improvement: From Artifacts and Harnesses to Model–Scaffold Co-evolution** (Created: 2026-08-21; Updated: 2026-12-25) \
   **Description**: A two-axis review of 2026 recursive self-improvement work, with an auditable standard for admitting self-generated updates. \
-  [[Note](notes/en/agents/recursive-self-improvement.qmd)]
-  [[中文](notes/zh/agents/recursive-self-improvement.qmd)]
+  [[Note](notes/en/agents/recursive-self-improvement/index.qmd)]
+  [[中文](notes/zh/agents/recursive-self-improvement/index.qmd)]
 
-- **What RL Actually Changes: Reasoning Patterns, Distillation, and Controllable Post-Training** (Created: 2026-08-21; Updated: 2026-12-23) \
+- **What RL Actually Changes: Reasoning Patterns, Distillation, and Controllable Post-Training** (Created: 2026-08-21; Updated: 2026-12-25) \
   **Description**: A technical reflection on SFT, RLVR, distillation, and second-stage RL through the existence, selection, transfer, and control of reasoning patterns. \
-  [[Note](notes/en/reinforcement-learning/rl-matters.qmd)]
-  [[中文](notes/zh/reinforcement-learning/rl-matters.qmd)]
+  [[Note](notes/en/reinforcement-learning/rl-matters/index.qmd)]
+  [[中文](notes/zh/reinforcement-learning/rl-matters/index.qmd)]
 
-- **How to Evaluate AI Agents Scientifically: Metrics, Environments, Judges, and the Regression Loop** (Created: 2026-08-19; Updated: 2026-12-23) \
+- **How to Evaluate AI Agents Scientifically: Metrics, Environments, Judges, and the Regression Loop** (Created: 2026-08-19; Updated: 2026-12-25) \
   **Description**: A practical guide to AI agent evaluation covering outcome and process metrics, environment and task design, LLM-as-a-Judge, failure attribution, and dual regression. \
-  [[Note](notes/en/agents/scientific-agent-evaluation.qmd)]
-  [[中文](notes/zh/agents/scientific-agent-evaluation.qmd)]
+  [[Note](notes/en/agents/scientific-agent-evaluation/index.qmd)]
+  [[中文](notes/zh/agents/scientific-agent-evaluation/index.qmd)]
 
-- **From Clio to an Executable Skill: Engineering LLM-Assisted Embedding Clustering** (Created: 2026-08-12; Updated: 2026-12-23) \
+- **From Clio to an Executable Skill: Engineering LLM-Assisted Embedding Clustering** (Created: 2026-08-12; Updated: 2026-12-25) \
   **Description**: An engineering reconstruction of Clio's semantic clustering subsystem, evaluated on 20 Newsgroups to expose the gains, costs, reproducibility limits, and missing privacy controls of LLM-assisted hierarchy building. \
-  [[Note](notes/en/agents/clio-llm-embedding-clustering.qmd)]
-  [[中文](notes/zh/agents/clio-llm-embedding-clustering.qmd)]
+  [[Note](notes/en/agents/clio-llm-embedding-clustering/index.qmd)]
+  [[中文](notes/zh/agents/clio-llm-embedding-clustering/index.qmd)]
 
-- **The Benchmark Behind the Benchmark: Judge Noise and Trustworthy Agent Comparisons** (Created: 2026-08-10; Updated: 2026-12-23) \
+- **The Benchmark Behind the Benchmark: Judge Noise and Trustworthy Agent Comparisons** (Created: 2026-08-10; Updated: 2026-12-25) \
   **Description**: An analysis of agent noise, judge variance, evidence contracts, continuous scoring, ensembles, and model comparison through a 106-task multi-judge experiment, with a clear distinction between consistency and correctness. \
-  [[Note](notes/en/agents/benchmark-behind-the-benchmark.qmd)]
-  [[中文](notes/zh/agents/benchmark-behind-the-benchmark.qmd)]
+  [[Note](notes/en/agents/benchmark-behind-the-benchmark/index.qmd)]
+  [[中文](notes/zh/agents/benchmark-behind-the-benchmark/index.qmd)]
 
-- **Treating Agents as Algorithms: Engineering Skills, CLIs, and Workflows** (Created: 2026-08-05; Updated: 2026-12-23) \
+- **Treating Agents as Algorithms: Engineering Skills, CLIs, and Workflows** (Created: 2026-08-05; Updated: 2026-12-25) \
   **Description**: An engineering reflection on constraining execution variability and making multi-step agent tasks recoverable through responsibility boundaries, progressive disclosure, Gate validation, persistent state, and Workflow orchestration. \
-  [[Note](notes/en/agents/skill-design-sharing.qmd)]
-  [[中文](notes/zh/agents/skill-design-sharing.qmd)]
+  [[Note](notes/en/agents/skill-design-sharing/index.qmd)]
+  [[中文](notes/zh/agents/skill-design-sharing/index.qmd)]
 
-- **Long Trajectories, Learned Values, and Adaptive Verification: The Changing Constraints of Agentic RL** (Created: 2026-07-06; Updated: 2026-12-23) \
+- **Long Trajectories, Learned Values, and Adaptive Verification: The Changing Constraints of Agentic RL** (Created: 2026-07-06; Updated: 2026-12-25) \
   **Description**: A synthesis of GLM-5.2, Qwen, GenAC, OPID, and two related studies on how long-horizon agents reshape trajectory sampling, credit assignment, reward verification, and dense supervision. \
-  [[Note](notes/en/llms/agentic-rl-long-horizon-verification.qmd)]
-  [[中文](notes/zh/llms/agentic-rl-long-horizon-verification.qmd)]
+  [[Note](notes/en/llms/agentic-rl-long-horizon-verification/index.qmd)]
+  [[中文](notes/zh/llms/agentic-rl-long-horizon-verification/index.qmd)]
 
-- **Keeping an SFT Gradient in DPO: From Relative Preference to a Chosen-Likelihood Anchor** (Created: 2026-07-02; Updated: 2026-12-23) \
+- **Keeping an SFT Gradient in DPO: From Relative Preference to a Chosen-Likelihood Anchor** (Created: 2026-07-02; Updated: 2026-12-25) \
   **Description**: A code-centered analysis of how chosen-response SFT changes DPO gradients, data and memory constraints, and the experiments needed to retain or reject the hypothesis. \
-  [[Note](notes/en/training/dpo-with-sft-loss.qmd)]
-  [[中文](notes/zh/training/dpo-with-sft-loss.qmd)]
+  [[Note](notes/en/training/dpo-with-sft-loss/index.qmd)]
+  [[中文](notes/zh/training/dpo-with-sft-loss/index.qmd)]
 
-- **Agent Experience Learning: From Textual Reflection and Programmatic Skills to Policy Internalization** (Created: 2026-06-30; Updated: 2026-12-23) \
+- **Agent Experience Learning: From Textual Reflection and Programmatic Skills to Policy Internalization** (Created: 2026-06-30; Updated: 2026-12-25) \
   **Description**: A technical synthesis of how LLM agents turn task trajectories into retrievable experience, executable skills, and parametric behavior, with an emphasis on library maintenance, evaluation, and engineering boundaries. \
-  [[Note](notes/en/agents/agent-experience-learning.qmd)]
-  [[中文](notes/zh/agents/agent-experience-learning.qmd)]
+  [[Note](notes/en/agents/agent-experience-learning/index.qmd)]
+  [[中文](notes/zh/agents/agent-experience-learning/index.qmd)]
 
-- **Dissecting GRPO Loss in Code: Components, Negative Values, and Objective Ascent** (Created: 2026-06-30; Updated: 2026-12-23) \
+- **Dissecting GRPO Loss in Code: Components, Negative Values, and Objective Ascent** (Created: 2026-06-30; Updated: 2026-12-25) \
   **Description**: A line-by-line analysis of importance ratios, clipping, KL penalties, and aggregation in a minimal GRPO implementation, explaining negative loss values, objective ascent, and near-zero experiments. \
-  [[Note](notes/en/llms/grpo-loss-analysis.qmd)]
-  [[中文](notes/zh/llms/grpo-loss-analysis.qmd)]
+  [[Note](notes/en/llms/grpo-loss-analysis/index.qmd)]
+  [[中文](notes/zh/llms/grpo-loss-analysis/index.qmd)]
 
-- **From 1D-RoPE to Qwen's MRoPE: Frequency Allocation in Rotary Position Embeddings** (Created: 2026-06-29; Updated: 2026-12-23) \
+- **From 1D-RoPE to Qwen's MRoPE: Frequency Allocation in Rotary Position Embeddings** (Created: 2026-06-29; Updated: 2026-12-25) \
   **Description**: Starting from a six-dimensional vector, this note derives the relative-position property of 1D-RoPE and compares blockwise MRoPE in Qwen2.5-VL with Interleaved-MRoPE in Qwen3-VL. \
-  [[Note](notes/en/mllms/From-1D-ROPE-to-MROPE.qmd)]
-  [[中文](notes/zh/mllms/From-1D-ROPE-to-MROPE.qmd)]
+  [[Note](notes/en/mllms/From-1D-ROPE-to-MROPE/index.qmd)]
+  [[中文](notes/zh/mllms/From-1D-ROPE-to-MROPE/index.qmd)]
 
-- **PPO, DPO, and GRPO: Objectives and Training Loops for LLM Alignment** (Created: 2026-06-16; Updated: 2026-12-23) \
+- **PPO, DPO, and GRPO: Objectives and Training Loops for LLM Alignment** (Created: 2026-06-16; Updated: 2026-12-25) \
   **Description**: A comparison of PPO, DPO, and GRPO through their objectives, advantage estimators, training loops, engineering tradeoffs, and practical boundaries. \
-  [[Note](notes/en/reinforcement-learning/PPO-DPO-GRPO.qmd)]
-  [[中文](notes/zh/reinforcement-learning/PPO-DPO-GRPO.qmd)]
+  [[Note](notes/en/reinforcement-learning/PPO-DPO-GRPO/index.qmd)]
+  [[中文](notes/zh/reinforcement-learning/PPO-DPO-GRPO/index.qmd)]
 
-- **OPD: Capability Integration Interface in Post-training** (Created: 2026-05-28; Updated: 2026-12-23) \
+- **OPD: Capability Integration Interface in Post-training** (Created: 2026-05-28; Updated: 2026-12-25) \
   **Description**: A technical reflection on how OPD becomes a capability integration interface in post-training through Qwen3, GLM-5, MiMo-V2, and DeepSeek-V4. \
-  [[Note](notes/en/opd/post-training-opd.qmd)]
-  [[中文](notes/zh/opd/post-training-opd.qmd)]
+  [[Note](notes/en/opd/post-training-opd/index.qmd)]
+  [[中文](notes/zh/opd/post-training-opd/index.qmd)]
 
 # Blogs
 

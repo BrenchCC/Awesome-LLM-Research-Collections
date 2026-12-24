@@ -63,7 +63,8 @@ const topButton = button("↑", () => window.scrollTo({ top: 0 }), "back-top");
 topButton.title = t("Back to top", "回到顶部");
 topButton.setAttribute("aria-label", topButton.title);
 document.body.append(topButton);
-const isNote = relativePath.startsWith("notes/") && relativePath.split("/").length === 4;
+const notePath = relativePath.match(/^notes\/(?:zh|en)\/[^/]+\/([^/]+)\/index\.html$/);
+const isNote = Boolean(notePath);
 const progress = el("progress", null, "reading-progress");
 function scrollState() {
   topButton.hidden = scrollY < 650;
@@ -106,12 +107,7 @@ if (isNote) {
   document.body.append(progress);
   const article = $("main");
   const words = article.textContent.match(/[\u3400-\u9fff]|[\w-]+/g)?.length || 0;
-  const id =
-    "note:" +
-    relativePath
-      .split("/")
-      .pop()
-      .replace(/\.html$/, "");
+  const id = "note:" + notePath[1];
   const row = actions(id, location.href.split("#")[0]);
   row.prepend(el("small", Math.max(1, Math.ceil(words / t(220, 400))) + t(" min read", " 分钟阅读")));
   ($(".quarto-title-block") || article.firstElementChild).after(row);
@@ -146,4 +142,9 @@ if (cards.length) {
       if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
     })
     .catch(() => {});
+}
+
+const archive = document.querySelector("#archive");
+if (notePath && archive && archive.querySelector('a[href*="#evidence/"]')) {
+  import("./evidence.js").then(({ init }) => init(archive, notePath[1]));
 }
