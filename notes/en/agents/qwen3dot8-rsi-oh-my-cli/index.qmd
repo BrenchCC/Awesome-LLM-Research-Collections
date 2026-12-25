@@ -3,7 +3,7 @@ author: Brench
 date: 2026-12-25
 date-modified: 2026-12-25
 title: "How Qwen3.8-Max developed oh-my-cli over 16 days"
-description: "Trace a mistaken closure, a scheduling change and duplicate implementations through issues, commits, checks and coordinator instructions to assess the evidence for agent self-improvement."
+description: "Examine 119 PR merge times, an interrupted task, two scheduling policies and the evolution of /goal to assess the evidence for agent self-improvement."
 order: 1
 note_type: technical-reflection
 topic: agents
@@ -35,6 +35,28 @@ Why are there 119 merge events but only 118 merges on the first-parent chain? Th
 
 Likewise, 151 plus 127 gives [278 records](#evidence/04-iterations/README.md). One request can trigger several attempts and one PR can deliver several requests. I follow each request until I can identify the behavior that shipped.
 
+### How did the pace change over those 16 days?
+
+July 13 and 29 are 16 days apart but span 17 calendar dates inclusive. Adding the cutoff on July 30 gives 18 dates. I grouped the [daily records](#evidence/03-timeline/README.md) into five intervals based on activity. Issues and PRs count on creation, merges on the merge date and commits on their committer date within the snapshot. The last column uses workflow runs as its denominator.
+
+| July (UTC) | New issues | New PRs | Merges | Commits | Failures / runs |
+|---|---:|---:|---:|---:|---:|
+| 13–16 | 34 | 31 | 28 | 64 | 6 / 97 |
+| 17–20 | 85 | 63 | 62 | 129 | 5 / 205 |
+| 21–23 | 13 | 14 | 14 | 29 | 0 / 44 |
+| 24–26 | 0 | 0 | 0 | 0 | 0 / 0 |
+| 27–30 | 19 | 19 | 15 | 43 | 5 / 79 |
+
+[July 17](#evidence/03-timeline/2026-07-17.md) alone saw 39 new issues. The four days from July 17 through 20 accounted for 85, or 56.3% of all issues. Designing for a steady stream of requests would miss the competition between recovery, incoming feedback and scheduled research when the queue suddenly grows and only one action can run.
+
+[July 29](#evidence/03-timeline/2026-07-29.md) illustrates the opposite extreme. Four PRs merged and none opened. Dividing merges by new PRs that day would give a zero denominator. To compare delivery rates, follow a fixed cohort of PRs to a common cutoff.
+
+### How long did a PR stay open?
+
+I selected the 119 PRs merged before the cutoff from the [item records](#evidence/07-evidence/items.jsonl), subtracted `time` from `merged` and sorted the durations in seconds. The 60th value was **223 seconds (3 minutes 43 seconds)**. The nearest-rank 90th percentile, the 108th value, was **36 minutes 24 seconds**. Of those PRs, 100 merged within ten minutes and eight took over an hour.
+
+This clock starts at PR creation, leaving out queueing, clarification and the first round of coding. It also excludes the eight PRs still unmerged at the cutoff. A recovery involving two PRs below puts that interval back into the life of a request.
+
 ## Where is the instruction that started the project?
 
 The [July 13 timeline](#evidence/03-timeline/2026-07-13.md) separates three moments that are easy to conflate.
@@ -58,6 +80,39 @@ Under the [late-July instructions](#evidence/02-prompts/snapshot/coordinator.md)
 
 Consider the [failed runs](#evidence/06-analysis/failures.md). The protected-path probe [#4](#evidence/04-iterations/records/0004.md) passed CI and failed governance. The control [#5](#evidence/04-iterations/records/0005.md) passed both. The first outcome demonstrated that the guard worked. Counting all 16 failures as regressions would overstate product defects.
 
+### With one action per round, what goes first?
+
+Start with the [intake policy](#evidence/02-prompts/snapshot/issue-policy.yml). User feedback requires review and promotion, community suggestions must come from registered sources, and self-discovered issues need a minimal reproduction. For example, [#27](#evidence/04-iterations/records/0027.md) drew a question from other tools’ release notes. How can users tell whether a silent command is still running? [#37](#evidence/04-iterations/records/0037.md) exposed execution status and elapsed time. That gave the suggestion a concrete acceptance criterion in this product.
+
+Next comes the lease, a record of which task currently holds the right to make changes. The coordinator requires GitHub and the host ledger to agree on ownership. Each write also gets an idempotency key tying together the run, issue, operation and relevant Git reference. Suppose a process stops just after opening a PR. The next round looks for the result of that operation and resumes the existing PR if it finds one, avoiding a duplicate.
+
+The [operating rules](#evidence/05-harness/README.md) distinguish waiting, blocked work and failure. All three can end a round without a commit, yet each calls for a different next action.
+
+| Situation | What survives | How to resume |
+|---|---|---|
+| CI queue or temporary outage (`waiting`) | Current work and reason for waiting | Recheck with bounded exponential backoff without counting a code failure |
+| A product decision is required (`blocked`) | Open question and evidence | Release the lease so other ready work can proceed |
+| Third occurrence of an identical code failure (`failed`) | Branch, PR, logs and fingerprint | Quarantine the task and release the lease until new evidence or a maintainer change invalidates the diagnosis |
+
+An identical failure requires a matching operation, exit code and normalized error. The first two attempts each require new diagnostic evidence. Grouping the [workflow records](#evidence/07-evidence/actions.jsonl) by failing commit reduces 16 failures to 13 distinct SHAs. One of them, `7423c84a`, appears on #258, #259 and #261. Three red checks cannot establish three consecutive retries of the same error, especially with no step logs available for those failures.
+
+## Reconstructing an interrupted task minute by minute
+
+[Connectivity preflight #9](#evidence/04-iterations/records/0009.md) aimed to help users diagnose connection problems before a model request. It led to [#22](#evidence/04-iterations/records/0022.md) and [#23](#evidence/04-iterations/records/0023.md). The PRs share a title and ended up pointing to the same revision. Their final pages alone give little indication of why both records matter.
+
+| July 14 UTC | Public event | What to notice |
+|---|---|---|
+| 02:58:01 → 08:33:06 | #9 opened and later gained the `agent-active` label | 5 hours 35 minutes 05 seconds elapsed. The label cannot date the start of model reasoning |
+| 08:36:28 → 08:39:25 | #22 opened, CI failed on `4ce3965a` and the PR closed | The original revision and failed run remained visible |
+| 08:42:39 | #23 opened and CI also failed on `6309625e` | A second delivery path appeared |
+| 10:08:56 → 10:09:03 | #22 reopened and another check on the old revision failed. A force-push at 10:09:00 moved it to `6309625e` and the new check passed | These seven seconds separate events and run creation times. Checks may have finished later |
+| 10:09:45 → 10:09:46 | A comment on #23 reported restoration of the lease-bound #22. #23 then closed | The comment explains the choice of PR |
+| 10:32:22 → 10:32:23 | #22 merged as `f561cea3` and #9 closed one second later | The merge commit identifies the delivery on main |
+
+Use the same timestamps twice. From creation to merge, #22 took **1 hour 55 minutes 54 seconds**, including the interval it spent closed. From creation to closure, #9 took **7 hours 34 minutes 22 seconds**. Optimizing only the time after a PR opens would leave the longest interval in this example outside the metric entirely.
+
+Now consider `6309625e`. It failed on #23 and passed on #22. A single final pass/fail flag per SHA would erase the most informative discrepancy in the recovery. I would keep PR number, commit SHA, run ID and conclusion together, then consult the [quality gates](#evidence/02-prompts/snapshot/quality-gates.yml) for branch, working tree and self-review requirements. The records establish the sequence of delivery but leave the cause of the different outcomes unresolved.
+
 ## Three cases and what each establishes
 
 ### Closure, merge and user acceptance have separate timelines
@@ -70,15 +125,52 @@ A bot proposed shorter community discovery intervals in [#219](#evidence/04-iter
 
 Suppose three hours have elapsed since the last scan and an issue is ready to claim. Under the new rules the scan is due, but the issue still takes priority. Once the queue clears the scan can run. Under the earlier rules it would still be too early. This separates **when work becomes due** from **when it gets a turn**. The diff establishes a change in decision rules. Measuring extra scans would require host logs.
 
+Now give both coordinators the same queue. Assume no higher-priority work, no global self-test due and identical research sources. Reading the [initial instructions](#evidence/02-prompts/initial/coordinator.md) alongside the [late-July version](#evidence/02-prompts/snapshot/coordinator.md) yields these predictions.
+
+| Time since last scan | Queue | Initial choice | Late-July choice |
+|---|---|---|---|
+| 3 hours | Empty | Enter idle | Scan community sources |
+| 3 hours | Ready task | Claim task | Claim task and keep scan pending |
+| 25 hours | Ready task | Scan first | Claim task first |
+| 25 hours | Empty | Scan community sources | Scan community sources |
+
+The third row is easy to miss. The older scan took longer to become due but outranked new claims once due. The newer scan becomes due sooner yet can wait behind work. The revision also explicitly prioritizes roadmap decomposition over claiming a task. Changing only the interval while retaining the old priorities would produce a different scheduler.
+
+One tension needs measurement. The new version allows at most an hour of lateness and also requires a truly idle queue. With continuous arrivals the two constraints may conflict. I would replay identical arrivals under both versions, recording each scan’s due time, actual start, cause of deferral and the wait for ready tasks. The table predicts decisions from the rules. The public archive contains no results from such a controlled replay.
+
 ### What does a passing report establish?
 
 [#264](#evidence/04-iterations/records/0264.md) passed its end-to-end check but failed CI. [#265](#evidence/04-iterations/records/0265.md) had already delivered overlapping functionality. At the July 30 cutoff #264 remained open. It closed as a duplicate the next day. To assess delivery I would trace the report to its commit, check the results for that revision, inspect the merge and look for competing implementations.
+
+## Following a product feature from saving a goal to acting on it
+
+Suppose I enter `/goal Find the failing tests and explain why they failed` in the interactive CLI and take my hands off the keyboard. Whether the assistant starts responding distinguishes a saved objective from an executing task. This is an acceptance scenario derived from the version history. The behaviors below come from PR descriptions and records.
+
+| Revisions | What the user sees | What to test next |
+|---|---|---|
+| [#189](#evidence/04-iterations/records/0189.md) → [#192](#evidence/04-iterations/records/0192.md) | The session can store, replace, pause, resume or clear a goal | Which revision returns after a restart? |
+| [#194](#evidence/04-iterations/records/0194.md) → [#267](#evidence/04-iterations/records/0267.md) | Progress, controls and a mission console appear | Does the `EXECUTE` label correspond to a model call? |
+| [#268](#evidence/04-iterations/records/0268.md) → [#269](#evidence/04-iterations/records/0269.md) | Saving an objective submits it through the interactive pipeline without a second prompt. The transcript can show streamed text and tool activity | Can interruption, budget exhaustion or replacement incorrectly complete a goal? |
+
+The revision number matters here. Suppose goal A is running when I replace it with B. A returns successfully a few seconds later. Checking only for an active goal and a successful call could mark B complete. Under #269, the result must match the active revision that launched the call. A’s successful result can remain in the transcript without completing B.
+
+Compare this with #22. Both systems must determine which task owns a result. The product checks the goal revision. The development process checks the task, lease and code revision. The former serves the CLI user, while the latter governs the developer’s next action. Product session recovery cannot fill gaps in the development ledger. The plans in [#270](#evidence/04-iterations/records/0270.md) likewise need implementation and acceptance evidence before we count them as delivered.
 
 ## Which layer improved?
 
 The product acquired a color switch and more consistent command behavior. The development process gained governance checks and revised scheduling rules that subsequent rounds would read. I find #219 through #240 the most informative example because we can compare versions and construct a situation where the rules select different actions.
 
 The [available evidence](#evidence/07-evidence/README.md) cannot identify who made every decision, establish uninterrupted autonomy, confirm the same model ran throughout or demonstrate parameter updates. To assess autonomy further, I would log the input revision, candidate actions, selection rationale, human interventions and resulting commit for every round, then align them with public events.
+
+### Which three claims would I test first?
+
+| Claim | Controlled check | Result that would change my assessment |
+|---|---|---|
+| Recovery reduces duplicate deliveries | Interrupt after PR creation but before the ledger write. Restart and inspect PRs and comments for that operation | A new PR appears on each restart or recovery picks a branch outside the active lease |
+| Scheduling brings feedback in sooner | Replay fixed arrivals and compare scan waits, actionable discoveries and delays to existing tasks | More scans yield no additional actionable work or materially delay existing tasks |
+| Goal execution prevents false completion | Start A, replace it with B, let A return successfully and inspect both revisions | B is marked complete without an execution record |
+
+Each check can fail independently. Passing the last one tells us little about the first two. When I read a claim of self-improvement, I now ask which rule persisted, what identical input would produce a different decision and whether that decision improved an outcome users care about.
 
 ## Research archive {#archive}
 

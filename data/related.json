@@ -310,7 +310,7 @@
     ]
   ],
   "note:qwen3dot8-rsi-oh-my-cli": [
-    "b7469f923a7cb02a406c",
+    "cb2dc85405e9e264b45f",
     [
       "blog:qwen3-8-max",
       "note:rsi-guide",
@@ -358,8 +358,8 @@
     [
       "note:self-evolving-coding-agents",
       "note:recursive-self-improvement",
-      "paper:2608.03392",
       "note:qwen3dot8-rsi-oh-my-cli",
+      "paper:2608.03392",
       "paper:2610.18813",
       "note:agent-experience-learning"
     ]
@@ -2311,8 +2311,8 @@
       "paper:2606.26300",
       "paper:2604.10072",
       "paper:2606.08625",
-      "paper:2611.13560",
-      "paper:2604.10701"
+      "paper:2604.10701",
+      "paper:2611.13560"
     ]
   ],
   "paper:2609.29845": [
@@ -2402,7 +2402,8 @@
       "paper:2610.33568",
       "paper:bigbang-pursuing-open-ended-intelligence-through-self-evolving-synthesis-of-verifiable-frontier-tasks",
       "paper:2608.23283",
-      "note:skill-design-sharing"
+      "note:skill-design-sharing",
+      "paper:2607.20465"
     ]
   ],
   "paper:2610.01415": [

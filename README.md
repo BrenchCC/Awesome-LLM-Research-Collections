@@ -1595,7 +1595,7 @@
 ## Technical Reflections
 
 - **How Qwen3.8-Max developed oh-my-cli over 16 days** (Created: 2026-12-25; Updated: 2026-12-25) \
-  **Description**: Trace a mistaken closure, a scheduling change and duplicate implementations through issues, commits, checks and coordinator instructions to assess the evidence for agent self-improvement. \
+  **Description**: Examine 119 PR merge times, an interrupted task, two scheduling policies and the evolution of /goal to assess the evidence for agent self-improvement. \
   [[Note](notes/en/agents/qwen3dot8-rsi-oh-my-cli/index.qmd)]
   [[中文](notes/zh/agents/qwen3dot8-rsi-oh-my-cli/index.qmd)]
 

@@ -233,7 +233,7 @@ toc: false
 <a class="category-card" href="agents/qwen3dot8-rsi-oh-my-cli/index.html">
   <span class="category-count">Created 2026-12-25 · Updated 2026-12-25</span>
   <h3>How Qwen3.8-Max developed oh-my-cli over 16 days</h3>
-  <p>Trace a mistaken closure, a scheduling change and duplicate implementations through issues, commits, checks and coordinator instructions to assess the evidence for agent self-improvement.</p>
+  <p>Examine 119 PR merge times, an interrupted task, two scheduling policies and the evolution of /goal to assess the evidence for agent self-improvement.</p>
   <div class="note-tags">
     <span class="note-tag">RSI</span>
     <span class="note-tag">Agent Harness</span>

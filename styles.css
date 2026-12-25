@@ -78,3 +78,17 @@
   .evidence-list { height: 8rem; border-bottom: 1px solid var(--rule); }
   .evidence-reader { height: 48vh; }
 }
+
+/* Keep evidence comparisons within the article on narrow screens. */
+@media (max-width: 600px) {
+  main:has(#archive a[href*="#evidence/"]) section > table.table {
+    font-size: .85rem;
+    overflow-wrap: anywhere;
+  }
+  main:has(#archive a[href*="#evidence/"]) section > table.table :is(th, td) {
+    padding: .4rem .2rem;
+  }
+}
+@media (max-width: 360px) {
+  main:has(#archive a[href*="#evidence/"]) .anchored { padding-right: 1.25rem; }
+}

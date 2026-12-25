@@ -1594,7 +1594,7 @@
 ## 技术思考
 
 - **Qwen3.8-Max 如何持续开发 oh-my-cli？从 16 天的开发记录看 Agent 自我改进** (创建: 2026-12-25; 更新: 2026-12-25) \
-  **描述**: 沿着任务、提交、测试与协调器指令，复盘错误关闭、调度变化与重复交付，辨别哪些改进有公开证据。 \
+  **描述**: 从 119 个合并 PR 的耗时、一次中断恢复、两版调度规则和 /goal 的演变，追踪长程开发中可验证的改进。 \
   [[笔记](notes/zh/agents/qwen3dot8-rsi-oh-my-cli/index.qmd)]
   [[English](notes/en/agents/qwen3dot8-rsi-oh-my-cli/index.qmd)]
 
