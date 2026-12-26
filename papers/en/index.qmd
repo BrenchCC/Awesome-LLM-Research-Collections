@@ -10,9 +10,9 @@ toc: false
   <p class="eyebrow">Research atlas</p>
   <p class="category-summary">Browse the paper catalog by research category or jump into the newest curated entries.</p>
   <div class="stat-strip">
-    <div><strong>248</strong><span>Papers</span></div>
+    <div><strong>249</strong><span>Papers</span></div>
     <div><strong>11</strong><span>Categories</span></div>
-    <div><strong>623</strong><span>Resource links</span></div>
+    <div><strong>627</strong><span>Resource links</span></div>
     <div><strong>2026.12</strong><span>Latest month</span></div>
   </div>
 </section>
@@ -33,7 +33,7 @@ toc: false
   </div>
 </a>
 <a class="category-card" href="llms.html">
-  <span class="category-count">35 papers</span>
+  <span class="category-count">36 papers</span>
   <h3>LLMs</h3>
   <p>Foundation model reports, inference methods, long-context language modeling, coding, and reasoning systems.</p>
   <div class="category-foot">
@@ -141,6 +141,11 @@ toc: false
   <strong>MiniMax-M4: Scaling Model Intelligence Under Compute Constraints</strong>
   <em>LLMs</em>
 </a>
+<a class="recent-row" href="llms.html#intellect-4-technical-report">
+  <span>2026.12</span>
+  <strong>INTELLECT-4: Technical Report</strong>
+  <em>LLMs</em>
+</a>
 <a class="recent-row" href="llms.html#rethinking-text-simplification-evaluation-as-preference-learning">
   <span>2026.12</span>
   <strong>Rethinking Text Simplification Evaluation as Preference Learning</strong>
@@ -165,11 +170,6 @@ toc: false
   <span>2026.12</span>
   <strong>In-Context Learning as a Rehearsal of Recovery for Depth Pruning</strong>
   <em>Training</em>
-</a>
-<a class="recent-row" href="reinforcement-learning.html#reinforce-k-stable-asynchronous-rl-with-kl-regularized-importance-sampling">
-  <span>2026.12</span>
-  <strong>REINFORCE-K: Stable Asynchronous RL with KL-Regularized Importance Sampling</strong>
-  <em>Reinforcement Learning</em>
 </a>
   </div>
 </section>

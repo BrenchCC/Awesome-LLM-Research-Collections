@@ -11,8 +11,8 @@ toc: false
   <p class="eyebrow">Research category</p>
   <p class="category-summary">Foundation model reports, inference methods, long-context language modeling, coding, and reasoning systems.</p>
   <div class="stat-strip compact-strip">
-    <div><strong>35</strong><span>Papers</span></div>
-    <div><strong>102</strong><span>Resource links</span></div>
+    <div><strong>36</strong><span>Papers</span></div>
+    <div><strong>106</strong><span>Resource links</span></div>
     <div><strong>2026.12</strong><span>Latest month</span></div>
   </div>
   <nav class="section-nav" aria-label="Subcategories">
@@ -26,7 +26,7 @@ toc: false
 
 <section class="paper-section" id="foundation-models">
   <div class="section-heading compact">
-    <p class="eyebrow">21 papers</p>
+    <p class="eyebrow">22 papers</p>
     <h2>Foundation Models</h2>
   </div>
   <div class="paper-grid">
@@ -53,6 +53,20 @@ toc: false
   <div class="paper-links">
 <a class="resource-link" href="https://arxiv.org/abs/2612.11484" target="_blank" rel="noopener"><img src="../../assets/icons/arxiv.svg" alt="" aria-hidden="true" />Paper</a>
 <a class="resource-link" href="https://www.minimax.io/blog/m4" target="_blank" rel="noopener"><img src="../../assets/icons/project.svg" alt="" aria-hidden="true" />Project</a>
+  </div>
+</article>
+<article class="paper-card" id="intellect-4-technical-report">
+  <div class="paper-meta">
+    <span>2026.12</span>
+    <span>Foundation Models</span>
+  </div>
+  <h3>INTELLECT-4: Technical Report</h3>
+  <p>Prime Intellect developed INTELLECT-4, a 284B-parameter mixture-of-experts model, by applying supervised fine-tuning and asynchronous reinforcement learning to DeepSeek-V4-Flash-Base. Trained in prime-agent to use a persistent Python kernel to call tools, compact context, and delegate subtasks, it outperformed DeepSeek-V4-Flash-0731, a model derived from the same base, on 13 of 14 agentic benchmarks.</p>
+  <div class="paper-links">
+<a class="resource-link" href="https://arxiv.org/abs/2612.35428" target="_blank" rel="noopener"><img src="../../assets/icons/arxiv.svg" alt="" aria-hidden="true" />Paper</a>
+<a class="resource-link" href="https://www.primeintellect.ai/blog/intellect-4" target="_blank" rel="noopener"><img src="../../assets/icons/project.svg" alt="" aria-hidden="true" />Project</a>
+<a class="resource-link" href="https://github.com/PrimeIntellect-ai/prime-rl" target="_blank" rel="noopener"><img src="../../assets/icons/github.svg" alt="" aria-hidden="true" />Code</a>
+<a class="resource-link" href="https://huggingface.co/PrimeIntellect/INTELLECT-4" target="_blank" rel="noopener"><img src="../../assets/icons/huggingface.svg" alt="" aria-hidden="true" />Hugging Face</a>
   </div>
 </article>
 <article class="paper-card" id="bdh-cq-in-context-learning-with-recurrent-latent-reasoning">

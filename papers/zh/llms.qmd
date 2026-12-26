@@ -11,8 +11,8 @@ toc: false
   <p class="eyebrow">研究分类</p>
   <p class="category-summary">基础模型报告、推理方法、长上下文语言建模、代码与推理系统研究。</p>
   <div class="stat-strip compact-strip">
-    <div><strong>35</strong><span>论文</span></div>
-    <div><strong>102</strong><span>资源链接</span></div>
+    <div><strong>36</strong><span>论文</span></div>
+    <div><strong>106</strong><span>资源链接</span></div>
     <div><strong>2026.12</strong><span>最新月份</span></div>
   </div>
   <nav class="section-nav" aria-label="子分类">
@@ -26,7 +26,7 @@ toc: false
 
 <section class="paper-section" id="foundation-models">
   <div class="section-heading compact">
-    <p class="eyebrow">21 篇论文</p>
+    <p class="eyebrow">22 篇论文</p>
     <h2>基础模型</h2>
   </div>
   <div class="paper-grid">
@@ -53,6 +53,20 @@ toc: false
   <div class="paper-links">
 <a class="resource-link" href="https://arxiv.org/abs/2612.11484" target="_blank" rel="noopener"><img src="../../assets/icons/arxiv.svg" alt="" aria-hidden="true" />论文</a>
 <a class="resource-link" href="https://www.minimax.io/blog/m4" target="_blank" rel="noopener"><img src="../../assets/icons/project.svg" alt="" aria-hidden="true" />项目</a>
+  </div>
+</article>
+<article class="paper-card" id="intellect-4-technical-report">
+  <div class="paper-meta">
+    <span>2026.12</span>
+    <span>基础模型</span>
+  </div>
+  <h3>INTELLECT-4: Technical Report</h3>
+  <p>Prime Intellect 在 DeepSeek-V4-Flash-Base 上进行监督微调和异步强化学习，得到拥有 2840 亿参数的混合专家模型 INTELLECT-4。该模型在 prime-agent 中学习通过持久运行的 Python 内核调用工具、压缩上下文并向子智能体分派任务，在 14 项智能体基准测试中有 13 项超过了基于同一底座的 DeepSeek-V4-Flash-0731。</p>
+  <div class="paper-links">
+<a class="resource-link" href="https://arxiv.org/abs/2612.35428" target="_blank" rel="noopener"><img src="../../assets/icons/arxiv.svg" alt="" aria-hidden="true" />论文</a>
+<a class="resource-link" href="https://www.primeintellect.ai/blog/intellect-4" target="_blank" rel="noopener"><img src="../../assets/icons/project.svg" alt="" aria-hidden="true" />项目</a>
+<a class="resource-link" href="https://github.com/PrimeIntellect-ai/prime-rl" target="_blank" rel="noopener"><img src="../../assets/icons/github.svg" alt="" aria-hidden="true" />代码</a>
+<a class="resource-link" href="https://huggingface.co/PrimeIntellect/INTELLECT-4" target="_blank" rel="noopener"><img src="../../assets/icons/huggingface.svg" alt="" aria-hidden="true" />Hugging Face</a>
   </div>
 </article>
 <article class="paper-card" id="bdh-cq-in-context-learning-with-recurrent-latent-reasoning">

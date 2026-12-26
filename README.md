@@ -138,6 +138,13 @@
   <a href="https://arxiv.org/abs/2612.11484"><img src="assets/icons/arxiv.svg" alt="Paper" width="20"></a>
   <a href="https://www.minimax.io/blog/m4"><img src="assets/icons/project.svg" alt="Project" width="20"></a>
 
+- **INTELLECT-4: Technical Report** (2026.12) \
+  **Description**: Prime Intellect developed INTELLECT-4, a 284B-parameter mixture-of-experts model, by applying supervised fine-tuning and asynchronous reinforcement learning to DeepSeek-V4-Flash-Base. Trained in prime-agent to use a persistent Python kernel to call tools, compact context, and delegate subtasks, it outperformed DeepSeek-V4-Flash-0731, a model derived from the same base, on 13 of 14 agentic benchmarks. \
+  <a href="https://arxiv.org/abs/2612.35428"><img src="assets/icons/arxiv.svg" alt="Paper" width="20"></a>
+  <a href="https://www.primeintellect.ai/blog/intellect-4"><img src="assets/icons/project.svg" alt="Project" width="20"></a>
+  <a href="https://github.com/PrimeIntellect-ai/prime-rl"><img src="assets/icons/github.svg" alt="Code" width="20"></a>
+  <a href="https://huggingface.co/PrimeIntellect/INTELLECT-4"><img src="assets/icons/huggingface.svg" alt="Hugging Face" width="20"></a>
+
 - **BDH-CQ: In-Context Learning with Recurrent Latent Reasoning** (2026.08) \
   **Description**: BDH-CQ combines in-context learning through continuously updated recurrent memory with iterative reasoning in a high-dimensional latent space, without verbalizing intermediate reasoning. On ARC-AGI-1, its 150M-parameter configuration attains 29.5% pass@2 at a computed cost of $0.0007 per task, improving the reported cost-accuracy frontier. \
   <a href="https://arxiv.org/abs/2608.09888"><img src="assets/icons/arxiv.svg" alt="Paper" width="20"></a>

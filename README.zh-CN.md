@@ -137,6 +137,13 @@
   <a href="https://arxiv.org/abs/2612.11484"><img src="assets/icons/arxiv.svg" alt="论文" width="20"></a>
   <a href="https://www.minimax.io/blog/m4"><img src="assets/icons/project.svg" alt="项目" width="20"></a>
 
+- **INTELLECT-4: Technical Report** (2026.12) \
+  **描述**: Prime Intellect 在 DeepSeek-V4-Flash-Base 上进行监督微调和异步强化学习，得到拥有 2840 亿参数的混合专家模型 INTELLECT-4。该模型在 prime-agent 中学习通过持久运行的 Python 内核调用工具、压缩上下文并向子智能体分派任务，在 14 项智能体基准测试中有 13 项超过了基于同一底座的 DeepSeek-V4-Flash-0731。 \
+  <a href="https://arxiv.org/abs/2612.35428"><img src="assets/icons/arxiv.svg" alt="论文" width="20"></a>
+  <a href="https://www.primeintellect.ai/blog/intellect-4"><img src="assets/icons/project.svg" alt="项目" width="20"></a>
+  <a href="https://github.com/PrimeIntellect-ai/prime-rl"><img src="assets/icons/github.svg" alt="代码" width="20"></a>
+  <a href="https://huggingface.co/PrimeIntellect/INTELLECT-4"><img src="assets/icons/huggingface.svg" alt="Hugging Face" width="20"></a>
+
 - **BDH-CQ: In-Context Learning with Recurrent Latent Reasoning** (2026.08) \
   **描述**: BDH-CQ 将通过持续更新的循环记忆实现的上下文学习，与高维潜在空间中的迭代推理相结合，无需将中间推理过程语言化。其 150M 参数配置在 ARC-AGI-1 上以每任务 $0.0007 的计算成本达到 29.5% 的 pass@2，改进了已有的成本—准确率前沿。 \
   <a href="https://arxiv.org/abs/2608.09888"><img src="assets/icons/arxiv.svg" alt="论文" width="20"></a>

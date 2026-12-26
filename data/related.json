@@ -120,8 +120,8 @@
       "note:scientific-agent-evaluation",
       "note:cold-start-agent-evaluation-dataset",
       "paper:2510.06538",
-      "paper:2608.09802",
       "paper:2611.26073",
+      "paper:2608.09802",
       "paper:2611.14320"
     ]
   ],
@@ -451,8 +451,8 @@
       "paper:2308.12966",
       "paper:2511.21631",
       "paper:2409.12191",
-      "paper:2611.26107",
-      "paper:2502.13923"
+      "paper:2502.13923",
+      "paper:2611.26107"
     ]
   ],
   "paper:2305.18290": [
@@ -614,8 +614,8 @@
       "paper:2606.19348",
       "paper:2601.02780",
       "paper:2505.09388",
-      "paper:2407.10671",
-      "paper:2612.11484"
+      "paper:2612.35428",
+      "paper:2407.10671"
     ]
   ],
   "paper:2501.05366": [
@@ -919,7 +919,7 @@
     [
       "paper:2412.19437",
       "paper:2512.02556",
-      "paper:2601.02780"
+      "paper:2612.35428"
     ]
   ],
   "paper:2510.26692": [
@@ -2402,8 +2402,7 @@
       "paper:2610.33568",
       "paper:bigbang-pursuing-open-ended-intelligence-through-self-evolving-synthesis-of-verifiable-frontier-tasks",
       "paper:2608.23283",
-      "note:skill-design-sharing",
-      "paper:2607.20465"
+      "note:skill-design-sharing"
     ]
   ],
   "paper:2610.01415": [
@@ -2972,6 +2971,17 @@
       "paper:2608.16859",
       "paper:2612.18082",
       "paper:2608.28122"
+    ]
+  ],
+  "paper:2612.35428": [
+    "7725682424c12a21db97",
+    [
+      "paper:2412.19437",
+      "paper:2405.04434",
+      "paper:2606.19348",
+      "paper:2601.02780",
+      "paper:2407.10671",
+      "paper:2505.09388"
     ]
   ],
   "paper:bigbang-pursuing-open-ended-intelligence-through-self-evolving-synthesis-of-verifiable-frontier-tasks": [
