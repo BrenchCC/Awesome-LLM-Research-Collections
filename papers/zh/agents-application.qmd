@@ -11,8 +11,8 @@ toc: false
   <p class="eyebrow">研究分类</p>
   <p class="category-summary">智能体系统、工具调用、记忆、AI 研究工作流和可复用技能生态。</p>
   <div class="stat-strip compact-strip">
-    <div><strong>58</strong><span>论文</span></div>
-    <div><strong>143</strong><span>资源链接</span></div>
+    <div><strong>59</strong><span>论文</span></div>
+    <div><strong>146</strong><span>资源链接</span></div>
     <div><strong>2026.12</strong><span>最新月份</span></div>
   </div>
   <nav class="section-nav" aria-label="子分类">
@@ -30,10 +30,23 @@ toc: false
 
 <section class="paper-section" id="computer-use">
   <div class="section-heading compact">
-    <p class="eyebrow">1 篇论文</p>
+    <p class="eyebrow">2 篇论文</p>
     <h2>计算机使用</h2>
   </div>
   <div class="paper-grid">
+<article class="paper-card" id="workx-a-privacy-first-and-cost-efficient-ai-assistant">
+  <div class="paper-meta">
+    <span>2026.12</span>
+    <span>计算机使用</span>
+  </div>
+  <h3>WorkX: A Privacy-first and Cost-efficient AI Assistant</h3>
+  <p>桌面智能体 WorkX 根据每轮任务的推理难度和预期工具使用情况，在端侧模型与云端模型之间选择，并基于共享的执行历史为各模型维护独立的上下文。在 9 组模拟多轮对话中，与纯云端推理相比，混合推理将云端 token 用量和预估 API 费用分别降低了 42.61% 和 38.05%，但平均综合评分也从 95.53 降至 86.44。</p>
+  <div class="paper-links">
+<a class="resource-link" href="https://arxiv.org/abs/2612.36899" target="_blank" rel="noopener"><img src="../../assets/icons/arxiv.svg" alt="" aria-hidden="true" />论文</a>
+<a class="resource-link" href="https://workx-app.pages.dev/" target="_blank" rel="noopener"><img src="../../assets/icons/project.svg" alt="" aria-hidden="true" />项目</a>
+<a class="resource-link" href="https://github.com/AMAP-ML/WorkX" target="_blank" rel="noopener"><img src="../../assets/icons/github.svg" alt="" aria-hidden="true" />代码</a>
+  </div>
+</article>
 <article class="paper-card" id="learning-from-failure-inference-time-self-improvement-for-computer-use-agents">
   <div class="paper-meta">
     <span>2026.06</span>

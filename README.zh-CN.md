@@ -1134,6 +1134,12 @@
 
 ## 计算机使用
 
+- **WorkX: A Privacy-first and Cost-efficient AI Assistant** (2026.12) \
+  **描述**: 桌面智能体 WorkX 根据每轮任务的推理难度和预期工具使用情况，在端侧模型与云端模型之间选择，并基于共享的执行历史为各模型维护独立的上下文。在 9 组模拟多轮对话中，与纯云端推理相比，混合推理将云端 token 用量和预估 API 费用分别降低了 42.61% 和 38.05%，但平均综合评分也从 95.53 降至 86.44。 \
+  <a href="https://arxiv.org/abs/2612.36899"><img src="assets/icons/arxiv.svg" alt="论文" width="20"></a>
+  <a href="https://workx-app.pages.dev/"><img src="assets/icons/project.svg" alt="项目" width="20"></a>
+  <a href="https://github.com/AMAP-ML/WorkX"><img src="assets/icons/github.svg" alt="代码" width="20"></a>
+
 - **Learning from Failure: Inference-Time Self-Improvement for Computer-Use Agents** (2026.06) \
   **描述**: 该论文提出面向 computer-use agents 的失败驱动推理时自改进循环，将失败轨迹转化为由 LLM 诊断生成的策略与代码补丁，而不是直接丢弃失败样本。在 OSWorld 上，该方法无需额外训练、仅增加适度推理开销，就将 OpenCUA-72B 的成功率从 42.3% 提升到 48.9%。 \
   <a href="https://arxiv.org/abs/2606.31270"><img src="assets/icons/arxiv.svg" alt="论文" width="20"></a>

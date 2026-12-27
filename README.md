@@ -1135,6 +1135,12 @@
 
 ## Computer Use
 
+- **WorkX: A Privacy-first and Cost-efficient AI Assistant** (2026.12) \
+  **Description**: WorkX is a desktop agent that chooses between on-device and cloud models each turn based on reasoning complexity and expected tool use, maintaining separate model contexts from a shared execution history. Across nine simulated multi-turn conversations, hybrid inference reduced cloud token usage by 42.61% and estimated API charges by 38.05% compared with cloud-only inference, while the mean composite score fell from 95.53 to 86.44. \
+  <a href="https://arxiv.org/abs/2612.36899"><img src="assets/icons/arxiv.svg" alt="Paper" width="20"></a>
+  <a href="https://workx-app.pages.dev/"><img src="assets/icons/project.svg" alt="Project" width="20"></a>
+  <a href="https://github.com/AMAP-ML/WorkX"><img src="assets/icons/github.svg" alt="Code" width="20"></a>
+
 - **Learning from Failure: Inference-Time Self-Improvement for Computer-Use Agents** (2026.06) \
   **Description**: This paper proposes a failure-driven inference-time self-improvement loop for computer-use agents that turns failed trajectories into LLM-diagnosed strategy and code patches, rather than discarding them. On OSWorld, it upgrades OpenCUA-72B from 42.3% to 48.9% without additional training and only modest inference overhead. \
   <a href="https://arxiv.org/abs/2606.31270"><img src="assets/icons/arxiv.svg" alt="Paper" width="20"></a>

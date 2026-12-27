@@ -23,8 +23,8 @@
       "note:rl-matters",
       "paper:2308.12966",
       "paper:2609.25270",
-      "paper:2502.13923",
-      "paper:2601.06487"
+      "paper:2601.06487",
+      "paper:2502.13923"
     ]
   ],
   "note:Entropy_Collapse": [
@@ -602,6 +602,7 @@
     [
       "paper:2602.04261",
       "note:cold-start-agent-evaluation-dataset",
+      "paper:2612.36899",
       "paper:2611.30962",
       "note:data-agents-levels",
       "paper:2605.18661"
@@ -1230,9 +1231,9 @@
       "paper:2609.35690",
       "paper:2609.11873",
       "paper:2610.32253",
-      "paper:2609.33439",
       "paper:2608.03392",
-      "paper:2610.18813"
+      "paper:2610.18813",
+      "paper:2612.18082"
     ]
   ],
   "paper:2603.15031": [
@@ -1484,7 +1485,7 @@
       "paper:2606.09471",
       "paper:2606.01249",
       "paper:2608.31046",
-      "paper:2611.03953"
+      "paper:2603.25562"
     ]
   ],
   "paper:2605.11609": [
@@ -1787,7 +1788,7 @@
       "paper:2602.12125",
       "paper:2610.17953",
       "paper:2608.31046",
-      "paper:2609.35259"
+      "paper:2601.18734"
     ]
   ],
   "paper:2606.27295": [
@@ -1831,7 +1832,7 @@
       "paper:2607.13285",
       "paper:2610.18813",
       "paper:2612.18082",
-      "paper:2608.05013"
+      "paper:2606.26300"
     ]
   ],
   "paper:2607.10350": [
@@ -1886,7 +1887,7 @@
       "note:data-agents-levels",
       "paper:2510.06538",
       "paper:2608.20202",
-      "note:benchmark-behind-the-benchmark"
+      "paper:2606.08625"
     ]
   ],
   "paper:2607.21557": [
@@ -2014,7 +2015,8 @@
     [
       "paper:2407.10671",
       "paper:2508.06471",
-      "paper:2601.07372"
+      "paper:2601.07372",
+      "paper:2612.36899"
     ]
   ],
   "paper:2608.11924": [
@@ -2079,8 +2081,7 @@
       "paper:2603.26499",
       "paper:2608.28122",
       "paper:2608.11924",
-      "paper:2606.05080",
-      "paper:2609.02749"
+      "paper:2606.05080"
     ]
   ],
   "paper:2608.18524": [
@@ -2462,8 +2463,8 @@
       "paper:2602.08234",
       "paper:2606.26790",
       "paper:2605.22642",
-      "paper:2610.35013",
-      "paper:2507.19849"
+      "paper:2507.19849",
+      "paper:2610.35013"
     ]
   ],
   "paper:2610.18813": [
@@ -2721,8 +2722,8 @@
       "paper:2603.19835",
       "paper:2610.11765",
       "paper:2603.22784",
-      "paper:2607.12395",
-      "paper:2602.20945"
+      "paper:2602.20945",
+      "paper:2607.12395"
     ]
   ],
   "paper:2611.18549": [
@@ -2982,6 +2983,15 @@
       "paper:2601.02780",
       "paper:2407.10671",
       "paper:2505.09388"
+    ]
+  ],
+  "paper:2612.36899": [
+    "97ca3104747a52f7d19b",
+    [
+      "paper:2412.13678",
+      "paper:2608.28281",
+      "paper:2612.29408",
+      "paper:2608.09888"
     ]
   ],
   "paper:bigbang-pursuing-open-ended-intelligence-through-self-evolving-synthesis-of-verifiable-frontier-tasks": [

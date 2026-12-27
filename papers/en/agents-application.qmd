@@ -11,8 +11,8 @@ toc: false
   <p class="eyebrow">Research category</p>
   <p class="category-summary">Agent systems, tool use, memory, AI research workflows, and reusable skill ecosystems.</p>
   <div class="stat-strip compact-strip">
-    <div><strong>58</strong><span>Papers</span></div>
-    <div><strong>143</strong><span>Resource links</span></div>
+    <div><strong>59</strong><span>Papers</span></div>
+    <div><strong>146</strong><span>Resource links</span></div>
     <div><strong>2026.12</strong><span>Latest month</span></div>
   </div>
   <nav class="section-nav" aria-label="Subcategories">
@@ -30,10 +30,23 @@ toc: false
 
 <section class="paper-section" id="computer-use">
   <div class="section-heading compact">
-    <p class="eyebrow">1 paper</p>
+    <p class="eyebrow">2 papers</p>
     <h2>Computer Use</h2>
   </div>
   <div class="paper-grid">
+<article class="paper-card" id="workx-a-privacy-first-and-cost-efficient-ai-assistant">
+  <div class="paper-meta">
+    <span>2026.12</span>
+    <span>Computer Use</span>
+  </div>
+  <h3>WorkX: A Privacy-first and Cost-efficient AI Assistant</h3>
+  <p>WorkX is a desktop agent that chooses between on-device and cloud models each turn based on reasoning complexity and expected tool use, maintaining separate model contexts from a shared execution history. Across nine simulated multi-turn conversations, hybrid inference reduced cloud token usage by 42.61% and estimated API charges by 38.05% compared with cloud-only inference, while the mean composite score fell from 95.53 to 86.44.</p>
+  <div class="paper-links">
+<a class="resource-link" href="https://arxiv.org/abs/2612.36899" target="_blank" rel="noopener"><img src="../../assets/icons/arxiv.svg" alt="" aria-hidden="true" />Paper</a>
+<a class="resource-link" href="https://workx-app.pages.dev/" target="_blank" rel="noopener"><img src="../../assets/icons/project.svg" alt="" aria-hidden="true" />Project</a>
+<a class="resource-link" href="https://github.com/AMAP-ML/WorkX" target="_blank" rel="noopener"><img src="../../assets/icons/github.svg" alt="" aria-hidden="true" />Code</a>
+  </div>
+</article>
 <article class="paper-card" id="learning-from-failure-inference-time-self-improvement-for-computer-use-agents">
   <div class="paper-meta">
     <span>2026.06</span>
