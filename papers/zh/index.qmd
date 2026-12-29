@@ -10,9 +10,9 @@ toc: false
   <p class="eyebrow">研究图谱</p>
   <p class="category-summary">按研究分类浏览论文目录，或快速查看近期收录条目。</p>
   <div class="stat-strip">
-    <div><strong>251</strong><span>论文</span></div>
+    <div><strong>252</strong><span>论文</span></div>
     <div><strong>11</strong><span>分类</span></div>
-    <div><strong>634</strong><span>资源链接</span></div>
+    <div><strong>636</strong><span>资源链接</span></div>
     <div><strong>2026.12</strong><span>最新月份</span></div>
   </div>
 </section>
@@ -42,7 +42,7 @@ toc: false
   </div>
 </a>
 <a class="category-card" href="multimodal-llms.html">
-  <span class="category-count">30 篇论文</span>
+  <span class="category-count">31 篇论文</span>
   <h3>多模态大模型</h3>
   <p>连接视觉、视频、动作与语言推理的多模态理解和生成研究。</p>
   <div class="category-foot">
@@ -156,6 +156,11 @@ toc: false
   <strong>Vidu S3: Real-Time Interaction, Editing, and Code-Driven Gaming</strong>
   <em>多模态大模型</em>
 </a>
+<a class="recent-row" href="multimodal-llms.html#imagining-text-only-training-for-streaming-omni-modal-interaction">
+  <span>2026.12</span>
+  <strong>Imagining: Text-Only Training for Streaming Omni-Modal Interaction</strong>
+  <em>多模态大模型</em>
+</a>
 <a class="recent-row" href="multimodal-llms.html#demystifying-thinking-with-images">
   <span>2026.12</span>
   <strong>Demystifying Thinking With Images</strong>
@@ -165,11 +170,6 @@ toc: false
   <span>2026.12</span>
   <strong>WeMM-Embedding-Omni: Pushing the Embedding Frontier Across Modalities, Tasks, and Scales</strong>
   <em>嵌入模型</em>
-</a>
-<a class="recent-row" href="training.html#in-context-learning-as-a-rehearsal-of-recovery-for-depth-pruning">
-  <span>2026.12</span>
-  <strong>In-Context Learning as a Rehearsal of Recovery for Depth Pruning</strong>
-  <em>训练</em>
 </a>
   </div>
 </section>

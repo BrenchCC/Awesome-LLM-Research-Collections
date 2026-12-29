@@ -374,6 +374,11 @@
 
 ## 视觉语言
 
+- **Imagining: Text-Only Training for Streaming Omni-Modal Interaction** (2026.12) \
+  **描述**: Imagining 用 3.6 万段纯文本对话微调 Qwen3-Omni 的语言模块，将每段音视频场景描述与目标回复或静默标记配对，让模型学会何时回应。推理时，模型通过原有编码器处理真实音视频流，在六项基准中的五项上超过了四个开源流式全模态模型。 \
+  <a href="https://arxiv.org/abs/2612.38500"><img src="assets/icons/arxiv.svg" alt="论文" width="20"></a>
+  <a href="https://github.com/HarlandZZC/Imagining"><img src="assets/icons/github.svg" alt="代码" width="20"></a>
+
 - **HiUni: Harmonizing Understanding and Generation in Shared Visual Space** (2026.11) \
   **描述**: HiUni 扩展预训练视觉语言模型，让图像理解、生成与编辑共用同一个语言对齐的 ViT 和稠密 Transformer 主干。其 Pixel Diffusion Head 与轻量 HiGate 通路支持像素空间合成，同时基本保持原模型的图像理解表现。 \
   <a href="https://arxiv.org/abs/2611.26107"><img src="assets/icons/arxiv.svg" alt="论文" width="20"></a>

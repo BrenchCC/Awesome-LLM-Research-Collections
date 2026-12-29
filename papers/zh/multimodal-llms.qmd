@@ -11,8 +11,8 @@ toc: false
   <p class="eyebrow">研究分类</p>
   <p class="category-summary">连接视觉、视频、动作与语言推理的多模态理解和生成研究。</p>
   <div class="stat-strip compact-strip">
-    <div><strong>30</strong><span>论文</span></div>
-    <div><strong>97</strong><span>资源链接</span></div>
+    <div><strong>31</strong><span>论文</span></div>
+    <div><strong>99</strong><span>资源链接</span></div>
     <div><strong>2026.12</strong><span>最新月份</span></div>
   </div>
   <nav class="section-nav" aria-label="子分类">
@@ -74,10 +74,22 @@ toc: false
 </section>
 <section class="paper-section" id="vision-language">
   <div class="section-heading compact">
-    <p class="eyebrow">20 篇论文</p>
+    <p class="eyebrow">21 篇论文</p>
     <h2>视觉语言</h2>
   </div>
   <div class="paper-grid">
+<article class="paper-card" id="imagining-text-only-training-for-streaming-omni-modal-interaction">
+  <div class="paper-meta">
+    <span>2026.12</span>
+    <span>视觉语言</span>
+  </div>
+  <h3>Imagining: Text-Only Training for Streaming Omni-Modal Interaction</h3>
+  <p>Imagining 用 3.6 万段纯文本对话微调 Qwen3-Omni 的语言模块，将每段音视频场景描述与目标回复或静默标记配对，让模型学会何时回应。推理时，模型通过原有编码器处理真实音视频流，在六项基准中的五项上超过了四个开源流式全模态模型。</p>
+  <div class="paper-links">
+<a class="resource-link" href="https://arxiv.org/abs/2612.38500" target="_blank" rel="noopener"><img src="../../assets/icons/arxiv.svg" alt="" aria-hidden="true" />论文</a>
+<a class="resource-link" href="https://github.com/HarlandZZC/Imagining" target="_blank" rel="noopener"><img src="../../assets/icons/github.svg" alt="" aria-hidden="true" />代码</a>
+  </div>
+</article>
 <article class="paper-card" id="hiuni-harmonizing-understanding-and-generation-in-shared-visual-space">
   <div class="paper-meta">
     <span>2026.11</span>

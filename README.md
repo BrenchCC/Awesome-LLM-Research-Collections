@@ -375,6 +375,11 @@
 
 ## Vision-Language
 
+- **Imagining: Text-Only Training for Streaming Omni-Modal Interaction** (2026.12) \
+  **Description**: Imagining fine-tunes the language component of Qwen3-Omni on 36,000 text-only dialogues, pairing each successive scene description with a reply or a silence marker to teach the model when to respond. At inference, the model processes real audio and video streams through its original encoders and outperforms four open-source streaming omni-modal models on five of six benchmarks. \
+  <a href="https://arxiv.org/abs/2612.38500"><img src="assets/icons/arxiv.svg" alt="Paper" width="20"></a>
+  <a href="https://github.com/HarlandZZC/Imagining"><img src="assets/icons/github.svg" alt="Code" width="20"></a>
+
 - **HiUni: Harmonizing Understanding and Generation in Shared Visual Space** (2026.11) \
   **Description**: HiUni extends a pretrained vision-language model to share one language-aligned ViT and dense Transformer backbone across image understanding, generation, and editing. A Pixel Diffusion Head and lightweight HiGate pathway enable pixel-space synthesis while retaining the base model's understanding performance. \
   <a href="https://arxiv.org/abs/2611.26107"><img src="assets/icons/arxiv.svg" alt="Paper" width="20"></a>
