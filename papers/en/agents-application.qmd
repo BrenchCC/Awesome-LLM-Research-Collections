@@ -11,8 +11,8 @@ toc: false
   <p class="eyebrow">Research category</p>
   <p class="category-summary">Agent systems, tool use, memory, AI research workflows, and reusable skill ecosystems.</p>
   <div class="stat-strip compact-strip">
-    <div><strong>59</strong><span>Papers</span></div>
-    <div><strong>146</strong><span>Resource links</span></div>
+    <div><strong>60</strong><span>Papers</span></div>
+    <div><strong>150</strong><span>Resource links</span></div>
     <div><strong>2026.12</strong><span>Latest month</span></div>
   </div>
   <nav class="section-nav" aria-label="Subcategories">
@@ -268,10 +268,24 @@ toc: false
 </section>
 <section class="paper-section" id="agent-skills">
   <div class="section-heading compact">
-    <p class="eyebrow">4 papers</p>
+    <p class="eyebrow">5 papers</p>
     <h2>Agent Skills</h2>
   </div>
   <div class="paper-grid">
+<article class="paper-card" id="med-e1-towards-building-action-infrastructure-for-medical-agents-by-recursive-self-improvement">
+  <div class="paper-meta">
+    <span>2026.12</span>
+    <span>Agent Skills</span>
+  </div>
+  <h3>med-e1: Towards Building Action Infrastructure for Medical Agents by Recursive Self-Improvement</h3>
+  <p>The med-e1 plugin library pairs step-by-step clinical skills with 15 tools that let medical agents consult 75 reference sources. Its recursive self-improvement engine revises plugins using agent session logs, uses validation tasks to decide which edits to keep or roll back, and refines the strategy for proposing future edits.</p>
+  <div class="paper-links">
+<a class="resource-link" href="https://arxiv.org/abs/2612.35112" target="_blank" rel="noopener"><img src="../../assets/icons/arxiv.svg" alt="" aria-hidden="true" />Paper</a>
+<a class="resource-link" href="https://uni-medical.github.io/med-e1/" target="_blank" rel="noopener"><img src="../../assets/icons/project.svg" alt="" aria-hidden="true" />Project</a>
+<a class="resource-link" href="https://github.com/uni-medical/med-e1" target="_blank" rel="noopener"><img src="../../assets/icons/github.svg" alt="" aria-hidden="true" />Code</a>
+<a class="resource-link" href="https://huggingface.co/datasets/med-e/med-e1" target="_blank" rel="noopener"><img src="../../assets/icons/huggingface.svg" alt="" aria-hidden="true" />Hugging Face</a>
+  </div>
+</article>
 <article class="paper-card" id="skillevo-self-renewing-evolution-gradients-from-multi-turn-interaction-feedback">
   <div class="paper-meta">
     <span>2026.08</span>

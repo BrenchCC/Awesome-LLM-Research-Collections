@@ -1231,6 +1231,13 @@
 
 ## Agent Skills
 
+- **med-e1: Towards Building Action Infrastructure for Medical Agents by Recursive Self-Improvement** (2026.12) \
+  **Description**: The med-e1 plugin library pairs step-by-step clinical skills with 15 tools that let medical agents consult 75 reference sources. Its recursive self-improvement engine revises plugins using agent session logs, uses validation tasks to decide which edits to keep or roll back, and refines the strategy for proposing future edits. \
+  <a href="https://arxiv.org/abs/2612.35112"><img src="assets/icons/arxiv.svg" alt="Paper" width="20"></a>
+  <a href="https://uni-medical.github.io/med-e1/"><img src="assets/icons/project.svg" alt="Project" width="20"></a>
+  <a href="https://github.com/uni-medical/med-e1"><img src="assets/icons/github.svg" alt="Code" width="20"></a>
+  <a href="https://huggingface.co/datasets/med-e/med-e1"><img src="assets/icons/huggingface.svg" alt="Hugging Face" width="20"></a>
+
 - **SkillEvo: Self-Renewing Evolution Gradients from Multi-Turn Interaction Feedback** (2026.08) \
   **Description**: SkillEvo evolves agent skills using multi-turn user simulation to continuously generate feedback that reveals layered interaction failures. An independent governance layer repairs factual degradation and structural bloat, outperforming self-reflection and single-turn-QA-driven evolution across production cloud-service skills. \
   <a href="https://arxiv.org/abs/2608.13120"><img src="assets/icons/arxiv.svg" alt="Paper" width="20"></a>

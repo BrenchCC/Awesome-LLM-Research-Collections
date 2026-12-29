@@ -1230,6 +1230,13 @@
 
 ## 智能体技能
 
+- **med-e1: Towards Building Action Infrastructure for Medical Agents by Recursive Self-Improvement** (2026.12) \
+  **描述**: med-e1 将分步临床技能与 15 种工具封装成插件，供医疗智能体查阅 75 个参考来源。其递归自改进引擎根据智能体的任务记录修改插件，通过验证任务决定保留还是回滚改动，并持续调整后续的插件修改策略。 \
+  <a href="https://arxiv.org/abs/2612.35112"><img src="assets/icons/arxiv.svg" alt="论文" width="20"></a>
+  <a href="https://uni-medical.github.io/med-e1/"><img src="assets/icons/project.svg" alt="项目" width="20"></a>
+  <a href="https://github.com/uni-medical/med-e1"><img src="assets/icons/github.svg" alt="代码" width="20"></a>
+  <a href="https://huggingface.co/datasets/med-e/med-e1"><img src="assets/icons/huggingface.svg" alt="Hugging Face" width="20"></a>
+
 - **SkillEvo: Self-Renewing Evolution Gradients from Multi-Turn Interaction Feedback** (2026.08) \
   **描述**: SkillEvo 通过多轮用户模拟持续生成反馈，逐层暴露智能体技能在交互中出现的缺陷并驱动其演化。独立的治理层主动修复事实退化与结构膨胀，在生产云服务技能上优于自反思和单轮问答驱动的演化方法。 \
   <a href="https://arxiv.org/abs/2608.13120"><img src="assets/icons/arxiv.svg" alt="论文" width="20"></a>
