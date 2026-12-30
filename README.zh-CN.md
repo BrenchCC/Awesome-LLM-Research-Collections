@@ -742,6 +742,12 @@
   <a href="https://arxiv.org/abs/2609.20807"><img src="assets/icons/arxiv.svg" alt="论文" width="20"></a>
   <a href="https://github.com/martin-marek/score-centering"><img src="assets/icons/github.svg" alt="代码" width="20"></a>
 
+- **Tail-Likelihood Reinforcement Learning** (2026.09) \
+  **描述**: 该论文提出 Tail-Likelihood Reinforcement Learning (TailRL)，以连续奖励超过随机选取阈值的对数概率替代期望奖励作为优化目标，且只需修改 GRPO 或 RLOO 的优势函数。其梯度是 Best-of-k 梯度的混合，会提高稀有高奖励 rollout 的权重，帮助模型避免次优解，并在推理时从更多采样中获得更大收益。 \
+  <a href="https://arxiv.org/abs/2609.02987"><img src="assets/icons/arxiv.svg" alt="论文" width="20"></a>
+  <a href="https://zanette-labs.github.io/TailRL-website/"><img src="assets/icons/project.svg" alt="项目" width="20"></a>
+  <a href="https://github.com/Zanette-Labs/TailRL"><img src="assets/icons/github.svg" alt="代码" width="20"></a>
+
 - **Is One Layer Enough? Training A Single Transformer Layer Can Match Full-Parameter RL Training** (2026.07) \
   **描述**: 该论文提出层贡献度指标，用于衡量单独训练每个 Transformer 层能够恢复多少全参数强化学习增益。跨多种模型、强化学习算法和任务的实验表明，强化学习增益稳定集中在少数中间层，且单层训练可以达到甚至超过全参数训练。 \
   <a href="https://arxiv.org/abs/2607.01232"><img src="assets/icons/arxiv.svg" alt="论文" width="20"></a>
