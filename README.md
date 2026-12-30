@@ -749,6 +749,12 @@
   <a href="https://arxiv.org/abs/2609.20807"><img src="assets/icons/arxiv.svg" alt="Paper" width="20"></a>
   <a href="https://github.com/martin-marek/score-centering"><img src="assets/icons/github.svg" alt="Code" width="20"></a>
 
+- **Tail-Likelihood Reinforcement Learning** (2026.09) \
+  **Description**: This paper introduces Tail-Likelihood Reinforcement Learning (TailRL), which replaces the expected-reward objective with the log-probability that a continuous reward exceeds a randomly chosen threshold and needs only a modified GRPO or RLOO advantage. Its gradient is a mixture of Best-of-k gradients that upweights rare high-reward rollouts, helping models avoid suboptimal solutions and benefit more from additional samples at inference time. \
+  <a href="https://arxiv.org/abs/2609.02987"><img src="assets/icons/arxiv.svg" alt="Paper" width="20"></a>
+  <a href="https://zanette-labs.github.io/TailRL-website/"><img src="assets/icons/project.svg" alt="Project" width="20"></a>
+  <a href="https://github.com/Zanette-Labs/TailRL"><img src="assets/icons/github.svg" alt="Code" width="20"></a>
+
 - **Is One Layer Enough? Training A Single Transformer Layer Can Match Full-Parameter RL Training** (2026.07) \
   **Description**: This paper introduces layer contribution to measure how much of full-parameter RL improvement can be recovered by training each transformer layer independently. Across multiple models, RL algorithms, and tasks, it finds that gains consistently concentrate in a few middle layers and that single-layer training can match or surpass full-parameter training. \
   <a href="https://arxiv.org/abs/2607.01232"><img src="assets/icons/arxiv.svg" alt="Paper" width="20"></a>
