@@ -380,6 +380,12 @@
   <a href="https://arxiv.org/abs/2612.38500"><img src="assets/icons/arxiv.svg" alt="Paper" width="20"></a>
   <a href="https://github.com/HarlandZZC/Imagining"><img src="assets/icons/github.svg" alt="Code" width="20"></a>
 
+- **Spatial Coding First Exam: Evaluating Native Spatial Coding of VLMs in Metric Space** (2026.12) \
+  **Description**: Spatial Coding First Exam evaluates whether vision-language models can write executable 3D programs that reconstruct driving, indoor, and tabletop scenes at real-world scale, measuring geometric, semantic, and visual fidelity. In simulations across all three domains, adding depth information to RGB images reduced mean geometric error and improved overall downstream task success rates. \
+  <a href="https://arxiv.org/abs/2612.39846"><img src="assets/icons/arxiv.svg" alt="Paper" width="20"></a>
+  <a href="https://ganwanshui.github.io/Spatial-Coding-First-Exam/"><img src="assets/icons/project.svg" alt="Project" width="20"></a>
+  <a href="https://github.com/GANWANSHUI/Spatial-Coding-First-Exam"><img src="assets/icons/github.svg" alt="Code" width="20"></a>
+
 - **HiUni: Harmonizing Understanding and Generation in Shared Visual Space** (2026.11) \
   **Description**: HiUni extends a pretrained vision-language model to share one language-aligned ViT and dense Transformer backbone across image understanding, generation, and editing. A Pixel Diffusion Head and lightweight HiGate pathway enable pixel-space synthesis while retaining the base model's understanding performance. \
   <a href="https://arxiv.org/abs/2611.26107"><img src="assets/icons/arxiv.svg" alt="Paper" width="20"></a>

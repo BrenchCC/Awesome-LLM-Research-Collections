@@ -10,9 +10,9 @@ toc: false
   <p class="eyebrow">Research atlas</p>
   <p class="category-summary">Browse the paper catalog by research category or jump into the newest curated entries.</p>
   <div class="stat-strip">
-    <div><strong>252</strong><span>Papers</span></div>
+    <div><strong>253</strong><span>Papers</span></div>
     <div><strong>11</strong><span>Categories</span></div>
-    <div><strong>636</strong><span>Resource links</span></div>
+    <div><strong>639</strong><span>Resource links</span></div>
     <div><strong>2026.12</strong><span>Latest month</span></div>
   </div>
 </section>
@@ -42,7 +42,7 @@ toc: false
   </div>
 </a>
 <a class="category-card" href="multimodal-llms.html">
-  <span class="category-count">31 papers</span>
+  <span class="category-count">32 papers</span>
   <h3>Multimodal LLMs</h3>
   <p>Vision-language, video-language, and VLA research that connects perception with language reasoning.</p>
   <div class="category-foot">
@@ -161,15 +161,15 @@ toc: false
   <strong>Imagining: Text-Only Training for Streaming Omni-Modal Interaction</strong>
   <em>Multimodal LLMs</em>
 </a>
+<a class="recent-row" href="multimodal-llms.html#spatial-coding-first-exam-evaluating-native-spatial-coding-of-vlms-in-metric-space">
+  <span>2026.12</span>
+  <strong>Spatial Coding First Exam: Evaluating Native Spatial Coding of VLMs in Metric Space</strong>
+  <em>Multimodal LLMs</em>
+</a>
 <a class="recent-row" href="multimodal-llms.html#demystifying-thinking-with-images">
   <span>2026.12</span>
   <strong>Demystifying Thinking With Images</strong>
   <em>Multimodal LLMs</em>
-</a>
-<a class="recent-row" href="embeddings.html#wemm-embedding-omni-pushing-the-embedding-frontier-across-modalities-tasks-and-scales">
-  <span>2026.12</span>
-  <strong>WeMM-Embedding-Omni: Pushing the Embedding Frontier Across Modalities, Tasks, and Scales</strong>
-  <em>Embeddings</em>
 </a>
   </div>
 </section>
