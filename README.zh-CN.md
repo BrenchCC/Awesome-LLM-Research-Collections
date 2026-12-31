@@ -385,6 +385,12 @@
   <a href="https://ganwanshui.github.io/Spatial-Coding-First-Exam/"><img src="assets/icons/project.svg" alt="项目" width="20"></a>
   <a href="https://github.com/GANWANSHUI/Spatial-Coding-First-Exam"><img src="assets/icons/github.svg" alt="代码" width="20"></a>
 
+- **SingVL: Strengthening and Unifying Specialist Capabilities in Vision-Language Models** (2026.12) \
+  **描述**: SingVL 结合专家示范监督微调与多教师同策略蒸馏，将感知、推理和认知能力整合到同一个视觉语言模型中。在涵盖 107 种评测配置的对比中，SingVL 在公开通用、公开安全、内部专项和端到端内容审核四类评测中的平均得分均超过了基座模型。 \
+  <a href="https://arxiv.org/abs/2612.33738"><img src="assets/icons/arxiv.svg" alt="论文" width="20"></a>
+  <a href="https://www.inclusion-ai.org/SingVL/"><img src="assets/icons/project.svg" alt="项目" width="20"></a>
+  <a href="https://github.com/inclusionAI/SingVL"><img src="assets/icons/github.svg" alt="代码" width="20"></a>
+
 - **HiUni: Harmonizing Understanding and Generation in Shared Visual Space** (2026.11) \
   **描述**: HiUni 扩展预训练视觉语言模型，让图像理解、生成与编辑共用同一个语言对齐的 ViT 和稠密 Transformer 主干。其 Pixel Diffusion Head 与轻量 HiGate 通路支持像素空间合成，同时基本保持原模型的图像理解表现。 \
   <a href="https://arxiv.org/abs/2611.26107"><img src="assets/icons/arxiv.svg" alt="论文" width="20"></a>

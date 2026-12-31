@@ -11,8 +11,8 @@ toc: false
   <p class="eyebrow">Research category</p>
   <p class="category-summary">Vision-language, video-language, and VLA research that connects perception with language reasoning.</p>
   <div class="stat-strip compact-strip">
-    <div><strong>32</strong><span>Papers</span></div>
-    <div><strong>102</strong><span>Resource links</span></div>
+    <div><strong>33</strong><span>Papers</span></div>
+    <div><strong>105</strong><span>Resource links</span></div>
     <div><strong>2026.12</strong><span>Latest month</span></div>
   </div>
   <nav class="section-nav" aria-label="Subcategories">
@@ -74,7 +74,7 @@ toc: false
 </section>
 <section class="paper-section" id="vision-language">
   <div class="section-heading compact">
-    <p class="eyebrow">22 papers</p>
+    <p class="eyebrow">23 papers</p>
     <h2>Vision-Language</h2>
   </div>
   <div class="paper-grid">
@@ -101,6 +101,19 @@ toc: false
 <a class="resource-link" href="https://arxiv.org/abs/2612.39846" target="_blank" rel="noopener"><img src="../../assets/icons/arxiv.svg" alt="" aria-hidden="true" />Paper</a>
 <a class="resource-link" href="https://ganwanshui.github.io/Spatial-Coding-First-Exam/" target="_blank" rel="noopener"><img src="../../assets/icons/project.svg" alt="" aria-hidden="true" />Project</a>
 <a class="resource-link" href="https://github.com/GANWANSHUI/Spatial-Coding-First-Exam" target="_blank" rel="noopener"><img src="../../assets/icons/github.svg" alt="" aria-hidden="true" />Code</a>
+  </div>
+</article>
+<article class="paper-card" id="singvl-strengthening-and-unifying-specialist-capabilities-in-vision-language-models">
+  <div class="paper-meta">
+    <span>2026.12</span>
+    <span>Vision-Language</span>
+  </div>
+  <h3>SingVL: Strengthening and Unifying Specialist Capabilities in Vision-Language Models</h3>
+  <p>SingVL combines supervised fine-tuning on expert demonstrations with multi-teacher on-policy distillation to integrate perception, reasoning, and cognition into one vision-language model. Across 107 evaluation configurations, SingVL outscored its base model on average in each of four categories covering general capabilities, safety, specialist tasks, and end-to-end content moderation.</p>
+  <div class="paper-links">
+<a class="resource-link" href="https://arxiv.org/abs/2612.33738" target="_blank" rel="noopener"><img src="../../assets/icons/arxiv.svg" alt="" aria-hidden="true" />Paper</a>
+<a class="resource-link" href="https://www.inclusion-ai.org/SingVL/" target="_blank" rel="noopener"><img src="../../assets/icons/project.svg" alt="" aria-hidden="true" />Project</a>
+<a class="resource-link" href="https://github.com/inclusionAI/SingVL" target="_blank" rel="noopener"><img src="../../assets/icons/github.svg" alt="" aria-hidden="true" />Code</a>
   </div>
 </article>
 <article class="paper-card" id="hiuni-harmonizing-understanding-and-generation-in-shared-visual-space">

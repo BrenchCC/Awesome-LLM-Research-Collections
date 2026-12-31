@@ -386,6 +386,12 @@
   <a href="https://ganwanshui.github.io/Spatial-Coding-First-Exam/"><img src="assets/icons/project.svg" alt="Project" width="20"></a>
   <a href="https://github.com/GANWANSHUI/Spatial-Coding-First-Exam"><img src="assets/icons/github.svg" alt="Code" width="20"></a>
 
+- **SingVL: Strengthening and Unifying Specialist Capabilities in Vision-Language Models** (2026.12) \
+  **Description**: SingVL combines supervised fine-tuning on expert demonstrations with multi-teacher on-policy distillation to integrate perception, reasoning, and cognition into one vision-language model. Across 107 evaluation configurations, SingVL outscored its base model on average in each of four categories covering general capabilities, safety, specialist tasks, and end-to-end content moderation. \
+  <a href="https://arxiv.org/abs/2612.33738"><img src="assets/icons/arxiv.svg" alt="Paper" width="20"></a>
+  <a href="https://www.inclusion-ai.org/SingVL/"><img src="assets/icons/project.svg" alt="Project" width="20"></a>
+  <a href="https://github.com/inclusionAI/SingVL"><img src="assets/icons/github.svg" alt="Code" width="20"></a>
+
 - **HiUni: Harmonizing Understanding and Generation in Shared Visual Space** (2026.11) \
   **Description**: HiUni extends a pretrained vision-language model to share one language-aligned ViT and dense Transformer backbone across image understanding, generation, and editing. A Pixel Diffusion Head and lightweight HiGate pathway enable pixel-space synthesis while retaining the base model's understanding performance. \
   <a href="https://arxiv.org/abs/2611.26107"><img src="assets/icons/arxiv.svg" alt="Paper" width="20"></a>

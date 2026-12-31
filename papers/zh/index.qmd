@@ -10,9 +10,9 @@ toc: false
   <p class="eyebrow">研究图谱</p>
   <p class="category-summary">按研究分类浏览论文目录，或快速查看近期收录条目。</p>
   <div class="stat-strip">
-    <div><strong>253</strong><span>论文</span></div>
+    <div><strong>254</strong><span>论文</span></div>
     <div><strong>11</strong><span>分类</span></div>
-    <div><strong>639</strong><span>资源链接</span></div>
+    <div><strong>642</strong><span>资源链接</span></div>
     <div><strong>2026.12</strong><span>最新月份</span></div>
   </div>
 </section>
@@ -42,7 +42,7 @@ toc: false
   </div>
 </a>
 <a class="category-card" href="multimodal-llms.html">
-  <span class="category-count">32 篇论文</span>
+  <span class="category-count">33 篇论文</span>
   <h3>多模态大模型</h3>
   <p>连接视觉、视频、动作与语言推理的多模态理解和生成研究。</p>
   <div class="category-foot">
@@ -166,9 +166,9 @@ toc: false
   <strong>Spatial Coding First Exam: Evaluating Native Spatial Coding of VLMs in Metric Space</strong>
   <em>多模态大模型</em>
 </a>
-<a class="recent-row" href="multimodal-llms.html#demystifying-thinking-with-images">
+<a class="recent-row" href="multimodal-llms.html#singvl-strengthening-and-unifying-specialist-capabilities-in-vision-language-models">
   <span>2026.12</span>
-  <strong>Demystifying Thinking With Images</strong>
+  <strong>SingVL: Strengthening and Unifying Specialist Capabilities in Vision-Language Models</strong>
   <em>多模态大模型</em>
 </a>
   </div>
