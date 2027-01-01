@@ -225,10 +225,10 @@
     [
       "note:kimi-linear-kda",
       "paper:2611.08376",
+      "paper:2612.32186",
       "note:kimi-k3-open-frontier-intelligence",
       "note:deepseek-v4-hybrid-attention",
-      "paper:1911.02150",
-      "paper:2605.15250"
+      "paper:1911.02150"
     ]
   ],
   "note:kimi-k3-open-frontier-intelligence": [
@@ -250,7 +250,7 @@
       "note:deepseek-v4-hybrid-attention",
       "paper:2611.08376",
       "paper:2606.13392",
-      "paper:2605.15250"
+      "paper:2612.32186"
     ]
   ],
   "note:kl-divergence-llm-rl": [
@@ -323,8 +323,8 @@
     "a1c523138f4aabdc2b48",
     [
       "note:rl-matters",
-      "note:dpo-with-sft-loss",
       "note:PPO-DPO-GRPO",
+      "note:dpo-with-sft-loss",
       "note:Entropy_Collapse",
       "paper:2611.13560",
       "paper:2604.06628"
@@ -380,8 +380,8 @@
       "note:rsi-guide",
       "note:agent-experience-learning",
       "note:recursive-self-improvement",
-      "note:skill-design-sharing",
       "paper:2610.18813",
+      "note:skill-design-sharing",
       "paper:2601.07348"
     ]
   ],
@@ -451,7 +451,7 @@
       "paper:2308.12966",
       "paper:2511.21631",
       "paper:2409.12191",
-      "paper:2611.26107"
+      "paper:2502.13923"
     ]
   ],
   "paper:2305.18290": [
@@ -570,7 +570,8 @@
       "paper:2407.10671",
       "paper:2505.09388",
       "paper:2507.20534",
-      "note:recursive-self-improvement"
+      "note:recursive-self-improvement",
+      "paper:2611.18856"
     ]
   ],
   "paper:2409.12191": [
@@ -766,8 +767,8 @@
       "paper:2506.11066",
       "paper:2612.15097",
       "paper:2308.12966",
-      "paper:2610.32411",
       "paper:2511.21631",
+      "paper:2610.32411",
       "paper:2407.10671"
     ]
   ],
@@ -924,12 +925,12 @@
   "paper:2510.26692": [
     "b91a1381e6dff4b7ae13",
     [
+      "paper:2612.32186",
       "paper:1911.02150",
       "paper:2611.03142",
       "paper:2606.13392",
       "paper:2611.08376",
-      "paper:2606.09079",
-      "paper:2605.15250"
+      "paper:2606.09079"
     ]
   ],
   "paper:2510.27246": [
@@ -1242,7 +1243,7 @@
       "paper:2605.15250",
       "paper:2611.03142",
       "paper:2510.26692",
-      "paper:2611.08376"
+      "paper:2612.32186"
     ]
   ],
   "paper:2603.16127": [
@@ -1700,7 +1701,7 @@
       "paper:2510.26692",
       "note:deepseek-v4-hybrid-attention",
       "paper:1911.02150",
-      "paper:2611.03142"
+      "paper:2612.32186"
     ]
   ],
   "paper:2606.09471": [
@@ -1887,7 +1888,7 @@
       "note:data-agents-levels",
       "paper:2510.06538",
       "paper:2608.20202",
-      "note:benchmark-behind-the-benchmark"
+      "paper:2606.08625"
     ]
   ],
   "paper:2607.21557": [
@@ -2311,13 +2312,14 @@
       "paper:2606.26300",
       "paper:2604.10072",
       "paper:2606.08625",
-      "paper:2611.13560",
-      "paper:2604.10701"
+      "paper:2604.10701",
+      "paper:2611.13560"
     ]
   ],
   "paper:2609.29845": [
     "bb05d0969dd1e3b67577",
     [
+      "paper:2612.32186",
       "paper:2612.29360",
       "paper:2604.06628",
       "paper:2603.16127"
@@ -2621,10 +2623,10 @@
     [
       "paper:2510.26692",
       "paper:2603.15031",
+      "paper:2612.32186",
       "paper:2405.04434",
       "paper:2606.09079",
-      "paper:2611.34923",
-      "paper:1911.02150"
+      "paper:2611.34923"
     ]
   ],
   "paper:2611.03953": [
@@ -2817,7 +2819,7 @@
       "paper:2605.15250",
       "paper:2611.08376",
       "paper:2510.26692",
-      "paper:2104.09864"
+      "paper:2612.32186"
     ]
   ],
   "paper:2611.36706": [
@@ -2883,6 +2885,7 @@
     "8331dee1ca79112363e8",
     [
       "note:deepseek-v4-hybrid-attention",
+      "paper:2612.32186",
       "paper:2611.18549",
       "paper:2611.08376",
       "paper:2510.27246",
@@ -2972,6 +2975,17 @@
       "paper:2608.16859",
       "paper:2612.18082",
       "paper:2608.28122"
+    ]
+  ],
+  "paper:2612.32186": [
+    "231e73e08a5f05d289b6",
+    [
+      "paper:2510.26692",
+      "paper:2611.03142",
+      "paper:2606.09079",
+      "paper:2611.34923",
+      "paper:2603.15031",
+      "paper:1911.02150"
     ]
   ],
   "paper:2612.33738": [

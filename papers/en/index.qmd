@@ -10,9 +10,9 @@ toc: false
   <p class="eyebrow">Research atlas</p>
   <p class="category-summary">Browse the paper catalog by research category or jump into the newest curated entries.</p>
   <div class="stat-strip">
-    <div><strong>254</strong><span>Papers</span></div>
+    <div><strong>255</strong><span>Papers</span></div>
     <div><strong>11</strong><span>Categories</span></div>
-    <div><strong>642</strong><span>Resource links</span></div>
+    <div><strong>643</strong><span>Resource links</span></div>
     <div><strong>2026.12</strong><span>Latest month</span></div>
   </div>
 </section>
@@ -24,11 +24,11 @@ toc: false
   </div>
   <div class="category-grid">
 <a class="category-card" href="attention.html">
-  <span class="category-count">11 papers</span>
+  <span class="category-count">12 papers</span>
   <h3>Attention</h3>
   <p>Transformer internals, attention variants, KV/cache behavior, and depth-wise information flow.</p>
   <div class="category-foot">
-    <span>2026.11</span>
+    <span>2026.12</span>
     <span>Attention Architecture, Retrieval Heads</span>
   </div>
 </a>
@@ -131,6 +131,11 @@ toc: false
     <h2>Recent Papers</h2>
   </div>
   <div class="recent-list">
+<a class="recent-row" href="attention.html#resink-why-retaining-recurrent-state-breaks-attention-sinks-in-hybrid-llm">
+  <span>2026.12</span>
+  <strong>ReSink: Why Retaining Recurrent State Breaks Attention Sinks in Hybrid LLM</strong>
+  <em>Attention</em>
+</a>
 <a class="recent-row" href="llms.html#recurloop-transformer-superposition-across-depth-and-tokens">
   <span>2026.12</span>
   <strong>Recurloop Transformer: Superposition Across Depth and Tokens</strong>
@@ -164,11 +169,6 @@ toc: false
 <a class="recent-row" href="multimodal-llms.html#spatial-coding-first-exam-evaluating-native-spatial-coding-of-vlms-in-metric-space">
   <span>2026.12</span>
   <strong>Spatial Coding First Exam: Evaluating Native Spatial Coding of VLMs in Metric Space</strong>
-  <em>Multimodal LLMs</em>
-</a>
-<a class="recent-row" href="multimodal-llms.html#singvl-strengthening-and-unifying-specialist-capabilities-in-vision-language-models">
-  <span>2026.12</span>
-  <strong>SingVL: Strengthening and Unifying Specialist Capabilities in Vision-Language Models</strong>
   <em>Multimodal LLMs</em>
 </a>
   </div>

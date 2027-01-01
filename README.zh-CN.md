@@ -64,6 +64,10 @@
 
 ## 注意力架构
 
+- **ReSink: Why Retaining Recurrent State Breaks Attention Sinks in Hybrid LLM** (2026.12) \
+  **描述**: 混合大模型淘汰历史 KV 缓存后，若在新边界沿用前缀的递归状态，注意力汇聚点可能消失，导致模型反复生成相同内容。ReSink 仅在计算边界处的首个 token 时将线性状态置零，后续 token 仍沿用前缀状态，从而恢复注意力汇聚点，无需重新训练或额外占用 KV 缓存槽位。 \
+  <a href="https://arxiv.org/abs/2612.32186"><img src="assets/icons/arxiv.svg" alt="论文" width="20"></a>
+
 - **Muir: Linear Attention with Sensitivity-Allocated Gating and Matched-Filter Readout** (2026.11) \
   **描述**: Muir 根据状态更新的敏感度，为擦除门分配较低秩的参数容量，并通过匹配滤波读出减轻状态干扰，同时设计稳定的并行更新算法。相较 Gated DeltaNet-2，它在保持相近吞吐量的同时改善了语言建模和长上下文检索表现。 \
   <a href="https://arxiv.org/abs/2611.08376"><img src="assets/icons/arxiv.svg" alt="论文" width="20"></a>

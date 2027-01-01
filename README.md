@@ -65,6 +65,10 @@
 
 ## Attention Architecture
 
+- **ReSink: Why Retaining Recurrent State Breaks Attention Sinks in Hybrid LLM** (2026.12) \
+  **Description**: In hybrid LLMs, carrying recurrent state across a KV cache eviction boundary can erase the attention sink and cause repetitive generation. ReSink computes only the boundary token from a zero linear state and preserves the prefix state for subsequent tokens, restoring the sink without retraining or extra KV slots. \
+  <a href="https://arxiv.org/abs/2612.32186"><img src="assets/icons/arxiv.svg" alt="Paper" width="20"></a>
+
 - **Muir: Linear Attention with Sensitivity-Allocated Gating and Matched-Filter Readout** (2026.11) \
   **Description**: Muir improves gated delta-rule linear attention by allocating lower-rank capacity to less sensitive erase gates, using matched-filter readout to reduce state interference, and introducing a stable parallel update. It improves language modeling and long-context recall over Gated DeltaNet-2 while matching its throughput. \
   <a href="https://arxiv.org/abs/2611.08376"><img src="assets/icons/arxiv.svg" alt="Paper" width="20"></a>
